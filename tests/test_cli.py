@@ -36,8 +36,8 @@ def test_config_command_prints_hash(capsys: pytest.CaptureFixture[str]) -> None:
 
 
 def test_unbuilt_command_reports_phase(capsys: pytest.CaptureFixture[str]) -> None:
-    assert main(["train", "--all"]) == 1
-    assert "Fase 3" in capsys.readouterr().err
+    assert main(["report"]) == 1
+    assert "Fase 4" in capsys.readouterr().err
 
 
 def test_train_requires_model_or_all() -> None:

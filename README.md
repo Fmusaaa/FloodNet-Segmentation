@@ -58,12 +58,12 @@ doi: 10.1109/ACCESS.2021.3090981.
 | `floodnet config` | Muat & validasi `configs/`, tampilkan ringkasan dan hash | F1 ✅ |
 | `floodnet check` | Integritas data, verifikasi ID kelas dari mask, statistik kelas, daftar split | F2 ✅ |
 | `floodnet cache` | Perkecil 4000×3000 → 1024×768 (sekali) | F2 ✅ |
-| `floodnet train --model m1_unet_r34 --seed 42` | Latih satu run (`--all` = 9 run) | F3 |
-| `floodnet status` | Run mana yang sudah selesai | F3 |
-| `floodnet evaluate` | Metrik test dari checkpoint terbaik (val) | F3 |
+| `floodnet train --model m1_unet_r34 --seed 42` | Latih satu run (`--all` = 9 run); otomatis melanjutkan run yang terputus | F3 ✅ |
+| `floodnet status` | Run mana yang sudah selesai | F3 ✅ |
+| `floodnet evaluate` | Metrik test dari checkpoint terbaik (val), sekali per run, setelah semua run selesai (`--partial` untuk pengecualian) | F3 ✅ |
 | `floodnet efficiency` | Parameter, GFLOPs, latensi | F4 |
 | `floodnet report` | Tabel, statistik, grafik, `RINGKASAN.md` | F4 |
-| `floodnet all --smoke` | Uji jalur cepat pada data sintetis | F3 |
+| `floodnet all --smoke` | Uji jalur cepat pada data sintetis → `results_smoke/` | F3 ✅ |
 
 ## Struktur
 

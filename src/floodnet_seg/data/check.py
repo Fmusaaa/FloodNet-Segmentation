@@ -48,6 +48,7 @@ from floodnet_seg.data.integrity import (
 )
 from floodnet_seg.data.palette import normalize_class_name, read_palette_xlsx
 from floodnet_seg.data.splits import SplitEntry, write_split_list
+from floodnet_seg.utils.parallel import limit_child_blas_threads
 
 SUMMARY_NAME = "RINGKASAN_DATA.md"
 EVIDENCE_STRONG = "kuat"
@@ -127,6 +128,7 @@ def _inspect_all(jobs: list[PairJob], workers: int, progress: bool) -> list[Pair
 
     if workers <= 1:
         return run(map(inspect_pair, jobs))
+    limit_child_blas_threads()
     with ProcessPoolExecutor(max_workers=workers) as pool:
         return run(pool.map(inspect_pair, jobs))
 

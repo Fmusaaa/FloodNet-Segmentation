@@ -22,10 +22,6 @@ from floodnet_seg.config import ConfigError, ProjectConfig, load_config
 
 # Fase tempat tiap perintah yang belum tersedia akan dibangun (PRD §16).
 PLANNED_PHASE: dict[str, int] = {
-    "train": 3,
-    "status": 3,
-    "evaluate": 3,
-    "all": 3,
     "efficiency": 4,
     "report": 4,
 }
@@ -72,9 +68,13 @@ def build_parser() -> argparse.ArgumentParser:
     target.add_argument("--all", action="store_true", help="Semua run sesuai urutan experiment di base.yaml.")
     p.add_argument("--seed", type=int, default=None,
                    help="Seed run; bila kosong, semua seed di experiment.seeds.")
+    p.add_argument("--epoch-limit", type=int, default=None,
+                   help="Berhenti sementara setelah epoch ini (run bisa dilanjutkan); untuk mengukur waktu per epoch.")
 
     _subparser(sub, "status", "Tampilkan run mana yang sudah selesai.")
-    _subparser(sub, "evaluate", "Hitung metrik test dari checkpoint terbaik (val).")
+    p = _subparser(sub, "evaluate", "Hitung metrik test dari checkpoint terbaik (val), sekali per run.")
+    p.add_argument("--partial", action="store_true",
+                   help="Izinkan evaluasi walau belum semua run selesai dilatih (bawaan: tunggu semua).")
     _subparser(sub, "efficiency", "Ukur parameter, GFLOPs, dan latensi tiap model.")
     _subparser(sub, "report", "Bangun ulang tabel, statistik, grafik, dan RINGKASAN.md dari hasil mentah.")
 
@@ -153,6 +153,106 @@ def _cmd_cache(args: argparse.Namespace, cfg: ProjectConfig) -> int:
     return 0
 
 
+def _selected_runs(args: argparse.Namespace, cfg: ProjectConfig) -> list[tuple[str, int]]:
+    from floodnet_seg.training.runs import experiment_runs
+
+    if args.all:
+        runs = experiment_runs(cfg)
+        return [(m, s) for m, s in runs if args.seed is None or s == args.seed]
+    cfg.model(args.model)  # nama model salah -> ConfigError
+    seeds = cfg.base.experiment.seeds if args.seed is None else (args.seed,)
+    return [(args.model, s) for s in seeds]
+
+
+def _cmd_train(args: argparse.Namespace, cfg: ProjectConfig) -> int:
+    from floodnet_seg.data.cache import CacheError
+    from floodnet_seg.training.runs import TrainingError
+    from floodnet_seg.training.trainer import train_run
+
+    runs = _selected_runs(args, cfg)
+    print(f"Run yang akan dikerjakan ({len(runs)}): " + ", ".join(f"{m}/seed{s}" for m, s in runs), flush=True)
+    try:
+        for model, seed in runs:
+            train_run(cfg, model, seed, epoch_limit=args.epoch_limit)
+    except (TrainingError, CacheError, FileNotFoundError) as exc:
+        print(f"Training berhenti: {exc}", file=sys.stderr)
+        return 1
+    print("Selesai. Cek kemajuan dengan `floodnet status`.")
+    return 0
+
+
+def _cmd_status(args: argparse.Namespace, cfg: ProjectConfig) -> int:
+    from floodnet_seg.training.runs import STATE_DONE, experiment_runs, run_status
+
+    print(f"{'Model':<16} {'Seed':>4}  {'Status':<18} {'Epoch':>7}  {'Terbaik':>7}  {'mIoU val':>8}  {'mIoU test':>9}")
+    done = 0
+    for model, seed in experiment_runs(cfg):
+        st = run_status(cfg, model, seed)
+        done += st.state == STATE_DONE
+        best = f"{st.best_epoch}" if st.best_epoch is not None else "-"
+        val = f"{st.best_val_miou:.4f}" if st.best_val_miou is not None else "-"
+        test = f"{st.test_miou:.4f}" if st.test_miou is not None else "-"
+        print(f"{model:<16} {seed:>4}  {st.state:<18} {st.epochs_done:>3}/{st.max_epochs:<3}  {best:>7}  "
+              f"{val:>8}  {test:>9}")
+    total = len(experiment_runs(cfg))
+    print(f"\nSelesai (dilatih + dievaluasi test): {done}/{total}")
+    return 0
+
+
+def _evaluate_all(cfg: ProjectConfig, partial: bool) -> int:
+    from floodnet_seg.training.predict import evaluate_test_run
+    from floodnet_seg.training.runs import STATE_DONE, STATE_TRAINED, experiment_runs, run_status
+
+    statuses = [run_status(cfg, m, s) for m, s in experiment_runs(cfg)]
+    pending = [st for st in statuses if st.state not in (STATE_TRAINED, STATE_DONE)]
+    if pending and not partial:
+        print("Belum semua run selesai dilatih; test hanya dihitung sekali di akhir (aturan keras #2):",
+              file=sys.stderr)
+        for st in pending:
+            print(f"  - {st.model} seed {st.seed}: {st.state}", file=sys.stderr)
+        print("Gunakan --partial bila memang ingin mengevaluasi run yang sudah selesai saja.", file=sys.stderr)
+        return 1
+    for st in statuses:
+        if st.state in (STATE_TRAINED, STATE_DONE):
+            evaluate_test_run(cfg, st.model, st.seed)
+    return 0
+
+
+def _cmd_evaluate(args: argparse.Namespace, cfg: ProjectConfig) -> int:
+    from floodnet_seg.data.cache import CacheError
+    from floodnet_seg.training.runs import TrainingError
+
+    try:
+        return _evaluate_all(cfg, args.partial)
+    except (TrainingError, CacheError, FileNotFoundError) as exc:
+        print(f"Evaluasi gagal: {exc}", file=sys.stderr)
+        return 1
+
+
+def _cmd_all(args: argparse.Namespace, cfg: ProjectConfig) -> int:
+    from floodnet_seg.data.cache import CacheError, require_cache
+    from floodnet_seg.training.runs import TrainingError, experiment_runs
+    from floodnet_seg.training.trainer import train_run
+
+    try:
+        if args.smoke:
+            from floodnet_seg.smoke import run_smoke
+
+            result = run_smoke(cfg)
+            print(f"\nSMOKE LULUS: {len(result.train)} run dilatih & dievaluasi di "
+                  f"{result.config.base.paths.results_root}")
+            for (model, seed), metrics in result.test.items():
+                print(f"  {model:<16} seed {seed}: test mIoU {metrics['miou']:.4f}")
+            return 0
+        require_cache(cfg)
+        for model, seed in experiment_runs(cfg):
+            train_run(cfg, model, seed)
+        return _evaluate_all(cfg, partial=False)
+    except (TrainingError, CacheError, FileNotFoundError) as exc:
+        print(f"Alur berhenti: {exc}", file=sys.stderr)
+        return 1
+
+
 def _not_ready(args: argparse.Namespace, cfg: ProjectConfig) -> int:
     phase = PLANNED_PHASE[args.command]
     print(f"Perintah '{args.command}' belum tersedia; dibangun di Fase {phase} (PRD §16).", file=sys.stderr)
@@ -163,6 +263,10 @@ HANDLERS: dict[str, Handler] = {
     "config": _cmd_config,
     "check": _cmd_check,
     "cache": _cmd_cache,
+    "train": _cmd_train,
+    "status": _cmd_status,
+    "evaluate": _cmd_evaluate,
+    "all": _cmd_all,
     **{name: _not_ready for name in PLANNED_PHASE},
 }
 

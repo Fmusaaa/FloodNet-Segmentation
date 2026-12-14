@@ -31,6 +31,7 @@ from tqdm import tqdm
 from floodnet_seg.config import ProjectConfig
 from floodnet_seg.data.imageio import read_mask, read_rgb_oriented
 from floodnet_seg.data.splits import read_split_list, split_list_hash
+from floodnet_seg.utils.parallel import limit_child_blas_threads
 
 MANIFEST_NAME = "manifest.json"
 MASK_EXT = ".png"  # mask selalu PNG: lossless, label tidak boleh berubah
@@ -144,6 +145,20 @@ def read_manifest(cache_root: Path) -> dict[str, object] | None:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def require_cache(cfg: ProjectConfig) -> None:
+    """Pastikan cache lengkap dan dibuat dengan pengaturan serta daftar split yang sekarang.
+
+    Raises:
+        CacheError: cache belum ada, belum selesai, atau tidak cocok dengan konfigurasi.
+    """
+    manifest = read_manifest(cfg.base.paths.cache_root)
+    if manifest is None or manifest.get("status") != "complete":
+        raise CacheError(f"Cache di {cfg.base.paths.cache_root} belum lengkap. Jalankan `floodnet cache`.")
+    if manifest.get("params") != _cache_params(cfg):
+        raise CacheError("Cache dibuat dengan pengaturan/daftar split berbeda dari konfigurasi sekarang. "
+                         "Hapus folder cache lalu jalankan `floodnet cache`.")
+
+
 def _write_manifest(cache_root: Path, manifest: dict[str, object]) -> Path:
     cache_root.mkdir(parents=True, exist_ok=True)
     path = cache_root / MANIFEST_NAME
@@ -196,6 +211,7 @@ def run_cache(cfg: ProjectConfig, num_workers: int | None = None, progress: bool
     if workers <= 1:
         items = run(map(cache_one, jobs))
     else:
+        limit_child_blas_threads()
         with ProcessPoolExecutor(max_workers=workers) as pool:
             items = run(pool.map(cache_one, jobs))
 

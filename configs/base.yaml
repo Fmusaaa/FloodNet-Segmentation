@@ -81,6 +81,8 @@ train:                      # PRD §7.1 (sama untuk M1-M3)
   batch_size: 4
   max_epochs: 100
   amp: true                 # float16 otomatis di CUDA; tidak dipakai di CPU/MPS
+  cudnn_benchmark: true     # cuDNN memilih algoritma konvolusi tercepat (hasil GPU tidak bit-identik antar-run)
+  keep_last_checkpoint: false  # hapus last.pt setelah run selesai (hemat disk; best.pt tetap disimpan)
   optimizer:
     name: adamw
     lr: 3.0e-4
@@ -95,10 +97,12 @@ train:                      # PRD §7.1 (sama untuk M1-M3)
     ce_weight: 1.0          # Cross Entropy : Dice = 1 : 1
     dice_weight: 1.0
     ce_class_weights: false # K5: tanpa bobot kelas di CE
+    dice_smooth: 1.0        # penghalus Dice: (2*irisan + s) / (jumlah + s)
 
 augment:                    # PRD §7.2 (selalu aktif, hanya data latih)
   scale_min: 0.5            # skala acak 0,5-1,5 dari 1024x768, lalu crop
   scale_max: 1.5
+  scale_interpolation: linear   # foto; mask selalu nearest
   hflip_p: 0.5
   vflip_p: 0.5
   rot90_p: 0.5
@@ -107,6 +111,15 @@ augment:                    # PRD §7.2 (selalu aktif, hanya data latih)
   saturation: 0.2
   hue_degrees: 5            # +-5 derajat
   gaussian_blur_p: 0.1
+  gaussian_blur_sigma: [0.1, 2.0]  # sigma blur diambil acak dari rentang ini (piksel)
+
+loader:                     # pemuat data paralel; proses anak tanpa PyTorch (PRD §20 versi 1.3)
+  # Hasil ukur F3 (RTX 4050 Laptop): baca+augmentasi 161 ms/batch di 1 proses, langkah GPU 95-134 ms/batch
+  # -> 3 proses latih sudah lebih cepat dari GPU; val 34 ms/foto vs GPU 16-25 ms/foto -> 2 proses.
+  train_workers: 3          # 0 = semua di proses utama
+  eval_workers: 2
+  prefetch_per_worker: 2    # batch yang disiapkan lebih dulu per proses (dibatasi agar RAM aman)
+  timeout_seconds: 300      # proses anak tidak merespons selama ini -> run berhenti (bisa dilanjutkan)
 
 evaluate:                   # PRD §9.1 (val & test: citra utuh 1024x768)
   batch_size: 1
@@ -127,3 +140,22 @@ efficiency:                 # PRD §9.3
 
 report:                     # PRD §9.3
   n_failure_cases: 5
+
+smoke:                      # `floodnet all --smoke`: alur lengkap pada data sintetis -> paths.smoke_results_root
+  counts: {train: 8, val: 4, test: 4}
+  raw_width: 256            # foto sintetis "mentah"
+  raw_height: 192
+  color_mask_size: 64       # mask berwarna sintetis (persegi, seperti aslinya)
+  noise_std: 8.0
+  jpeg_quality: 95
+  data_seed: 0
+  cache_width: 128          # kelipatan 32 (syarat U-Net 5 tahap)
+  cache_height: 96
+  crop_size: 64
+  batch_size: 2
+  max_epochs: 2
+  warmup_epochs: 1
+  patience: 2
+  num_workers: 0
+  seeds: [42, 43]           # dua seed agar statistik antar-seed ikut teruji
+  pretrained: false         # tanpa unduh bobot ImageNet

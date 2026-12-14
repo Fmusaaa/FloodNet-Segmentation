@@ -129,6 +129,7 @@ class LossConfig:
     ce_weight: float
     dice_weight: float
     ce_class_weights: bool
+    dice_smooth: float
 
 
 @dataclass(frozen=True)
@@ -137,6 +138,8 @@ class TrainConfig:
     batch_size: int
     max_epochs: int
     amp: bool
+    cudnn_benchmark: bool
+    keep_last_checkpoint: bool
     optimizer: OptimizerConfig
     scheduler: SchedulerConfig
     early_stopping: EarlyStoppingConfig
@@ -147,6 +150,7 @@ class TrainConfig:
 class AugmentConfig:
     scale_min: float
     scale_max: float
+    scale_interpolation: str
     hflip_p: float
     vflip_p: float
     rot90_p: float
@@ -155,6 +159,15 @@ class AugmentConfig:
     saturation: float
     hue_degrees: float
     gaussian_blur_p: float
+    gaussian_blur_sigma: tuple[float, float]
+
+
+@dataclass(frozen=True)
+class LoaderConfig:
+    train_workers: int
+    eval_workers: int
+    prefetch_per_worker: int
+    timeout_seconds: float
 
 
 @dataclass(frozen=True)
@@ -183,6 +196,29 @@ class ReportConfig:
 
 
 @dataclass(frozen=True)
+class SmokeConfig:
+    """Ukuran kecil untuk `floodnet all --smoke` (data sintetis, beberapa detik-menit)."""
+
+    counts: dict[str, int]
+    raw_width: int
+    raw_height: int
+    color_mask_size: int
+    noise_std: float
+    jpeg_quality: int
+    data_seed: int
+    cache_width: int
+    cache_height: int
+    crop_size: int
+    batch_size: int
+    max_epochs: int
+    warmup_epochs: int
+    patience: int
+    num_workers: int
+    seeds: tuple[int, ...]
+    pretrained: bool
+
+
+@dataclass(frozen=True)
 class BaseConfig:
     paths: PathsConfig
     dataset: DatasetConfig
@@ -191,10 +227,12 @@ class BaseConfig:
     experiment: ExperimentConfig
     train: TrainConfig
     augment: AugmentConfig
+    loader: LoaderConfig
     evaluate: EvaluateConfig
     stats: StatsConfig
     efficiency: EfficiencyConfig
     report: ReportConfig
+    smoke: SmokeConfig
 
 
 # ---------------------------------------------------------------------------
@@ -411,6 +449,9 @@ def _validate_classes(classes: ClassesConfig, ignore_index: int) -> None:
         raise ConfigError(f"classes.yaml: id kelas duplikat {ids}")
     if ignore_index in ids:
         raise ConfigError(f"classes.yaml: id kelas bentrok dengan ignore_index ({ignore_index})")
+    if sorted(ids) != list(range(classes.num_classes)):  # type: ignore[type-var]
+        # Kanal keluaran model ke-k = kelas ber-ID k, jadi ID harus 0..N-1 tanpa celah.
+        raise ConfigError(f"classes.yaml: id kelas harus 0..{classes.num_classes - 1} tanpa celah, tetapi {sorted(ids)}")  # type: ignore[type-var]
     for c in classes.classes:
         if c.color is None:
             raise ConfigError(f"classes.yaml: kelas '{c.name}' belum punya warna")
@@ -444,8 +485,35 @@ def _validate_base(base: BaseConfig, models: dict[str, ModelConfig]) -> None:
     pp = base.preprocess
     if base.train.crop_size > min(pp.cache_width, pp.cache_height):
         raise ConfigError("base.yaml: train.crop_size tidak boleh lebih besar dari ukuran cache")
-    if not 0 < base.augment.scale_min <= base.augment.scale_max:
+    aug = base.augment
+    if not 0 < aug.scale_min <= aug.scale_max:
         raise ConfigError("base.yaml: augment harus 0 < scale_min <= scale_max")
+    for key in ("hflip_p", "vflip_p", "rot90_p", "gaussian_blur_p"):
+        if not 0 <= getattr(aug, key) <= 1:
+            raise ConfigError(f"base.yaml: augment.{key} adalah peluang, harus di antara 0 dan 1")
+    if not 0 < aug.gaussian_blur_sigma[0] <= aug.gaussian_blur_sigma[1]:
+        raise ConfigError("base.yaml: augment.gaussian_blur_sigma harus [min, maks] dengan 0 < min <= maks")
+    tr = base.train
+    if tr.batch_size < 2:
+        raise ConfigError("base.yaml: train.batch_size minimal 2 (BatchNorm pada cabang pooling ASPP butuh > 1 sampel)")
+    if tr.scheduler.warmup_epochs >= tr.max_epochs:
+        raise ConfigError("base.yaml: train.scheduler.warmup_epochs harus lebih kecil dari max_epochs")
+    if tr.loss.ce_class_weights:
+        raise ConfigError("base.yaml: train.loss.ce_class_weights = true belum didukung (keputusan K5: tanpa bobot kelas)")
+    if tr.early_stopping.monitor != "val_miou":
+        raise ConfigError("base.yaml: train.early_stopping.monitor hanya mendukung 'val_miou' (PRD §7.1)")
+    if tr.optimizer.name != "adamw" or tr.scheduler.name != "cosine":
+        raise ConfigError("base.yaml: hanya optimizer 'adamw' dan scheduler 'cosine' yang didukung (PRD §7.1)")
+    ld = base.loader
+    if ld.train_workers < 0 or ld.eval_workers < 0 or ld.prefetch_per_worker < 1 or ld.timeout_seconds <= 0:
+        raise ConfigError("base.yaml: loader.*_workers >= 0, prefetch_per_worker >= 1, timeout_seconds > 0")
+    sm = base.smoke
+    if set(sm.counts) != set(ds.splits):
+        raise ConfigError("base.yaml: smoke.counts harus punya kunci yang sama dengan dataset.splits")
+    if sm.crop_size > min(sm.cache_width, sm.cache_height) or sm.batch_size < 2:
+        raise ConfigError("base.yaml: smoke.crop_size <= ukuran cache smoke dan smoke.batch_size >= 2")
+    if sm.warmup_epochs >= sm.max_epochs:
+        raise ConfigError("base.yaml: smoke.warmup_epochs harus lebih kecil dari smoke.max_epochs")
 
 
 # ---------------------------------------------------------------------------
