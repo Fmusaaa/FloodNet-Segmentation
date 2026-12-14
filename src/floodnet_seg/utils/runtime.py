@@ -7,11 +7,39 @@ import platform
 import random
 import subprocess
 import sys
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 import torch
+
+
+# Konstanta API Windows SetThreadExecutionState (bukan angka eksperimen).
+_ES_CONTINUOUS = 0x80000000
+_ES_SYSTEM_REQUIRED = 0x00000001
+
+
+@contextmanager
+def keep_system_awake() -> Iterator[None]:
+    """Selama blok ini berjalan, minta Windows tidak tidur (sleep) karena komputer dianggap menganggur.
+
+    Ini hanya permintaan sementara milik proses ini, seperti yang dilakukan pemutar video: tidak mengubah
+    pengaturan daya, dan otomatis hilang saat proses selesai atau dimatikan. Layar tetap boleh mati.
+    Menutup lid atau memilih Sleep secara manual tetap membuat laptop tidur. Di macOS/Linux tidak melakukan apa-apa.
+    """
+    if sys.platform != "win32":
+        yield
+        return
+    import ctypes
+
+    kernel32 = ctypes.windll.kernel32
+    kernel32.SetThreadExecutionState(_ES_CONTINUOUS | _ES_SYSTEM_REQUIRED)
+    try:
+        yield
+    finally:
+        kernel32.SetThreadExecutionState(_ES_CONTINUOUS)
 
 
 def select_device() -> torch.device:

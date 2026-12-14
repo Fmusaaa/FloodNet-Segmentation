@@ -168,12 +168,14 @@ def _cmd_train(args: argparse.Namespace, cfg: ProjectConfig) -> int:
     from floodnet_seg.data.cache import CacheError
     from floodnet_seg.training.runs import TrainingError
     from floodnet_seg.training.trainer import train_run
+    from floodnet_seg.utils.runtime import keep_system_awake
 
     runs = _selected_runs(args, cfg)
     print(f"Run yang akan dikerjakan ({len(runs)}): " + ", ".join(f"{m}/seed{s}" for m, s in runs), flush=True)
     try:
-        for model, seed in runs:
-            train_run(cfg, model, seed, epoch_limit=args.epoch_limit)
+        with keep_system_awake():
+            for model, seed in runs:
+                train_run(cfg, model, seed, epoch_limit=args.epoch_limit)
     except (TrainingError, CacheError, FileNotFoundError) as exc:
         print(f"Training berhenti: {exc}", file=sys.stderr)
         return 1
@@ -244,10 +246,13 @@ def _cmd_all(args: argparse.Namespace, cfg: ProjectConfig) -> int:
             for (model, seed), metrics in result.test.items():
                 print(f"  {model:<16} seed {seed}: test mIoU {metrics['miou']:.4f}")
             return 0
+        from floodnet_seg.utils.runtime import keep_system_awake
+
         require_cache(cfg)
-        for model, seed in experiment_runs(cfg):
-            train_run(cfg, model, seed)
-        return _evaluate_all(cfg, partial=False)
+        with keep_system_awake():
+            for model, seed in experiment_runs(cfg):
+                train_run(cfg, model, seed)
+            return _evaluate_all(cfg, partial=False)
     except (TrainingError, CacheError, FileNotFoundError) as exc:
         print(f"Alur berhenti: {exc}", file=sys.stderr)
         return 1

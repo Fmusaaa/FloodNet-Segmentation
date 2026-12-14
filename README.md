@@ -65,6 +65,23 @@ doi: 10.1109/ACCESS.2021.3090981.
 | `floodnet report` | Tabel, statistik, grafik, `RINGKASAN.md` | F4 |
 | `floodnet all --smoke` | Uji jalur cepat pada data sintetis → `results_smoke/` | F3 ✅ |
 
+## Training panjang di Windows (F5)
+
+Jalankan dari PowerShell biasa di akar proyek. Proses berjalan di latar, jadi terminal boleh ditutup:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\train_windows.ps1 start    # mulai / lanjutkan 9 run
+powershell -ExecutionPolicy Bypass -File scripts\train_windows.ps1 status   # kemajuan, GPU, memori, log terakhir
+powershell -ExecutionPolicy Bypass -File scripts\train_windows.ps1 log      # ikuti log (Ctrl+C = berhenti menonton saja)
+powershell -ExecutionPolicy Bypass -File scripts\train_windows.ps1 stop     # hentikan; `start` lagi melanjutkan dari last.pt
+```
+
+- `start` hanya melatih (`floodnet train --all`). Data test belum disentuh; `floodnet evaluate` dijalankan terpisah.
+- Selama training, proses meminta Windows tidak tidur karena idle. Layar boleh mati, tetapi menutup lid tetap
+  membuat laptop tidur (tergantung pengaturan daya Anda).
+- Log ada di `logs/train_<waktu>.log`. Peringatan PyTorch masuk ke `.err.log`.
+- Di Linux/Mac: `nohup floodnet train --all > logs/train.log 2>&1 &`.
+
 ## Struktur
 
 ```
