@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 from floodnet_seg.config import ConfigError, load_config
-from tests.conftest import read_yaml, write_yaml
+from tests.conftest import TEST_COLORS, TEST_NAMES, read_yaml, unverify_classes, write_yaml
 
 
 def test_real_config_matches_prd() -> None:
@@ -57,11 +57,21 @@ def test_control_differs_from_m2_only_in_encoder() -> None:
     assert m3.encoder_name == cfg.model("m1_unet_r34").encoder_name
 
 
-def test_classes_not_verified_before_phase2() -> None:
-    """Aturan keras #3: ID kelas belum boleh dipakai sebelum diverifikasi dari data."""
+def test_classes_verified_in_phase2() -> None:
+    """Hasil verifikasi Fase 2 (PRD §20 1.2): ID 0-9 mengikuti urutan README, warna = palet resmi."""
     cfg = load_config()
-    assert cfg.classes.verified is False
-    assert all(c.id is None for c in cfg.classes.classes)
+    cfg.classes.require_verified()
+    assert [c.id for c in cfg.classes.ordered()] == list(range(10))
+    assert cfg.classes.names == tuple(TEST_NAMES)
+    assert [c.color for c in cfg.classes.ordered()] == TEST_COLORS
+    assert cfg.classes.ids_in_group("flooded") == (1, 3)
+    assert cfg.classes.verification_note
+
+
+def test_unverified_classes_block_use(config_copy: Path) -> None:
+    """Aturan keras #3: ID kelas belum boleh dipakai sebelum diverifikasi dari data."""
+    unverify_classes(config_copy)
+    cfg = load_config(config_copy)
     with pytest.raises(ConfigError, match="belum diverifikasi"):
         cfg.classes.require_verified()
     assert cfg.classes.names[0] == "Background"
@@ -127,6 +137,7 @@ def _verify_classes(config_copy: Path, ids: list[int]) -> None:
     path = config_copy / "classes.yaml"
     raw = read_yaml(path)
     raw["verified"] = True
+    raw["verification_note"] = "tes"
     for cls, class_id in zip(raw["classes"], ids):
         cls["id"] = class_id
         cls["color"] = [0, 0, 0]
@@ -138,6 +149,15 @@ def test_verified_classes_accepted(config_copy: Path) -> None:
     cfg = load_config(config_copy)
     cfg.classes.require_verified()
     assert cfg.classes.ids_in_group("flooded") == (1, 3)
+
+
+def test_verified_requires_note(config_copy: Path) -> None:
+    _verify_classes(config_copy, list(range(10)))
+    raw = read_yaml(config_copy / "classes.yaml")
+    raw["verification_note"] = None
+    write_yaml(config_copy / "classes.yaml", raw)
+    with pytest.raises(ConfigError, match="verification_note"):
+        load_config(config_copy)
 
 
 def test_verified_duplicate_ids_rejected(config_copy: Path) -> None:

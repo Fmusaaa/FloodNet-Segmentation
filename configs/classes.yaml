@@ -1,71 +1,78 @@
 # =============================================================================
-# Kelas FloodNet (PRD §5.2).
+# Kelas FloodNet (PRD §5.2) - TERVERIFIKASI DARI DATA di Fase 2 (14 Des 2026).
 #
-# STATUS: BELUM DIVERIFIKASI.
-# README resmi hanya memberi daftar bernomor 1-10, dan catatan versi dataset
-# (DATASET-VERSION-NOTE-v1.0.txt) menyebut ID 0-9. Keduanya klaim dokumen,
-# bukan bukti. Aturan keras #3: ID kelas diverifikasi dari data.
+# Aturan keras #3: ID kelas diverifikasi dari data, bukan dari README.
+# Bukti lengkap & dapat diulang: `floodnet check` -> results/data/RINGKASAN_DATA.md
+# (bagian 3-4) dan results/data/color_mapping.csv. Ringkasnya:
+#   - nilai piksel di 2.343 mask label = tepat {0, ..., 9}, tidak ada nilai asing;
+#   - ID 1-9: bukti KUAT. Warna yang dipilih mayoritas foto (67-99%) di mask
+#     berwarna resmi = warna palet resmi (ColorPalette-Values.xlsx) kelas itu;
+#   - ID 0: bukti LEMAH. Mask berwarna resmi tidak konsisten untuk ID 0
+#     (warna non-palet (0,163,255) di 81 foto, hitam/background di 43 foto).
+#     Ditetapkan Background lewat eliminasi (satu-satunya ID & kelas tersisa)
+#     dan sesuai DATASET-VERSION-NOTE-v1.0.txt ('Background':0 ... 'Grass':9).
+#     Pemeriksaan mata: sebagian wilayah ID 0 adalah badan air (mis. train 7737,
+#     test 7450) -> kebisingan label resmi; label TIDAK diubah (PRD §20).
 #
-# Fase 2 (`floodnet check`) menghitung nilai piksel unik di SEMUA mask.
-# Setelah itu kolom `id` dan `color` diisi dan `verified` diubah menjadi true.
-# Bila ada nilai asing: berhenti dan tanya penulis.
-# Kode pelatihan menolak berjalan selama `verified: false`.
-#
-# `groups` = kelompok analisis (PRD §5.2, §9.1). Kelompok `flooded`
-# dipakai untuk "mIoU kelompok tergenang".
+# `color` = warna palet resmi FloodNet (RGB), dipakai di semua gambar proyek.
+# `groups` = kelompok analisis (PRD §5.2, §9.1); `flooded` untuk mIoU tergenang.
 # =============================================================================
 
-verified: false
+verified: true
+verification_note: >-
+  Fase 2 (14 Des 2026): nilai piksel mask = {0..9}; ID 1-9 berbukti kuat (warna mayoritas
+  di mask berwarna resmi = palet resmi); ID 0 = Background lewat eliminasi + catatan versi
+  dataset (bukti warna lemah). Lihat results/data/RINGKASAN_DATA.md bagian 4.
 num_classes: 10
 
 classes:
   - readme_order: 1
     name: Background
     groups: [background]
-    id: null
-    color: null
+    id: 0
+    color: [0, 0, 0]
   - readme_order: 2
     name: Building Flooded
     groups: [flooded]
-    id: null
-    color: null
+    id: 1
+    color: [255, 0, 0]
   - readme_order: 3
     name: Building Non-Flooded
     groups: [non_flooded]
-    id: null
-    color: null
+    id: 2
+    color: [180, 120, 120]
   - readme_order: 4
     name: Road Flooded
     groups: [flooded]
-    id: null
-    color: null
+    id: 3
+    color: [160, 150, 20]
   - readme_order: 5
     name: Road Non-Flooded
     groups: [non_flooded]
-    id: null
-    color: null
+    id: 4
+    color: [140, 140, 140]
   - readme_order: 6
     name: Water
     groups: [water]
-    id: null
-    color: null
+    id: 5
+    color: [61, 230, 250]
   - readme_order: 7
     name: Tree
     groups: [vegetation]
-    id: null
-    color: null
+    id: 6
+    color: [0, 82, 255]
   - readme_order: 8
     name: Vehicle
     groups: [small_object]
-    id: null
-    color: null
+    id: 7
+    color: [255, 0, 245]
   - readme_order: 9
     name: Pool
     groups: [small_object, water]
-    id: null
-    color: null
+    id: 8
+    color: [255, 235, 0]
   - readme_order: 10
     name: Grass
     groups: [vegetation]
-    id: null
-    color: null
+    id: 9
+    color: [4, 250, 7]

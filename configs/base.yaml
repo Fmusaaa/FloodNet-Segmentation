@@ -14,8 +14,11 @@ paths:
   # dan tidak dipindah. Semua path relatif terhadap akar proyek.
   raw_root: data/FloodNet/FloodNet-Supervised_v1.0
   color_masks_root: data/FloodNet/ColorMasks-FloodNetv1.0
+  color_palette_xlsx: data/FloodNet/ColorMasks-FloodNetv1.0/ColorPalette-Values.xlsx
   cache_root: data/cache/1024x768
   results_root: results
+  data_report_dir: results/data        # keluaran `floodnet check` (PRD §5.3)
+  splits_dir: results/splits           # daftar file per split + SHA-256 (PRD §10)
   smoke_results_root: results_smoke
 
 dataset:                    # PRD §5.1 (split resmi, K7)
@@ -24,6 +27,11 @@ dataset:                    # PRD §5.1 (split resmi, K7)
   mask_dir: "{split}/{split}-label-img"
   image_suffix: ".jpg"
   mask_suffix: "_lab.png"                  # 10165.jpg <-> 10165_lab.png
+  # Mask berwarna resmi (1024x1024, hanya untuk cek silang ID -> warna di Fase 2).
+  color_mask_dirs:
+    train: ColorMasks-TrainSet
+    val: ColorMasks-ValSet
+    test: ColorMasks-TestSet
   expected_counts:          # README resmi; dibandingkan dengan data di Fase 2
     train: 1445
     val: 450
@@ -37,6 +45,28 @@ preprocess:                 # PRD §5.4, K6
   mask_interpolation: nearest     # cv2.INTER_NEAREST untuk mask (label tetap bulat)
   normalize_mean: [0.485, 0.456, 0.406]   # rerata ImageNet (urutan RGB)
   normalize_std: [0.229, 0.224, 0.225]    # simpangan baku ImageNet (RGB)
+  cache_image_ext: ".png"         # PNG = lossless: tidak menambah artefak kompresi JPEG
+  cache_png_compression: 3        # 0 (cepat, besar) - 9 (lambat, kecil); tidak mengubah piksel
+  cache_num_workers: 8            # proses paralel saat membuat cache
+
+check:                      # PRD §5.3 (`floodnet check`)
+  num_workers: 8            # proses paralel (CPU i7-13650HX: 20 thread)
+  phash_hash_size: 8        # hash persepsi 8x8 = 64 bit
+  phash_reduce_factor: 8    # foto diperkecil 8x sebelum di-hash (hanya untuk kecepatan)
+  near_duplicate_max_hamming: 4   # beda <= 4 bit dari 64 = "hampir identik" (dilaporkan)
+  # Cek silang ID -> warna (PRD §20, 1.2): setiap foto "memilih" warna dominan untuk
+  # tiap ID di mask berwarna resmi. Bukti ID dianggap KUAT bila warna pemenang
+  # dipilih oleh mayoritas (> 50%) foto yang memuat ID itu dan ada di palet resmi.
+  min_color_vote_share: 0.5
+  # Kesejajaran foto-mask: rasio variasi warna foto di dalam kelas / total (kecil =
+  # sejajar), dibandingkan antara foto apa adanya dan foto diputar 180 derajat.
+  alignment_probe_width: 500      # foto & mask diperkecil ke lebar ini (px)
+  alignment_margin: 0.10          # beda relatif >= 10% baru dianggap jelas lebih sejajar
+  overlay_samples_per_split: 4    # contoh foto+mask acak per split (setelah verifikasi)
+  overlay_exif_samples: 4         # contoh tambahan dari foto bertag rotasi EXIF
+  overlay_seed: 0
+  overlay_width: 800        # lebar gambar contoh (px)
+  overlay_alpha: 0.5        # transparansi warna kelas di atas foto
 
 experiment:                 # PRD §8, K1, K3, K4
   # Urutan eksekusi: seed di luar, model di dalam ->

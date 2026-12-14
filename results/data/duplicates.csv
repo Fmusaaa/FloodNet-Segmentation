@@ -1,0 +1,8 @@
+split_a,stem_a,split_b,stem_b,hamming,same_file
+train,6332,val,6331,0,False
+train,6332,val,6333,4,False
+train,6783,val,6782,4,False
+train,6787,test,6786,2,False
+train,7096,val,7095,4,False
+train,9343,test,9344,4,False
+val,7084,test,7085,4,False

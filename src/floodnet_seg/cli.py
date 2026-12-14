@@ -3,8 +3,11 @@
 Setiap perintah selalu memuat dan memvalidasi ``configs/`` lebih dulu, sehingga
 konfigurasi yang rusak ketahuan sebelum pekerjaan apa pun dimulai.
 
-Di Fase 1 baru ``floodnet config`` yang berfungsi. Perintah lain menampilkan di
-fase mana perintah itu dibangun (PRD §16) dan keluar dengan kode 1.
+Perintah yang belum dibangun menampilkan fase pembangunannya (PRD §16) dan
+keluar dengan kode 1.
+
+Kode keluar: 0 = berhasil; 1 = gagal atau perlu keputusan penulis;
+2 = argumen/konfigurasi tidak valid.
 """
 
 from __future__ import annotations
@@ -17,10 +20,8 @@ from pathlib import Path
 from floodnet_seg import __version__
 from floodnet_seg.config import ConfigError, ProjectConfig, load_config
 
-# Fase tempat tiap perintah dibangun (PRD §16).
+# Fase tempat tiap perintah yang belum tersedia akan dibangun (PRD §16).
 PLANNED_PHASE: dict[str, int] = {
-    "check": 2,
-    "cache": 2,
     "train": 3,
     "status": 3,
     "evaluate": 3,
@@ -60,8 +61,10 @@ def build_parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="command", required=True, metavar="PERINTAH")
 
     _subparser(sub, "config", "Muat & validasi configs/, tampilkan ringkasan dan hash konfigurasi.")
-    _subparser(sub, "check", "Integritas data, verifikasi ID kelas dari mask, statistik kelas, daftar split.")
-    _subparser(sub, "cache", "Perkecil foto & mask ke ukuran cache (sekali saja).")
+    p = _subparser(sub, "check", "Integritas data, verifikasi ID kelas dari mask, statistik kelas, daftar split.")
+    p.add_argument("--workers", type=int, default=None, help="Proses paralel (bawaan: check.num_workers).")
+    p = _subparser(sub, "cache", "Perkecil foto & mask ke ukuran cache (sekali saja).")
+    p.add_argument("--workers", type=int, default=None, help="Proses paralel (bawaan: preprocess.cache_num_workers).")
 
     p = _subparser(sub, "train", "Latih model. Contoh: floodnet train --model m1_unet_r34 --seed 42")
     target = p.add_mutually_exclusive_group(required=True)
@@ -101,13 +104,67 @@ def _cmd_config(args: argparse.Namespace, cfg: ProjectConfig) -> int:
     return 0
 
 
+def _cmd_check(args: argparse.Namespace, cfg: ProjectConfig) -> int:
+    from floodnet_seg.data.check import run_check  # impor lambat: CLI tetap cepat untuk --help
+    from floodnet_seg.data.integrity import STATUS_OK, DataLayoutError
+
+    try:
+        result = run_check(cfg, num_workers=args.workers)
+    except DataLayoutError as exc:
+        print(f"Struktur data tidak sesuai: {exc}", file=sys.stderr)
+        return 1
+    print()
+    for split, (n_img, n_mask, n_valid, expected) in result.counts.items():
+        print(f"{split:<6}: {n_img} foto, {n_mask} mask, {n_valid} valid (README: {expected})")
+    excluded = sum(r.status != STATUS_OK for r in result.records)
+    print(f"Dikeluarkan      : {excluded}")
+    print(f"Nilai piksel mask: {sorted(result.observed_values)}")
+    print(f"Duplikat antar-split (hash persepsi): {len(result.duplicates)}")
+    print(f"Rantai ID -> warna -> nama: {'KONSISTEN' if result.mapping_consistent else 'BELUM KONSISTEN'}")
+    for problem in result.mapping_problems:
+        print(f"  - {problem}")
+    print(f"Ringkasan        : {result.summary_path}")
+    if result.foreign_values:
+        print(f"\nBERHENTI: nilai asing di mask {list(result.foreign_values)}. "
+              "Tanyakan ke penulis sebelum memetakan (aturan keras #3).", file=sys.stderr)
+        return 1
+    if result.needs_author:
+        print("\nBERHENTI: classes.yaml tidak cocok dengan bukti dari data. Lihat ringkasan.", file=sys.stderr)
+        return 1
+    if not result.verified:
+        print("\nID kelas BELUM diverifikasi. Bila rantai bukti konsisten, isi configs/classes.yaml "
+              "(id, color, verified: true) lalu jalankan ulang `floodnet check`.")
+    else:
+        print("\nData siap. Lanjut `floodnet cache`.")
+    return 0
+
+
+def _cmd_cache(args: argparse.Namespace, cfg: ProjectConfig) -> int:
+    from floodnet_seg.data.cache import CacheError, run_cache
+
+    try:
+        result = run_cache(cfg, num_workers=args.workers)
+    except (CacheError, FileNotFoundError) as exc:
+        print(f"Cache gagal: {exc}", file=sys.stderr)
+        return 1
+    for split, (total, written) in result.counts.items():
+        print(f"{split:<6}: {total} pasangan ({written} baru, {total - written} sudah ada)")
+    print(f"Manifest: {result.manifest_path}")
+    return 0
+
+
 def _not_ready(args: argparse.Namespace, cfg: ProjectConfig) -> int:
     phase = PLANNED_PHASE[args.command]
     print(f"Perintah '{args.command}' belum tersedia; dibangun di Fase {phase} (PRD §16).", file=sys.stderr)
     return 1
 
 
-HANDLERS: dict[str, Handler] = {"config": _cmd_config, **{name: _not_ready for name in PLANNED_PHASE}}
+HANDLERS: dict[str, Handler] = {
+    "config": _cmd_config,
+    "check": _cmd_check,
+    "cache": _cmd_cache,
+    **{name: _not_ready for name in PLANNED_PHASE},
+}
 
 
 def _use_utf8_output() -> None:
@@ -127,7 +184,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     except ConfigError as exc:
         print(f"Konfigurasi tidak valid: {exc}", file=sys.stderr)
         return 2
-    return HANDLERS[args.command](args, cfg)
+    try:
+        return HANDLERS[args.command](args, cfg)
+    except ConfigError as exc:  # mis. ID kelas belum diverifikasi
+        print(f"Tidak bisa dilanjutkan: {exc}", file=sys.stderr)
+        return 1
 
 
 if __name__ == "__main__":

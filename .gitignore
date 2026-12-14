@@ -1,11 +1,15 @@
 # --- Data & hasil besar (aturan keras #5: jangan commit dataset, checkpoint, hasil mentah besar) ---
-data/
-results/
-results_smoke/
+# Awalan "/" = hanya folder di akar proyek (bukan src/floodnet_seg/data/).
+/data/
+# Hasil: hanya ringkasan kecil yang di-commit (ringkasan data & daftar split).
+/results/*
+!/results/data/
+!/results/splits/
+/results_smoke/
 *.pt
 *.pth
 *.ckpt
-logs/
+/logs/
 *.log
 
 # --- Python ---

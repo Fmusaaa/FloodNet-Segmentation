@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from floodnet_seg.cli import PLANNED_PHASE, main
+from floodnet_seg.cli import HANDLERS, main
 from tests.conftest import read_yaml, write_yaml
 
 
@@ -17,11 +17,11 @@ def test_help_lists_all_commands(capsys: pytest.CaptureFixture[str]) -> None:
         main(["--help"])
     assert exc.value.code == 0
     out = capsys.readouterr().out
-    for command in ["config", *PLANNED_PHASE]:
+    for command in HANDLERS:
         assert command in out
 
 
-@pytest.mark.parametrize("command", ["config", *PLANNED_PHASE])
+@pytest.mark.parametrize("command", list(HANDLERS))
 def test_subcommand_help(command: str, capsys: pytest.CaptureFixture[str]) -> None:
     with pytest.raises(SystemExit) as exc:
         main([command, "--help"])
@@ -36,8 +36,8 @@ def test_config_command_prints_hash(capsys: pytest.CaptureFixture[str]) -> None:
 
 
 def test_unbuilt_command_reports_phase(capsys: pytest.CaptureFixture[str]) -> None:
-    assert main(["check"]) == 1
-    assert "Fase 2" in capsys.readouterr().err
+    assert main(["train", "--all"]) == 1
+    assert "Fase 3" in capsys.readouterr().err
 
 
 def test_train_requires_model_or_all() -> None:

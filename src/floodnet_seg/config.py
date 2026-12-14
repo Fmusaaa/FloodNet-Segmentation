@@ -44,8 +44,11 @@ class ConfigError(ValueError):
 class PathsConfig:
     raw_root: Path
     color_masks_root: Path
+    color_palette_xlsx: Path
     cache_root: Path
     results_root: Path
+    data_report_dir: Path
+    splits_dir: Path
     smoke_results_root: Path
 
 
@@ -56,8 +59,15 @@ class DatasetConfig:
     mask_dir: str
     image_suffix: str
     mask_suffix: str
+    color_mask_dirs: dict[str, str]
     expected_counts: dict[str, int]
     ignore_index: int
+
+    def image_dir_for(self, split: str) -> str:
+        return self.image_dir.format(split=split)
+
+    def mask_dir_for(self, split: str) -> str:
+        return self.mask_dir.format(split=split)
 
 
 @dataclass(frozen=True)
@@ -68,6 +78,25 @@ class PreprocessConfig:
     mask_interpolation: str
     normalize_mean: tuple[float, float, float]
     normalize_std: tuple[float, float, float]
+    cache_image_ext: str
+    cache_png_compression: int
+    cache_num_workers: int
+
+
+@dataclass(frozen=True)
+class CheckConfig:
+    num_workers: int
+    phash_hash_size: int
+    phash_reduce_factor: int
+    near_duplicate_max_hamming: int
+    min_color_vote_share: float
+    alignment_probe_width: int
+    alignment_margin: float
+    overlay_samples_per_split: int
+    overlay_exif_samples: int
+    overlay_seed: int
+    overlay_width: int
+    overlay_alpha: float
 
 
 @dataclass(frozen=True)
@@ -158,6 +187,7 @@ class BaseConfig:
     paths: PathsConfig
     dataset: DatasetConfig
     preprocess: PreprocessConfig
+    check: CheckConfig
     experiment: ExperimentConfig
     train: TrainConfig
     augment: AugmentConfig
@@ -184,6 +214,7 @@ class ClassInfo:
 @dataclass(frozen=True)
 class ClassesConfig:
     verified: bool
+    verification_note: str | None   # dasar verifikasi (diisi saat verified = true)
     num_classes: int
     classes: tuple[ClassInfo, ...]
 
@@ -371,6 +402,8 @@ def _validate_classes(classes: ClassesConfig, ignore_index: int) -> None:
     if not classes.verified:
         return
     # Setelah verifikasi (Fase 2): ID & warna wajib lengkap dan konsisten.
+    if not (classes.verification_note or "").strip():
+        raise ConfigError("classes.yaml: verified = true wajib disertai verification_note (dasar verifikasi)")
     ids = [c.id for c in classes.classes]
     if any(i is None for i in ids):
         raise ConfigError("classes.yaml: verified = true, tetapi ada kelas tanpa id")
@@ -389,6 +422,16 @@ def _validate_base(base: BaseConfig, models: dict[str, ModelConfig]) -> None:
     ds = base.dataset
     if set(ds.expected_counts) != set(ds.splits):
         raise ConfigError("base.yaml: dataset.expected_counts harus punya kunci yang sama dengan dataset.splits")
+    if set(ds.color_mask_dirs) != set(ds.splits):
+        raise ConfigError("base.yaml: dataset.color_mask_dirs harus punya kunci yang sama dengan dataset.splits")
+    if "{split}" not in ds.image_dir or "{split}" not in ds.mask_dir:
+        raise ConfigError("base.yaml: dataset.image_dir dan mask_dir harus memuat '{split}'")
+    if not 0 < base.check.min_color_vote_share <= 1:
+        raise ConfigError("base.yaml: check.min_color_vote_share harus di antara 0 dan 1")
+    if not 0 <= base.check.alignment_margin < 1:
+        raise ConfigError("base.yaml: check.alignment_margin harus di antara 0 dan 1")
+    if not 0 <= base.check.overlay_alpha <= 1:
+        raise ConfigError("base.yaml: check.overlay_alpha harus di antara 0 dan 1")
     for name in base.experiment.models:
         if name not in models:
             raise ConfigError(f"base.yaml: experiment.models menyebut '{name}', tetapi configs/models/{name}.yaml tidak ada")

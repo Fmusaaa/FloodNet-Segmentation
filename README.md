@@ -56,8 +56,8 @@ doi: 10.1109/ACCESS.2021.3090981.
 | Perintah | Fungsi | Tersedia |
 |---|---|---|
 | `floodnet config` | Muat & validasi `configs/`, tampilkan ringkasan dan hash | F1 ✅ |
-| `floodnet check` | Integritas data, verifikasi ID kelas dari mask, statistik kelas, daftar split | F2 |
-| `floodnet cache` | Perkecil 4000×3000 → 1024×768 (sekali) | F2 |
+| `floodnet check` | Integritas data, verifikasi ID kelas dari mask, statistik kelas, daftar split | F2 ✅ |
+| `floodnet cache` | Perkecil 4000×3000 → 1024×768 (sekali) | F2 ✅ |
 | `floodnet train --model m1_unet_r34 --seed 42` | Latih satu run (`--all` = 9 run) | F3 |
 | `floodnet status` | Run mana yang sudah selesai | F3 |
 | `floodnet evaluate` | Metrik test dari checkpoint terbaik (val) | F3 |
