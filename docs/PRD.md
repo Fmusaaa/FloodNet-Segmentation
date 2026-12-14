@@ -1,0 +1,481 @@
+# PRD — Segmentasi Semantik Multikelas Citra Udara Pascabanjir (FloodNet): U-Net vs DeepLabV3+
+
+| Item | Nilai |
+|---|---|
+| Nama proyek | `floodnet-seg` (folder `~/FloodNet-Segmentation`) |
+| Versi PRD | 1.0 — 14 Desember 2026 |
+| Status | **DISETUJUI ARAH**; keputusan default di §17 berlaku kecuali penulis mengubahnya sebelum Fase 2 |
+| Dibangun | **Dari nol** di sesi Claude Code baru. Proyek lama (`~/Segmentation-U-Net`, biner 2 label) hanya rujukan pengalaman |
+| Luaran | Kode yang dapat direproduksi + hasil eksperimen + naskah paper template AICT (Inggris + draf Indonesia) + bahan presentasi |
+
+## Daftar isi
+
+1. Latar belakang dan alasan pindah ke FloodNet
+2. Tujuan, pertanyaan penelitian, hipotesis
+3. Ruang lingkup
+4. Cara kerja asisten kode
+5. Dataset FloodNet
+6. Model
+7. Pelatihan
+8. Desain eksperimen
+9. Evaluasi dan statistik
+10. Reprodusibilitas
+11. Arsitektur perangkat lunak
+12. Antarmuka perintah (CLI)
+13. Luaran eksperimen
+14. Paper
+15. Dokumentasi dan bahan belajar
+16. Fase kerja dan kriteria selesai
+17. Keputusan (default)
+18. Risiko
+19. Glosarium
+20. Catatan perubahan
+
+---
+
+## 1. Latar belakang dan alasan pindah ke FloodNet
+
+Proyek sebelumnya memakai dataset Flood Area Segmentation (290 foto) dengan **mask biner**: setiap piksel hanya
+"banjir" (1) atau "bukan banjir" (0). Masalahnya bukan pada perbandingan U-Net vs DeepLabV3+, tetapi pada datanya:
+segmentasi biner terlalu sederhana dan tidak bisa menunjukkan, misalnya, **jalan mana yang tergenang** atau **bangunan
+mana yang terendam**.
+
+**FloodNet** (Rahnemoonfar dkk., IEEE Access 2021) berisi foto drone resolusi tinggi pascabadai Harvey dengan mask
+**10 kelas**. Ini segmentasi **multikelas**: setiap piksel diberi satu dari 10 label. Model harus membedakan:
+
+- objek tergenang vs tidak tergenang (bangunan, jalan);
+- air banjir vs air alami (kolam, perairan);
+- objek kecil dan jarang (kendaraan, kolam renang).
+
+Inilah nilai tambah yang diminta dosen ("lebih dari 2 label") dan lebih relevan untuk tanggap bencana.
+
+Pelajaran dari proyek lama yang diterapkan di sini:
+
+| Pelajaran | Penerapan |
+|---|---|
+| Ada pasangan foto–mask rusak | Pemeriksaan integritas wajib di Fase 2 |
+| Perbandingan tanpa encoder sama sulit ditafsirkan | Tambah run kontrol DeepLabV3+ ResNet-34 (K3) |
+| Satu run per model rawan kebetulan | 3 seed per model (K4) + uji berpasangan per foto |
+| Training mati saat sesi chat ditutup | Training dijalankan dengan `nohup`, bisa dilanjutkan |
+| CSV rusak setelah dibuka di Excel | Hasil mentah hanya-baca; laporan dibangun ulang dari hasil mentah |
+| Paper butuh info GPU, CPU, versi pustaka | Dicatat otomatis di setiap run |
+
+## 2. Tujuan, pertanyaan penelitian, hipotesis
+
+### 2.1 Tujuan
+
+| # | Tujuan | Ukuran keberhasilan |
+|---|---|---|
+| T1 | Melatih U-Net + ResNet-34 dan DeepLabV3+ + ResNet-50 untuk segmentasi 10 kelas FloodNet | mIoU test dilaporkan (rerata ± sd 3 seed) |
+| T2 | Membandingkan kedua model secara adil dan teruji statistik | Wilcoxon berpasangan per foto + koreksi Holm |
+| T3 | Memisahkan pengaruh **arsitektur decoder** dari pengaruh **ukuran encoder** | Run kontrol DeepLabV3+ ResNet-34 |
+| T4 | Menganalisis kelas sulit (tergenang vs tidak, air banjir vs air alami, objek kecil) | IoU per kelas + confusion matrix |
+| T5 | Mengukur efisiensi | Parameter, GFLOPs, latensi GPU/CPU, waktu latih |
+| T6 | Naskah paper template AICT | ≥ 50 referensi; ≥ 70% jurnal; ≥ 70% jurnal terbit 2023–2026 |
+| T7 | Bahan presentasi yang bisa dijelaskan sendiri | `docs/PENJELASAN.md` (§15) |
+
+### 2.2 Pertanyaan penelitian
+
+| RQ | Pertanyaan |
+|---|---|
+| RQ1 | Seberapa baik U-Net-ResNet34 dan DeepLabV3+-ResNet50 menyegmentasi 10 kelas FloodNet (mIoU, Dice, akurasi piksel)? |
+| RQ2 | Apakah perbedaan keduanya signifikan secara statistik? |
+| RQ3 | Seberapa besar perbedaan itu berasal dari decoder dan seberapa besar dari encoder (ResNet-34 vs ResNet-50)? |
+| RQ4 | Kelas mana yang paling sulit, dan kesalahan apa yang paling sering (mis. jalan tergenang ↔ jalan kering, air ↔ jalan tergenang)? |
+| RQ5 | Bagaimana kompromi akurasi vs kecepatan kedua model untuk pemakaian di lapangan? |
+
+### 2.3 Hipotesis (dikunci sebelum training)
+
+| H | Pernyataan | Diuji dengan |
+|---|---|---|
+| H1 | DeepLabV3+-R50 ≥ U-Net-R34 dalam mIoU (konteks multi-skala ASPP + encoder lebih besar) | M2 vs M1 |
+| H2 | Pada encoder yang sama (R34), perbedaan decoder lebih kecil daripada perbedaan M1 vs M2 | M1 vs M3, M3 vs M2 |
+| H3 | U-Net unggul pada kelas kecil/tipis (kendaraan, kolam, tepi jalan) karena skip connection multi-skala | IoU per kelas |
+| H4 | Kelas tersulit: kendaraan, kolam, dan pasangan tergenang/tidak tergenang | IoU per kelas + confusion matrix |
+| H5 | DeepLabV3+-R50 lebih lambat dan lebih berat daripada U-Net-R34 | Tabel efisiensi |
+
+Arah H1 dan H3 belum pasti; hasil apa pun dilaporkan apa adanya.
+
+## 3. Ruang lingkup
+
+**Masuk:**
+- Dataset FloodNet-Supervised v1.0, split resmi train/val/test.
+- M1: U-Net + ResNet-34 (ImageNet). M2: DeepLabV3+ + ResNet-50 (ImageNet). M3 (kontrol): DeepLabV3+ + ResNet-34.
+- Loss Cross Entropy + Dice, optimizer AdamW, augmentasi (selalu aktif).
+- 3 seed per model; uji statistik; analisis per kelas; efisiensi.
+- Naskah paper Inggris (template AICT) + draf Indonesia.
+
+**Keluar:**
+- Tugas VQA dan klasifikasi gambar FloodNet.
+- Model lain (PSPNet, SegFormer, SAM): hanya rujukan literatur.
+- Semi-supervised (gambar tak berlabel FloodNet Track 2).
+
+## 4. Cara kerja asisten kode (Claude Code)
+
+1. Baca PRD bagian fase yang dikerjakan. Sebelum tiap fase, jelaskan singkat **apa** dan **kenapa** dalam bahasa Indonesia sederhana.
+2. Identifier bahasa Inggris; komentar, docstring, pesan CLI, dan grafik laporan dalam bahasa Indonesia; gambar paper dalam bahasa Inggris.
+3. Semua angka (seed, ukuran, hiperparameter, ambang, ID kelas) hanya dari `configs/`. Tidak ada angka ajaib di kode.
+4. **Data test tidak pernah dipakai** untuk memilih epoch, hiperparameter, atau ambang. Pemilihan model hanya dari val.
+5. Keputusan §17 tidak diubah setelah melihat hasil test; perubahan dicatat di §20.
+6. Tidak meng-commit dataset, checkpoint, atau hasil mentah besar.
+7. Setiap fase ditutup dengan `pytest` lulus + perintah verifikasi + commit bernomor fase (`F3: ...`).
+8. Laporkan hasil apa adanya, termasuk yang tidak signifikan atau gagal.
+9. Untuk perintah yang lama (training), jalankan sebagai proses latar dengan log ke berkas; jangan menunggu di foreground.
+10. Bila ada fakta yang belum pasti (ID kelas, jumlah split), **periksa dari data**, jangan menebak.
+
+## 5. Dataset FloodNet
+
+### 5.1 Sumber
+
+| Item | Nilai | Status |
+|---|---|---|
+| Nama | FloodNet-Supervised v1.0 | README resmi |
+| Repo | https://github.com/BinaLab/FloodNet-Supervised_v1.0 | README resmi |
+| Unduhan | Dropbox (link di README repo) | README resmi; ukuran total tidak disebut |
+| Isi | 2.343 foto RGB 4000 × 3000 px + mask segmentasi, diambil dengan DJI Mavic Pro pascabadai Harvey | README resmi |
+| Split | ±60/20/20%; jumlah per split **diharapkan** train 1.445, val 450, test 448 | **Verifikasi di Fase 2** |
+| Lisensi | Community Data License Agreement – Permissive 1.0 (https://cdla.io/permissive-1-0/) | README resmi |
+| Sitasi | M. Rahnemoonfar, T. Chowdhury, A. Sarkar, D. Varshney, M. Yari, R. R. Murphy, "FloodNet: A High Resolution Aerial Imagery Dataset for Post Flood Scene Understanding," *IEEE Access*, vol. 9, pp. 89644–89654, 2021, doi: 10.1109/ACCESS.2021.3090981 | README resmi |
+| Lokasi lokal | `data/raw/FloodNet-Supervised_v1.0/` (gitignore) | — |
+
+Penulis mengunduh sendiri dari Dropbox, lalu mengekstrak ke `data/raw/`. Asisten kode tidak mengunduh atas nama penulis.
+
+### 5.2 Kelas
+
+README menulis daftar bernomor 1–10. **Nilai piksel sebenarnya di mask harus diperiksa** (kemungkinan besar 0–9).
+`configs/classes.yaml` diisi **setelah** pemeriksaan:
+
+| Urutan README | Kelas | Kelompok analisis |
+|---|---|---|
+| 1 | Background | latar |
+| 2 | Building Flooded | tergenang |
+| 3 | Building Non-Flooded | tidak tergenang |
+| 4 | Road Flooded | tergenang |
+| 5 | Road Non-Flooded | tidak tergenang |
+| 6 | Water | air |
+| 7 | Tree | vegetasi |
+| 8 | Vehicle | objek kecil |
+| 9 | Pool | objek kecil / air |
+| 10 | Grass | vegetasi |
+
+Warna untuk visualisasi ditetapkan sekali di `classes.yaml` dan dipakai konsisten di semua gambar.
+
+### 5.3 Pemeriksaan integritas (wajib, Fase 2)
+
+| Cek | Tindakan bila gagal |
+|---|---|
+| Setiap foto punya mask (pencocokan nama, mis. `*_lab.png`) | Laporkan; foto tanpa mask dikeluarkan |
+| Foto & mask terbaca, ukurannya sama | Buang, catat alasannya |
+| Nilai piksel mask ⊆ himpunan ID kelas | Laporkan nilai asing; **berhenti dan tanya penulis** sebelum memetakan |
+| Jumlah per split | Bandingkan dengan 1.445 / 450 / 448; catat selisih |
+| Duplikat antar-split (hash persepsi) | Laporkan (kebocoran data) |
+| Statistik | Frekuensi piksel per kelas per split; jumlah foto yang memuat tiap kelas |
+
+Keluaran: `results/data/integrity.csv`, `results/data/class_stats.csv`, `results/data/RINGKASAN_DATA.md`.
+
+### 5.4 Prapemrosesan
+
+| Langkah | Nilai | Alasan |
+|---|---|---|
+| Resize offline (cache) | Foto 4000×3000 → **1024×768** (INTER_AREA); mask → 1024×768 (NEAREST) | 12 juta piksel per foto terlalu berat; rasio 4:3 dipertahankan; 768 dan 1024 kelipatan 32 |
+| Training | Potongan acak **512×512** dari citra 1024×768 + augmentasi | Batch muat di GPU 8–16 GB |
+| Validasi & test | Citra **utuh 1024×768**, tanpa augmentasi | Konteks penuh; sama untuk semua model |
+| Normalisasi | Rerata/sd ImageNet | Encoder pralatih ImageNet |
+| Resolusi evaluasi | 1024×768 terhadap mask yang di-resize NEAREST | Dicatat jelas di paper (K6) |
+
+### 5.5 Pembagian data
+
+Memakai **split resmi**: train untuk melatih, val untuk early stopping & pemilihan checkpoint, test **hanya sekali** di
+akhir untuk angka paper. Tidak memakai cross-validation karena test resmi (±448 foto) cukup besar dan membuat hasil
+sebanding dengan literatur FloodNet.
+
+## 6. Model
+
+| ID | Model | Encoder | Bobot awal | Peran |
+|---|---|---|---|---|
+| **M1** | U-Net | ResNet-34 | ImageNet | Model utama 1 (rencana penulis) |
+| **M2** | DeepLabV3+ | ResNet-50 | ImageNet | Model utama 2 (rencana penulis) |
+| **M3** | DeepLabV3+ | ResNet-34 | ImageNet | **Kontrol**: encoder sama dengan M1, untuk memisahkan efek decoder vs encoder |
+
+Implementasi: `segmentation_models_pytorch` (smp) dengan `classes = 10`, keluaran logit 10 kanal → softmax → argmax.
+
+- **U-Net**: decoder 5 tahap (256, 128, 64, 32, 16 kanal), skip connection di setiap skala.
+- **DeepLabV3+**: output stride 16, ASPP (atrous rate 12/24/36, separable), satu skip fitur tingkat rendah stride 4,
+  upsampling ×4 (bawaan smp).
+
+## 7. Pelatihan
+
+### 7.1 Hiperparameter (sama untuk M1–M3)
+
+| Parameter | Nilai |
+|---|---|
+| Masukan latih | Potongan 512×512 dari citra 1024×768 |
+| Batch | 8 (turunkan ke 4 bila VRAM < 12 GB; dicatat) |
+| Optimizer | AdamW, lr 3 × 10⁻⁴, weight decay 10⁻⁴ |
+| Jadwal lr | Warmup linear 3 epoch, lalu cosine annealing |
+| Epoch maksimum | 100 |
+| Early stopping | Patience 20 pada **mIoU val**; simpan checkpoint terbaik |
+| Loss | Cross Entropy + Dice multikelas (softmax), bobot 1 : 1 |
+| Bobot kelas di CE | Tidak (K5); ketidakseimbangan kelas dianalisis di hasil |
+| Presisi | AMP (float16) di CUDA, dicatat |
+| Seed | 3 seed per model: 42, 43, 44 (K4) |
+
+### 7.2 Augmentasi (selalu aktif pada data latih)
+
+| Augmentasi | Parameter |
+|---|---|
+| Random scale + crop | Skala 0,5–1,5 dari 1024×768, lalu potong 512×512 (pad bila perlu, label pad = diabaikan) |
+| Flip horizontal & vertikal | p = 0,5 masing-masing (citra udara tidak punya arah atas/bawah) |
+| Rotasi 90° acak | p = 0,5 |
+| Kecerahan, kontras, saturasi | ±20% |
+| Hue | ±5° |
+| Blur Gauss | p = 0,1 |
+
+Piksel padding diberi label `ignore_index` (mis. 255) dan diabaikan oleh loss dan metrik.
+
+### 7.3 Ketahanan pelatihan
+
+- Bisa dilanjutkan: run yang sudah punya `test_metrics.csv` dilewati; checkpoint `last.pt` per epoch untuk lanjut di tengah.
+- Training dijalankan dengan `nohup` + log berkas.
+- `run_info.json` per run: GPU, VRAM, CPU, OS, versi Python/PyTorch/CUDA/smp, git commit, hash konfigurasi, hash daftar
+  split, seed, waktu, epoch berhenti, epoch terbaik, mIoU val terbaik.
+
+## 8. Desain eksperimen
+
+| ID | Model | Seed | Jumlah run |
+|---|---|---|---|
+| M1 | U-Net + ResNet-34 | 42, 43, 44 | 3 |
+| M2 | DeepLabV3+ + ResNet-50 | 42, 43, 44 | 3 |
+| M3 | DeepLabV3+ + ResNet-34 (kontrol) | 42, 43, 44 | 3 |
+| **Total** | | | **9 run** |
+
+Perkiraan waktu (GPU kelas RTX 3060/T4, 1.445 foto, potongan 512): ±1–2 jam per run, **±10–18 jam total**. Urutan
+eksekusi: M1-s42 → M2-s42 → M3-s42 (hasil awal lengkap), lalu seed 43 dan 44. Bila waktu GPU kurang, minimal 1 seed per
+model dan keterbatasan ini ditulis di paper.
+
+Perbandingan terencana:
+1. M1 vs M2 — pertanyaan utama (rencana penulis).
+2. M1 vs M3 — efek decoder (encoder sama, ResNet-34).
+3. M3 vs M2 — efek encoder (decoder sama, DeepLabV3+).
+
+## 9. Evaluasi dan statistik
+
+### 9.1 Metrik (pada test, 1024×768, piksel `ignore` dikecualikan)
+
+| Metrik | Definisi | Peran |
+|---|---|---|
+| **mIoU** | Rerata IoU 10 kelas dari confusion matrix gabungan seluruh test | **Metrik utama** (standar FloodNet) |
+| IoU per kelas | TPₖ / (TPₖ + FPₖ + FNₖ) | Analisis kelas sulit |
+| Mean Dice | Rerata Dice 10 kelas | Diminta rencana penulis |
+| Pixel accuracy | Piksel benar / semua piksel | Diminta rencana penulis (didominasi kelas besar, jangan jadi acuan tunggal) |
+| Mean class accuracy | Rerata recall per kelas | Pelengkap untuk kelas tidak seimbang |
+| Confusion matrix | 10 × 10, dinormalisasi per baris | Melihat kelas yang tertukar |
+| mIoU kelompok "tergenang" | Rerata IoU Building Flooded, Road Flooded | Relevansi tanggap bencana |
+| mIoU per foto | Rerata IoU kelas yang muncul di GT atau prediksi foto itu | Bahan uji berpasangan |
+
+### 9.2 Statistik
+
+| Analisis | Metode |
+|---|---|
+| Variasi antar-seed | Rerata ± sd mIoU dari 3 seed |
+| Selang kepercayaan | Bootstrap atas foto test (2.000 resampel) untuk mIoU gabungan |
+| Uji berpasangan antar-model | **Wilcoxon signed-rank** pada mIoU per foto (rerata 3 seed per foto), dua sisi |
+| Koreksi uji berganda | **Holm** atas 3 perbandingan §8, α = 0,05 |
+| Ukuran efek | Rank-biserial r |
+| Per kelas | Selisih IoU per kelas + CI bootstrap; dilaporkan deskriptif (tanpa klaim signifikansi per kelas) |
+
+### 9.3 Analisis tambahan
+
+- Kelas tersulit dan pasangan kelas yang paling sering tertukar (dari confusion matrix).
+- Contoh visual: foto, ground truth, M1, M2 dengan palet kelas yang sama.
+- Kasus gagal: 5 foto test dengan mIoU terendah untuk tiap model + dugaan penyebab.
+- Efisiensi: parameter, GFLOPs (1024×768), latensi median GPU & CPU (5 pemanasan + 30 ulangan, batch 1), waktu latih per run.
+- Pembanding literatur: angka baseline FloodNet dari paper aslinya dan paper lain **setelah dibaca dari PDF**, dengan catatan perbedaan protokol (resolusi, split, epoch).
+
+## 10. Reprodusibilitas
+
+| Item | Penerapan |
+|---|---|
+| Konfigurasi | `configs/base.yaml` + `configs/classes.yaml` + satu berkas per model |
+| Versi | `requirements.txt` dipatok; versi terpakai dicatat di `run_info.json` |
+| Data | Daftar file per split + hash SHA-256 disimpan di `results/splits/`; dicek tiap run |
+| Hasil | `results/runs/<model>/seed<k>/` tidak diedit manual; laporan dibangun ulang |
+| Naskah | Angka di paper diisi otomatis dari hasil mentah oleh skrip |
+
+## 11. Arsitektur perangkat lunak
+
+```
+FloodNet-Segmentation/
+├── CLAUDE.md                  aturan permanen (ringkasan §4)
+├── README.md                  pasang, unduh data, jalankan, definisi eksperimen
+├── pyproject.toml             paket `floodnet_seg` + perintah `floodnet`
+├── requirements.txt
+├── configs/
+│   ├── base.yaml              data, latih, augmentasi, evaluasi, statistik, laporan
+│   ├── classes.yaml           ID → nama, kelompok, warna (diisi setelah verifikasi data)
+│   └── models/                m1_unet_r34.yaml, m2_deeplab_r50.yaml, m3_deeplab_r34.yaml
+├── data/                      (gitignore) raw/, cache/1024x768/
+├── src/floodnet_seg/
+│   ├── config.py
+│   ├── data/                  integrity.py, splits.py, cache.py, dataset.py, transforms.py
+│   ├── models/                factory.py, losses.py (CE + Dice multikelas, ignore_index)
+│   ├── training/              trainer.py (AMP, warmup+cosine, early stop, resume), predict.py
+│   ├── evaluation/            metrics.py (confusion matrix), stats.py, efficiency.py
+│   ├── reporting/             tables.py, figures.py, summary.py
+│   ├── utils/                 runtime.py (seed, device, info sistem), synthetic.py (data uji 10 kelas)
+│   └── cli.py
+├── tests/                     pytest (§11.1)
+├── docs/
+│   ├── PRD.md, PENJELASAN.md, KAJIAN_PUSTAKA.md
+│   └── paper/                 AICT_Paper_Template.docx, references.json (salinan proyek lama), build_paper*.py, figures/
+├── notebooks/train_colab.ipynb   opsional
+└── results/                   (gitignore kecuali ringkasan kecil)
+```
+
+### 11.1 Pengujian (pytest)
+
+| Tes | Yang dicek |
+|---|---|
+| `test_integrity` | Mask berukuran beda, nilai kelas asing, foto tanpa mask terdeteksi (data sintetis) |
+| `test_transforms` | Foto & mask berubah sinkron; label tetap integer kelas; padding = ignore_index |
+| `test_losses` | CE+Dice benar pada contoh kecil; ignore_index diabaikan |
+| `test_metrics` | mIoU, IoU per kelas, Dice, pixel accuracy pada confusion matrix buatan tangan |
+| `test_stats` | Holm & Wilcoxon cocok dengan SciPy; rank-biserial pada contoh tangan |
+| `test_models` | M1–M3 menghasilkan 10×H×W untuk masukan 512×512 dan 1024×768 |
+| `test_smoke` | `floodnet all --smoke` jalan ujung ke ujung pada data sintetis 10 kelas |
+
+## 12. Antarmuka perintah (CLI)
+
+```bash
+floodnet check                              # integritas data, statistik kelas, daftar split
+floodnet cache                              # resize 4000×3000 → 1024×768 (sekali)
+floodnet train --model m1_unet_r34 --seed 42
+floodnet train --all                        # 9 run sesuai urutan §8
+floodnet status                             # run mana yang sudah selesai
+floodnet evaluate                           # metrik test dari checkpoint terbaik
+floodnet efficiency
+floodnet report                             # tabel, statistik, grafik, RINGKASAN.md
+floodnet all --smoke                        # uji jalur cepat → results_smoke/
+```
+
+## 13. Luaran eksperimen
+
+### 13.1 Tabel
+
+| Tabel | Isi |
+|---|---|
+| T1 Utama | M1, M2, M3: mIoU (± sd seed, CI), mean Dice, pixel accuracy, mean class accuracy |
+| T2 Per kelas | IoU 10 kelas untuk M1, M2, M3 (+ selisih) |
+| T3 Statistik | 3 perbandingan: selisih, CI, menang/kalah per foto, p Holm, r |
+| T4 Efisiensi | Parameter, GFLOPs, latensi GPU/CPU, waktu latih |
+| T5 Kasus gagal | 5 foto terburuk per model + dugaan penyebab |
+| T6 Data | Jumlah foto per split, frekuensi piksel per kelas |
+| T7 Literatur | Angka baseline FloodNet dari paper lain + catatan perbedaan protokol |
+
+### 13.2 Grafik
+
+| Grafik | Isi |
+|---|---|
+| G1 | Diagram alur & arsitektur M1/M2 (Gambar 1 paper) |
+| G2 | Distribusi piksel per kelas (ketidakseimbangan kelas) |
+| G3 | Batang IoU per kelas M1 vs M2 vs M3 |
+| G4 | Confusion matrix ternormalisasi M1 dan M2 |
+| G5 | Kurva loss & mIoU val per epoch |
+| G6 | Contoh prediksi berwarna: foto, GT, M1, M2 |
+| G7 | Akurasi vs latensi |
+| G8 | Kasus gagal |
+
+## 14. Paper
+
+| Item | Nilai |
+|---|---|
+| Template | AICT (`docs/paper/AICT_Paper_Template.docx`), bahasa Inggris + draf Indonesia |
+| Judul usulan | *U-Net Versus DeepLabV3+ for Multi-Class Semantic Segmentation of Post-Flood UAV Imagery on FloodNet* |
+| Judul Indonesia | *U-Net versus DeepLabV3+ untuk Segmentasi Semantik Multikelas Citra UAV Pascabanjir pada FloodNet* |
+
+Struktur: Abstrak (150–250 kata) → 1 Pendahuluan → 2 Penelitian Terkait (2.1 segmentasi banjir dari UAV & FloodNet,
+2.2 U-Net vs DeepLab pada data banjir/air, 2.3 kelas tidak seimbang & praktik evaluasi, 2.4 celah) → 3 Metodologi
+(3.1 kerangka G1, 3.2 rumus loss & metrik, 3.3 dataset, 3.4 metrik, 3.5 setup) → 4 Hasil & Pembahasan (4.1 utama,
+4.2 per kelas & confusion, 4.3 kontrol encoder, 4.4 efisiensi, 4.5 visual & galat, 4.6 pembahasan + literatur) →
+5 Kesimpulan → penutup.
+
+Aturan referensi (template AICT): ≥ 50 entri; ≥ 70% jurnal peer-review; ≥ 70% jurnal terbit 2023–2026; sitasi diri
+≤ 15%; format IEEE. Metadata diverifikasi via Crossref (DOI, volume, halaman). `references.json` dari proyek lama boleh
+dipakai ulang untuk rujukan yang relevan (FloodNet, U-Net, DeepLabV3+, segmentasi banjir UAV, statistik), lalu ditambah
+pencarian baru khusus FloodNet multikelas dan kelas tidak seimbang. Matriks masalah–metode–hasil ditulis di
+`docs/KAJIAN_PUSTAKA.md` sebelum naskah.
+
+## 15. Dokumentasi dan bahan belajar
+
+`docs/PENJELASAN.md`, bahasa Indonesia sederhana dengan analogi:
+
+1. Konsep: segmentasi biner vs multikelas; softmax & argmax; U-Net; DeepLabV3+ (atrous, ASPP); ResNet-34 vs ResNet-50;
+   transfer learning; Cross Entropy & Dice; mIoU, IoU per kelas, Dice, pixel accuracy; confusion matrix;
+   ketidakseimbangan kelas; Wilcoxon & Holm.
+2. Alur proyek dari unduh data sampai paper.
+3. Penjelasan fungsi inti baris demi baris (dataset & augmentasi, loss, loop latih, metrik, statistik).
+4. Cara membaca setiap tabel dan grafik.
+5. Jawaban RQ1–RQ5 dengan angka.
+6. Pertanyaan yang mungkin muncul saat presentasi + jawabannya.
+
+## 16. Fase kerja dan kriteria selesai
+
+| Fase | Pekerjaan | Kriteria selesai |
+|---|---|---|
+| F0 | Baca PRD, konfirmasi keputusan §17 dengan penulis | Keputusan dikunci |
+| F1 | Kerangka: pyproject, CLAUDE.md, config, CLI, venv, pytest kosong, git + repo GitHub private baru | `pytest` lulus; `floodnet --help` jalan |
+| F2 | Data: penulis mengunduh; `check` (integritas, ID kelas, jumlah split) → isi `classes.yaml`; `cache` | `RINGKASAN_DATA.md`; ID kelas terverifikasi |
+| F3 | Model, loss, augmentasi, trainer, metrik, prediksi | `floodnet all --smoke` lulus di Mac |
+| F4 | Statistik, efisiensi, laporan, grafik | Smoke report lengkap |
+| F5 | Notebook/skrip GPU + push; training 9 run di GPU | 9/9 run selesai, `floodnet status` hijau |
+| F6 | `floodnet report` pada hasil nyata | `RINGKASAN.md` menjawab H1–H5 |
+| F7 | Kajian pustaka + verifikasi referensi | ≥ 50 rujukan memenuhi §14 |
+| F8 | Naskah Inggris + draf Indonesia | Docx lolos cek aturan template |
+| F9 | `PENJELASAN.md` | Lengkap sesuai §15 |
+| F10 | Rilis: README final, repo publik saat paper dikirim | Repo bisa di-clone dan dijalankan ulang |
+
+## 17. Keputusan (default berlaku kecuali diubah penulis di F0)
+
+| # | Keputusan | Default | Alasan |
+|---|---|---|---|
+| K1 | Model utama | M1 U-Net-R34 vs M2 DeepLabV3+-R50 | Rencana penulis |
+| K2 | Bobot awal | ImageNet | Rencana penulis |
+| K3 | Run kontrol M3 (DeepLabV3+-R34) | **Ikut** | Tanpa ini, selisih M1–M2 tidak bisa dipisah antara decoder vs encoder |
+| K4 | Jumlah seed | **3** (minimal 1 bila GPU terbatas) | Mengurangi efek kebetulan; sd antar-seed dilaporkan |
+| K5 | Bobot kelas di CE | **Tidak** | Rencana penulis (CE + Dice); Dice sudah membantu kelas kecil |
+| K6 | Resolusi | Cache 1024×768, latih crop 512, evaluasi 1024×768 | Kompromi akurasi–biaya; dicatat di paper |
+| K7 | Split | Resmi train/val/test | Sebanding dengan literatur |
+| K8 | Tempat training | GPU NVIDIA milik penulis, sama untuk semua run | Waktu & latensi sebanding |
+| K9 | Repo | GitHub baru, private selama pengerjaan | Proyek baru |
+| K10 | Bahasa naskah | Inggris + draf Indonesia | Template AICT |
+
+## 18. Risiko
+
+| Risiko | Mitigasi |
+|---|---|
+| ID kelas di mask beda dari README | Diperiksa di F2; berhenti dan tanya bila ada nilai asing |
+| Unduhan Dropbox besar/terputus | Penulis mengunduh ulang; cek jumlah file vs §5.3 |
+| VRAM tidak cukup untuk DeepLabV3+-R50 batch 8 | Batch 4 + AMP; dicatat untuk semua model |
+| Training 9 run terlalu lama | Urutan seed 42 dulu untuk ketiga model; seed lain menyusul |
+| Kelas kecil (Vehicle, Pool) IoU sangat rendah | Dilaporkan per kelas; dibahas sebagai keterbatasan |
+| Resolusi 1024×768 menghapus detail kecil | Disebut di paper; opsional evaluasi resolusi penuh pada subset |
+| Sesi chat ditutup saat training | `nohup` + resume |
+| Disk penuh | Cache 1024×768 (JPEG/PNG) jauh lebih kecil dari asli; asli boleh dihapus setelah cache bila perlu |
+
+## 19. Glosarium
+
+| Istilah | Arti |
+|---|---|
+| Segmentasi multikelas | Setiap piksel diberi satu dari 10 label |
+| Softmax / argmax | Ubah 10 skor menjadi peluang / pilih kelas dengan peluang tertinggi |
+| mIoU | Rerata IoU semua kelas |
+| Confusion matrix | Tabel kelas asli vs kelas tebakan |
+| ignore_index | Label piksel yang tidak dihitung (mis. padding) |
+| ASPP | Beberapa konvolusi atrous dengan jangkauan berbeda dijalankan bersamaan untuk konteks multi-skala |
+| Seed | Angka awal pengacak; beda seed = beda urutan acak pelatihan |
+
+## 20. Catatan perubahan
+
+| Tanggal | Versi | Perubahan |
+|---|---|---|
+| 14 Des 2026 | 1.0 | Dokumen awal: pindah dari Flood Area Segmentation (biner) ke FloodNet (10 kelas); U-Net-R34 vs DeepLabV3+-R50 + kontrol DeepLabV3+-R34 |

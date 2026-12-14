@@ -1,0 +1,1072 @@
+{
+ "aini": {
+  "match": 1.0,
+  "title": "Comparison of U-Net and Attention U-Net for Binary Flood Segmentation from UAV Imagery",
+  "authors": [
+   "Fariida|Aini",
+   "Muhammad|Akrom",
+   "Gustina|Alfa"
+  ],
+  "container": "Journal of Applied Informatics and Computing",
+  "type": "journal-article",
+  "volume": "10",
+  "issue": "4",
+  "page": "3132-3139",
+  "article": null,
+  "year": 2026,
+  "month": 8,
+  "doi": "10.30871/jaic.v10i4.13263"
+ },
+ "chandio": {
+  "match": 1.0,
+  "title": "Flood Area Segmentation using Semantic Segmentation-based Deep Learning Models",
+  "authors": [
+   "Asghar Ali|Chandio",
+   "Mehwish|Leghari",
+   "|Harris",
+   "Sahil|Umar"
+  ],
+  "container": "Fusion Journal of Engineering and Sciences",
+  "type": "journal-article",
+  "volume": null,
+  "issue": null,
+  "page": null,
+  "article": null,
+  "year": 2025,
+  "month": 11,
+  "doi": "10.64615/fjes...2025.68"
+ },
+ "wieland": {
+  "match": 1.0,
+  "title": "Semantic segmentation of water bodies in very high-resolution satellite and aerial images",
+  "authors": [
+   "Marc|Wieland",
+   "Sandro|Martinis",
+   "Ralph|Kiefl",
+   "Veronika|Gstaiger"
+  ],
+  "container": "Remote Sensing of Environment",
+  "type": "journal-article",
+  "volume": "287",
+  "issue": null,
+  "page": "113452",
+  "article": "113452",
+  "year": 2023,
+  "month": 3,
+  "doi": "10.1016/j.rse.2023.113452"
+ },
+ "mahmoudnia": {
+  "match": 1.0,
+  "title": "GeoAI Framework for Evaluation of Deep Learning Models in Water Body Segmentation",
+  "authors": [
+   "Amirhossein|Mahmoudnia",
+   "Mohammad|Kordmafi"
+  ],
+  "container": "ISPRS Annals of the Photogrammetry, Remote Sensing and Spatial Information Sciences",
+  "type": "journal-article",
+  "volume": "X-4/W8-2025",
+  "issue": null,
+  "page": "465-472",
+  "article": null,
+  "year": 2026,
+  "month": 5,
+  "doi": "10.5194/isprs-annals-x-4-w8-2025-465-2026"
+ },
+ "sinha": {
+  "match": 1.0,
+  "title": "Flood Image Segmentation of UAV Aerial Images using Deep Learning",
+  "authors": [
+   "Rajesh Kumar|Sinha",
+   "Mohit|Kushwaha",
+   "Jaytrilok|Choudhary",
+   "Dhirendra Pratap|Singh",
+   "Manish|Pandey"
+  ],
+  "container": "2024 IEEE International Students' Conference on Electrical, Electronics and Computer Science (SCEECS)",
+  "type": "proceedings-article",
+  "volume": null,
+  "issue": null,
+  "page": "1-6",
+  "article": null,
+  "year": 2024,
+  "month": 2,
+  "doi": "10.1109/sceecs61402.2024.10481993"
+ },
+ "karci": {
+  "match": 1.0,
+  "title": "Deep learning based flood segmentation: evaluating EfficientNet and ResNet for UNet, SegNet and DeepLabV3+",
+  "authors": [
+   "Şeyda|Karcı",
+   "Elif|Özceylan Aslan",
+   "Kazım|Yıldız",
+   "Önder|Demir"
+  ],
+  "container": "Natural Hazards",
+  "type": "journal-article",
+  "volume": "122",
+  "issue": "6",
+  "page": null,
+  "article": "263",
+  "year": 2026,
+  "month": 3,
+  "doi": "10.1007/s11069-026-07972-7"
+ },
+ "bereczky": {
+  "match": 1.0,
+  "title": "Sentinel-1-Based Water and Flood Mapping: Benchmarking Convolutional Neural Networks Against an Operational Rule-Based Processing Chain",
+  "authors": [
+   "Max|Bereczky",
+   "Marc|Wieland",
+   "Christian|Krullikowski",
+   "Sandro|Martinis",
+   "Simon|Plank"
+  ],
+  "container": "IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing",
+  "type": "journal-article",
+  "volume": "15",
+  "issue": null,
+  "page": "2023-2036",
+  "article": null,
+  "year": 2022,
+  "month": null,
+  "doi": "10.1109/jstars.2022.3152127"
+ },
+ "moghimi": {
+  "match": 1.0,
+  "title": "A Comparative Performance Analysis of Popular Deep Learning Models and Segment Anything Model (SAM) for River Water Segmentation in Close-Range Remote Sensing Imagery",
+  "authors": [
+   "Armin|Moghimi",
+   "Mario|Welzel",
+   "Turgay|Celik",
+   "Torsten|Schlurmann"
+  ],
+  "container": "IEEE Access",
+  "type": "journal-article",
+  "volume": "12",
+  "issue": null,
+  "page": "52067-52085",
+  "article": null,
+  "year": 2024,
+  "month": null,
+  "doi": "10.1109/access.2024.3385425"
+ },
+ "simantiris": {
+  "match": 1,
+  "title": "Unsupervised Color-Based Flood Segmentation in UAV Imagery",
+  "authors": [
+   "Georgios|Simantiris",
+   "Costas|Panagiotakis"
+  ],
+  "container": "Remote Sensing",
+  "type": "journal-article",
+  "volume": "16",
+  "issue": "12",
+  "page": "2126",
+  "article": null,
+  "year": 2024,
+  "month": 6,
+  "doi": "10.3390/rs16122126"
+ },
+ "rahnemoonfar": {
+  "match": 1.0,
+  "title": "FloodNet: A High Resolution Aerial Imagery Dataset for Post Flood Scene Understanding",
+  "authors": [
+   "Maryam|Rahnemoonfar",
+   "Tashnim|Chowdhury",
+   "Argho|Sarkar",
+   "Debvrat|Varshney",
+   "Masoud|Yari",
+   "Robin Roberson|Murphy"
+  ],
+  "container": "IEEE Access",
+  "type": "journal-article",
+  "volume": "9",
+  "issue": null,
+  "page": "89644-89654",
+  "article": null,
+  "year": 2021,
+  "month": null,
+  "doi": "10.1109/access.2021.3090981"
+ },
+ "wangy": {
+  "match": 1,
+  "title": "Urban flood extent segmentation and evaluation from real-world surveillance camera images using deep convolutional neural network",
+  "authors": [
+   "Yidi|Wang",
+   "Yawen|Shen",
+   "Behrouz|Salahshour",
+   "Mecit|Cetin",
+   "Khan|Iftekharuddin",
+   "Navid|Tahvildari",
+   "Guoping|Huang",
+   "Devin K.|Harris",
+   "Kwame|Ampofo",
+   "Jonathan L.|Goodall"
+  ],
+  "container": "Environmental Modelling &amp; Software",
+  "type": "journal-article",
+  "volume": "173",
+  "issue": null,
+  "page": "105939",
+  "article": "105939",
+  "year": 2024,
+  "month": 2,
+  "doi": "10.1016/j.envsoft.2023.105939"
+ },
+ "muhadi": {
+  "match": 1.0,
+  "title": "Deep Learning Semantic Segmentation for Water Level Estimation Using Surveillance Camera",
+  "authors": [
+   "Nur Atirah|Muhadi",
+   "Ahmad Fikri|Abdullah",
+   "Siti Khairunniza|Bejo",
+   "Muhammad Razif|Mahadi",
+   "Ana|Mijic"
+  ],
+  "container": "Applied Sciences",
+  "type": "journal-article",
+  "volume": "11",
+  "issue": "20",
+  "page": "9691",
+  "article": null,
+  "year": 2021,
+  "month": 10,
+  "doi": "10.3390/app11209691"
+ },
+ "hernandez": {
+  "match": 1.0,
+  "title": "Flood Detection Using Real-Time Image Segmentation from Unmanned Aerial Vehicles on Edge-Computing Platform",
+  "authors": [
+   "Daniel|Hernández",
+   "José M.|Cecilia",
+   "Juan-Carlos|Cano",
+   "Carlos T.|Calafate"
+  ],
+  "container": "Remote Sensing",
+  "type": "journal-article",
+  "volume": "14",
+  "issue": "1",
+  "page": "223",
+  "article": null,
+  "year": 2022,
+  "month": 1,
+  "doi": "10.3390/rs14010223"
+ },
+ "shokati": {
+  "match": 1.0,
+  "title": "Rapid flood mapping from aerial imagery using fine-tuned SAM and ResNet-backboned U-Net",
+  "authors": [
+   "Hadi|Shokati",
+   "Kay D.|Seufferheld",
+   "Peter|Fiener",
+   "Thomas|Scholten"
+  ],
+  "container": "Hydrology and Earth System Sciences",
+  "type": "journal-article",
+  "volume": "30",
+  "issue": "3",
+  "page": "743-756",
+  "article": null,
+  "year": 2026,
+  "month": 2,
+  "doi": "10.5194/hess-30-743-2026"
+ },
+ "lv": {
+  "match": 1.0,
+  "title": "High-Performance Segmentation for Flood Mapping of HISEA-1 SAR Remote Sensing Images",
+  "authors": [
+   "Suna|Lv",
+   "Lingsheng|Meng",
+   "Deanna|Edwing",
+   "Sihan|Xue",
+   "Xupu|Geng",
+   "Xiao-Hai|Yan"
+  ],
+  "container": "Remote Sensing",
+  "type": "journal-article",
+  "volume": "14",
+  "issue": "21",
+  "page": "5504",
+  "article": null,
+  "year": 2022,
+  "month": 11,
+  "doi": "10.3390/rs14215504"
+ },
+ "fawakherji": {
+  "match": 1.0,
+  "title": "DeepFlood for Inundated Vegetation High-Resolution Dataset for Accurate Flood Mapping and Segmentation",
+  "authors": [
+   "Mulham|Fawakherji",
+   "Jeffrey|Blay",
+   "Matilda|Anokye",
+   "Leila|Hashemi-Beni",
+   "Jennifer|Dorton"
+  ],
+  "container": "Scientific Data",
+  "type": "journal-article",
+  "volume": "12",
+  "issue": "1",
+  "page": null,
+  "article": "271",
+  "year": 2025,
+  "month": 2,
+  "doi": "10.1038/s41597-025-04554-3"
+ },
+ "shaheen": {
+  "match": 1.0,
+  "title": "SwinSegFormer: Advancing Aerial Image Semantic Segmentation for Flood Detection",
+  "authors": [
+   "Muhammad Tariq|Shaheen",
+   "Hafsa|Iqbal",
+   "Numan|Khurshid",
+   "Haleema|Sadia",
+   "Nasir|Saeed"
+  ],
+  "container": "IEEE Open Journal of the Computer Society",
+  "type": "journal-article",
+  "volume": "6",
+  "issue": null,
+  "page": "645-657",
+  "article": null,
+  "year": 2025,
+  "month": null,
+  "doi": "10.1109/ojcs.2025.3565185"
+ },
+ "preetha": {
+  "match": 1.0,
+  "title": "Optimized flood scene segmentation with swin transformer-based architecture",
+  "authors": [
+   "S.|Preetha",
+   "Siva Priya|M S",
+   "P.|Manikandan"
+  ],
+  "container": "Scientific Reports",
+  "type": "journal-article",
+  "volume": "16",
+  "issue": "1",
+  "page": null,
+  "article": "20532",
+  "year": 2026,
+  "month": 3,
+  "doi": "10.1038/s41598-026-39188-x"
+ },
+ "shi": {
+  "match": 1.0,
+  "title": "An Interactive Prompt Based Network for Urban Floods Area Segmentation Using UAV Images",
+  "authors": [
+   "Lingfei|Shi",
+   "Kun|Yang",
+   "Yunfang|Chen",
+   "Gong|Chen"
+  ],
+  "container": "IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing",
+  "type": "journal-article",
+  "volume": "18",
+  "issue": null,
+  "page": "935-948",
+  "article": null,
+  "year": 2025,
+  "month": null,
+  "doi": "10.1109/jstars.2024.3498865"
+ },
+ "sui": {
+  "match": 1.0,
+  "title": "TDBOSegNet: A Semantic Segmentation Model for Typical Disaster-Bearing Objects in UAV Images of Flood Disasters",
+  "authors": [
+   "Yanwei|Sui",
+   "Weifeng|Shan",
+   "Maofa|Wang",
+   "Yu|Yang",
+   "Mengyu|Wang"
+  ],
+  "container": "Canadian Journal of Remote Sensing",
+  "type": "journal-article",
+  "volume": "51",
+  "issue": "1",
+  "page": null,
+  "article": "2589555",
+  "year": 2025,
+  "month": 12,
+  "doi": "10.1080/07038992.2025.2589555"
+ },
+ "charandabi": {
+  "match": 1.0,
+  "title": "TMSA‐Net: Transformer‐Based Multi‐Scale Attention U‐Net for Flood Image Segmentation",
+  "authors": [
+   "Parham|Imanzadeh Charandabi",
+   "Shivakumara|Palaiahnakote",
+   "Apostolos|Antonacopoulos",
+   "Christian|Clausner"
+  ],
+  "container": "CAAI Transactions on Intelligence Technology",
+  "type": "journal-article",
+  "volume": "11",
+  "issue": "4",
+  "page": "1104-1126",
+  "article": null,
+  "year": 2026,
+  "month": 8,
+  "doi": "10.1049/cit2.70169"
+ },
+ "zhao": {
+  "match": 1.0,
+  "title": "Urban Waterlogging Monitoring and Recognition in Low-Light Scenarios Using Surveillance Videos and Deep Learning",
+  "authors": [
+   "Jian|Zhao",
+   "Xing|Wang",
+   "Cuiyan|Zhang",
+   "Jing|Hu",
+   "Jiaquan|Wan",
+   "Lu|Cheng",
+   "Shuaiyi|Shi",
+   "Xinyu|Zhu"
+  ],
+  "container": "Water",
+  "type": "journal-article",
+  "volume": "17",
+  "issue": "5",
+  "page": "707",
+  "article": null,
+  "year": 2025,
+  "month": 2,
+  "doi": "10.3390/w17050707"
+ },
+ "kaushik": {
+  "match": 1.0,
+  "title": "Assessing Geo-Foundational Models for Flood Inundation Mapping: Benchmarking Models for Sentinel-1, Sentinel-2, and Planetscope",
+  "authors": [
+   "Saurabh|Kaushik",
+   "Lalit|Maurya",
+   "Beth|Tellman",
+   "ZhiJie|Zhang"
+  ],
+  "container": "IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing",
+  "type": "journal-article",
+  "volume": "19",
+  "issue": null,
+  "page": "5649-5665",
+  "article": null,
+  "year": 2026,
+  "month": null,
+  "doi": "10.1109/jstars.2026.3656855"
+ },
+ "dewi": {
+  "match": 1.0,
+  "title": "River Area Segmentation Using Sentinel-1 SAR Imagery with Deep-Learning Approach",
+  "authors": [
+   "Ni Putu Karisma|Dewi",
+   "Putu Hendra|Suputra",
+   "A.A. Gede Yudhi|Paramartha",
+   "Luh Joni Erawati|Dewi",
+   "Pariwate|Varnakovida",
+   "Kadek Yota Ernanda|Aryanto"
+  ],
+  "container": "Geomatics and Environmental Engineering",
+  "type": "journal-article",
+  "volume": "19",
+  "issue": "4",
+  "page": "39-63",
+  "article": null,
+  "year": 2025,
+  "month": 7,
+  "doi": "10.7494/geom.2025.19.4.39"
+ },
+ "polushko": {
+  "match": 1.0,
+  "title": "BlessemFlood21: A High-Resolution Georeferenced Dataset for Advanced Analysis of River Flood Scenarios",
+  "authors": [
+   "Vladyslav|Polushko",
+   "Alexander|Jenal",
+   "Jens|Bongartz",
+   "Immanuel|Weber",
+   "Damjan|Hatic",
+   "Ronald|Rösch",
+   "Thomas|März",
+   "Markus|Rauhut",
+   "Andreas|Weinmann"
+  ],
+  "container": "IEEE Access",
+  "type": "journal-article",
+  "volume": "12",
+  "issue": null,
+  "page": "176389-176405",
+  "article": null,
+  "year": 2024,
+  "month": null,
+  "doi": "10.1109/access.2024.3487413"
+ },
+ "khan": {
+  "match": 1.0,
+  "title": "Multi-Scale and Context-Aware Framework for Flood Segmentation in Post-Disaster High Resolution Aerial Images",
+  "authors": [
+   "Sultan Daud|Khan",
+   "Saleh|Basalamah"
+  ],
+  "container": "Remote Sensing",
+  "type": "journal-article",
+  "volume": "15",
+  "issue": "8",
+  "page": "2208",
+  "article": null,
+  "year": 2023,
+  "month": 4,
+  "doi": "10.3390/rs15082208"
+ },
+ "andrew": {
+  "match": 1.0,
+  "title": "Convolutional Neural Network-Based Deep Learning Approach for Automatic Flood Mapping Using NovaSAR-1 and Sentinel-1 Data",
+  "authors": [
+   "Ogbaje|Andrew",
+   "Armando|Apan",
+   "Dev Raj|Paudyal",
+   "Kithsiri|Perera"
+  ],
+  "container": "ISPRS International Journal of Geo-Information",
+  "type": "journal-article",
+  "volume": "12",
+  "issue": "5",
+  "page": "194",
+  "article": null,
+  "year": 2023,
+  "month": 5,
+  "doi": "10.3390/ijgi12050194"
+ },
+ "toma": {
+  "match": 1.0,
+  "title": "Flooded area detection and mapping from Sentinel-1 imagery. Complementary approaches and comparative performance evaluation",
+  "authors": [
+   "Andrei|Toma",
+   "Ionuț|Șandric",
+   "Bogdan-Andrei|Mihai"
+  ],
+  "container": "European Journal of Remote Sensing",
+  "type": "journal-article",
+  "volume": "57",
+  "issue": "1",
+  "page": null,
+  "article": "2414004",
+  "year": 2024,
+  "month": 10,
+  "doi": "10.1080/22797254.2024.2414004"
+ },
+ "zeng": {
+  "match": 1.0,
+  "title": "A novel AI-based model for real-time flooding image recognition using super-resolution generative adversarial network",
+  "authors": [
+   "Yuan-Fu|Zeng",
+   "Ming-Jui|Chang",
+   "Gwo-Fong|Lin"
+  ],
+  "container": "Journal of Hydrology",
+  "type": "journal-article",
+  "volume": "638",
+  "issue": null,
+  "page": "131475",
+  "article": "131475",
+  "year": 2024,
+  "month": 7,
+  "doi": "10.1016/j.jhydrol.2024.131475"
+ },
+ "zhangm": {
+  "match": 1.0,
+  "title": "Optical Remote Sensing for Global Flood Disaster Mapping: A Critical Review Towards Operational Readiness",
+  "authors": [
+   "Molan|Zhang",
+   "Zhiqiang|Chen",
+   "Jun|Wang",
+   "Bandana|Kar",
+   "Marlon|Pierce",
+   "Kristy|Tiampo",
+   "Ronald|Eguchi",
+   "Margaret|Glasscoe"
+  ],
+  "container": "Remote Sensing",
+  "type": "journal-article",
+  "volume": "17",
+  "issue": "11",
+  "page": "1886",
+  "article": null,
+  "year": 2025,
+  "month": 5,
+  "doi": "10.3390/rs17111886"
+ },
+ "nearing": {
+  "match": 1.0,
+  "title": "Global prediction of extreme floods in ungauged watersheds",
+  "authors": [
+   "Grey|Nearing",
+   "Deborah|Cohen",
+   "Vusumuzi|Dube",
+   "Martin|Gauch",
+   "Oren|Gilon",
+   "Shaun|Harrigan",
+   "Avinatan|Hassidim",
+   "Daniel|Klotz",
+   "Frederik|Kratzert",
+   "Asher|Metzger",
+   "Sella|Nevo",
+   "Florian|Pappenberger",
+   "Christel|Prudhomme",
+   "Guy|Shalev",
+   "Shlomo|Shenzis",
+   "Tadele Yednkachw|Tekalign",
+   "Dana|Weitzner",
+   "Yossi|Matias"
+  ],
+  "container": "Nature",
+  "type": "journal-article",
+  "volume": "627",
+  "issue": "8004",
+  "page": "559-563",
+  "article": null,
+  "year": 2024,
+  "month": 3,
+  "doi": "10.1038/s41586-024-07145-1"
+ },
+ "misra": {
+  "match": 1.0,
+  "title": "Mapping global floods with 10 years of satellite radar data",
+  "authors": [
+   "Amit|Misra",
+   "Kevin|White",
+   "Simone Fobi|Nsutezo",
+   "William|Straka",
+   "Juan|Lavista"
+  ],
+  "container": "Nature Communications",
+  "type": "journal-article",
+  "volume": "16",
+  "issue": "1",
+  "page": null,
+  "article": "5762",
+  "year": 2025,
+  "month": 7,
+  "doi": "10.1038/s41467-025-60973-1"
+ },
+ "adikari": {
+  "match": 1.0,
+  "title": "Computer vision in flash flood forecasting: A narrative review of applications, integration pathways, and future directions",
+  "authors": [
+   "Hasitha|Adikari",
+   "Christian|O’Leary",
+   "Joe|Harrington",
+   "Conor|Lynch"
+  ],
+  "container": "Environmental Modelling &amp; Software",
+  "type": "journal-article",
+  "volume": "198",
+  "issue": null,
+  "page": "106910",
+  "article": "106910",
+  "year": 2026,
+  "month": 3,
+  "doi": "10.1016/j.envsoft.2026.106910"
+ },
+ "silwal": {
+  "match": 1.0,
+  "title": "A Comprehensive Review of Machine Learning and Deep Learning Methods for Flood Inundation Mapping",
+  "authors": [
+   "Abinash|Silwal",
+   "Anil|Subedi",
+   "Rajee|Tamrakar",
+   "Kshitij|Dahal",
+   "Dewasis|Dahal",
+   "Kenneth Okechukwu|Ekpetere",
+   "Mohamed|Zhran"
+  ],
+  "container": "Earth",
+  "type": "journal-article",
+  "volume": "7",
+  "issue": "2",
+  "page": "44",
+  "article": null,
+  "year": 2026,
+  "month": 3,
+  "doi": "10.3390/earth7020044"
+ },
+ "rainio": {
+  "match": 1.0,
+  "title": "Evaluation metrics and statistical tests for machine learning",
+  "authors": [
+   "Oona|Rainio",
+   "Jarmo|Teuho",
+   "Riku|Klén"
+  ],
+  "container": "Scientific Reports",
+  "type": "journal-article",
+  "volume": "14",
+  "issue": "1",
+  "page": null,
+  "article": "6086",
+  "year": 2024,
+  "month": 3,
+  "doi": "10.1038/s41598-024-56706-x"
+ },
+ "akesson": {
+  "match": 1.0,
+  "title": "Random effects during training: Implications for deep learning-based medical image segmentation",
+  "authors": [
+   "Julius|Åkesson",
+   "Johannes|Töger",
+   "Einar|Heiberg"
+  ],
+  "container": "Computers in Biology and Medicine",
+  "type": "journal-article",
+  "volume": "180",
+  "issue": null,
+  "page": "108944",
+  "article": "108944",
+  "year": 2024,
+  "month": 9,
+  "doi": "10.1016/j.compbiomed.2024.108944"
+ },
+ "yua": {
+  "match": 1.0,
+  "title": "Deep Learning Methods for Semantic Segmentation in Remote Sensing with Small Data: A Survey",
+  "authors": [
+   "Anzhu|Yu",
+   "Yujun|Quan",
+   "Ru|Yu",
+   "Wenyue|Guo",
+   "Xin|Wang",
+   "Danyang|Hong",
+   "Haodi|Zhang",
+   "Junming|Chen",
+   "Qingfeng|Hu",
+   "Peipei|He"
+  ],
+  "container": "Remote Sensing",
+  "type": "journal-article",
+  "volume": "15",
+  "issue": "20",
+  "page": "4987",
+  "article": null,
+  "year": 2023,
+  "month": 10,
+  "doi": "10.3390/rs15204987"
+ },
+ "chenm": {
+  "match": 1.0,
+  "title": "Hierarchical Transfer Learning with Transformers to Improve Semantic Segmentation in Remote Sensing Land Use",
+  "authors": [
+   "Miaomiao|Chen",
+   "Lianfa|Li"
+  ],
+  "container": "Remote Sensing",
+  "type": "journal-article",
+  "volume": "17",
+  "issue": "2",
+  "page": "290",
+  "article": null,
+  "year": 2025,
+  "month": 1,
+  "doi": "10.3390/rs17020290"
+ },
+ "huang": {
+  "match": 1.0,
+  "title": "Deep-Learning-Based Semantic Segmentation of Remote Sensing Images: A Survey",
+  "authors": [
+   "Liwei|Huang",
+   "Bitao|Jiang",
+   "Shouye|Lv",
+   "Yanbo|Liu",
+   "Ying|Fu"
+  ],
+  "container": "IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing",
+  "type": "journal-article",
+  "volume": "17",
+  "issue": null,
+  "page": "8370-8396",
+  "article": null,
+  "year": 2024,
+  "month": null,
+  "doi": "10.1109/jstars.2023.3335891"
+ },
+ "wangyan": {
+  "match": 1.0,
+  "title": "An improved semantic segmentation algorithm for high-resolution remote sensing images based on DeepLabv3+",
+  "authors": [
+   "Yan|Wang",
+   "Ling|Yang",
+   "Xinzhan|Liu",
+   "Pengfei|Yan"
+  ],
+  "container": "Scientific Reports",
+  "type": "journal-article",
+  "volume": "14",
+  "issue": "1",
+  "page": null,
+  "article": "9716",
+  "year": 2024,
+  "month": 4,
+  "doi": "10.1038/s41598-024-60375-1"
+ },
+ "tao": {
+  "match": 1.0,
+  "title": "A Review of Cutting-Edge Sensor Technologies for Improved Flood Monitoring and Damage Assessment",
+  "authors": [
+   "Yixin|Tao",
+   "Bingwei|Tian",
+   "Basanta Raj|Adhikari",
+   "Qi|Zuo",
+   "Xiaolong|Luo",
+   "Baofeng|Di"
+  ],
+  "container": "Sensors",
+  "type": "journal-article",
+  "volume": "24",
+  "issue": "21",
+  "page": "7090",
+  "article": null,
+  "year": 2024,
+  "month": 11,
+  "doi": "10.3390/s24217090"
+ },
+ "galiyev": {
+  "match": 1.0,
+  "title": "COMPARATIVE EVALUATION OF SEMANTIC SEGMENTATION MODELS FOR CRACK DETECTION",
+  "authors": [
+   "Maksat|Galiyev",
+   "Timur|Merembayev",
+   "Olzhas|Toktassyn",
+   "Nurzhan|Sagyndyk"
+  ],
+  "container": "Scientific Journal of Astana IT University",
+  "type": "journal-article",
+  "volume": "26",
+  "issue": "2",
+  "page": "219-228",
+  "article": null,
+  "year": 2026,
+  "month": 6,
+  "doi": "10.37943/wagz5973"
+ },
+ "webster": {
+  "match": 1.0,
+  "title": "Deep Learning-Based Segmentation of the Ulnar Nerve in Ultrasound Images",
+  "authors": [
+   "Matthew Bailey|Webster",
+   "Ko Eun|Kim",
+   "Yong Jae|Na",
+   "Joonnyong|Lee",
+   "Beom Suk|Kim"
+  ],
+  "container": "Medicina",
+  "type": "journal-article",
+  "volume": "62",
+  "issue": "1",
+  "page": "113",
+  "article": null,
+  "year": 2026,
+  "month": 1,
+  "doi": "10.3390/medicina62010113"
+ },
+ "saifullah": {
+  "match": 1.0,
+  "title": "Automatic Brain Tumor Segmentation: Advancing U-Net With ResNet50 Encoder for Precise Medical Image Analysis",
+  "authors": [
+   "Shoffan|Saifullah",
+   "Rafał|dreżewski",
+   "Anton|Yudhana",
+   "Andiko Putro|Suryotomo"
+  ],
+  "container": "IEEE Access",
+  "type": "journal-article",
+  "volume": "13",
+  "issue": null,
+  "page": "43473-43489",
+  "article": null,
+  "year": 2025,
+  "month": null,
+  "doi": "10.1109/access.2025.3547430"
+ },
+ "guclu": {
+  "match": 1.0,
+  "title": "Automatic Detection and Semantic Segmentation of Flood Events Using Deep Learning-Based Methods",
+  "authors": [
+   "Emre|Güçlü",
+   "İlhan|Aydın",
+   "Yusra|Karabulut",
+   "Erhan|Akın"
+  ],
+  "container": "2025 15th International Conference on Advanced Computer Information Technologies (ACIT)",
+  "type": "proceedings-article",
+  "volume": null,
+  "issue": null,
+  "page": "811-817",
+  "article": null,
+  "year": 2025,
+  "month": 9,
+  "doi": "10.1109/acit65614.2025.11185848"
+ },
+ "reichstein": {
+  "match": 1,
+  "title": "Early warning of complex climate risk with integrated artificial intelligence",
+  "authors": [
+   "Markus|Reichstein",
+   "Vitus|Benson",
+   "Jan|Blunk",
+   "Gustau|Camps-Valls",
+   "Felix|Creutzig",
+   "Carina J.|Fearnley",
+   "Boran|Han",
+   "Kai|Kornhuber",
+   "Nasim|Rahaman",
+   "Bernhard|Schölkopf",
+   "José María|Tárraga",
+   "Ricardo|Vinuesa",
+   "Karen|Dall",
+   "Joachim|Denzler",
+   "Dorothea|Frank",
+   "Giulia|Martini",
+   "Naomi|Nganga",
+   "Danielle C.|Maddix",
+   "Kommy|Weldemariam"
+  ],
+  "container": "Nature Communications",
+  "type": "journal-article",
+  "volume": "16",
+  "issue": "1",
+  "page": null,
+  "article": "2564",
+  "year": 2025,
+  "month": 3,
+  "doi": "10.1038/s41467-025-57640-w"
+ },
+ "munawar": {
+  "match": 1.0,
+  "title": "UAVs in Disaster Management: Application of Integrated Aerial Imagery and Convolutional Neural Network for Flood Detection",
+  "authors": [
+   "Hafiz|Munawar",
+   "Fahim|Ullah",
+   "Siddra|Qayyum",
+   "Sara|Khan",
+   "Mohammad|Mojtahedi"
+  ],
+  "container": "Sustainability",
+  "type": "journal-article",
+  "volume": "13",
+  "issue": "14",
+  "page": "7547",
+  "article": null,
+  "year": 2021,
+  "month": 7,
+  "doi": "10.3390/su13147547"
+ },
+ "vandaele": {
+  "match": 1.0,
+  "title": "Deep learning for automated river-level monitoring through river-camera images: an approach based on water segmentation and transfer learning",
+  "authors": [
+   "Remy|Vandaele",
+   "Sarah L.|Dance",
+   "Varun|Ojha"
+  ],
+  "container": "Hydrology and Earth System Sciences",
+  "type": "journal-article",
+  "volume": "25",
+  "issue": "8",
+  "page": "4435-4453",
+  "article": null,
+  "year": 2021,
+  "month": 8,
+  "doi": "10.5194/hess-25-4435-2021"
+ },
+ "he2016": {
+  "match": 1.0,
+  "title": "Deep Residual Learning for Image Recognition",
+  "authors": [
+   "Kaiming|He",
+   "Xiangyu|Zhang",
+   "Shaoqing|Ren",
+   "Jian|Sun"
+  ],
+  "container": "2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)",
+  "type": "proceedings-article",
+  "volume": null,
+  "issue": null,
+  "page": "770-778",
+  "article": null,
+  "year": 2016,
+  "month": 6,
+  "doi": "10.1109/cvpr.2016.90"
+ },
+ "deng2009": {
+  "match": 1.0,
+  "title": "ImageNet: A large-scale hierarchical image database",
+  "authors": [
+   "Jia|Deng",
+   "Wei|Dong",
+   "Richard|Socher",
+   "Li-Jia|Li",
+   "|Kai Li",
+   "|Li Fei-Fei"
+  ],
+  "container": "2009 IEEE Conference on Computer Vision and Pattern Recognition",
+  "type": "proceedings-article",
+  "volume": null,
+  "issue": null,
+  "page": "248-255",
+  "article": null,
+  "year": 2009,
+  "month": 6,
+  "doi": "10.1109/cvpr.2009.5206848"
+ },
+ "milletari": {
+  "match": 1.0,
+  "title": "V-Net: Fully Convolutional Neural Networks for Volumetric Medical Image Segmentation",
+  "authors": [
+   "Fausto|Milletari",
+   "Nassir|Navab",
+   "Seyed-Ahmad|Ahmadi"
+  ],
+  "container": "2016 Fourth International Conference on 3D Vision (3DV)",
+  "type": "proceedings-article",
+  "volume": null,
+  "issue": null,
+  "page": "565-571",
+  "article": null,
+  "year": 2016,
+  "month": 10,
+  "doi": "10.1109/3dv.2016.79"
+ },
+ "wilcoxon": {
+  "manual": "F. Wilcoxon, “Individual comparisons by ranking methods,” _Biometrics Bulletin_, vol. 1, no. 6, pp. 80–83, Dec. 1945, doi: 10.2307/3001968.",
+  "year": 1945,
+  "kind": "journal"
+ },
+ "ronneberger": {
+  "manual": "O. Ronneberger, P. Fischer, and T. Brox, “U-Net: Convolutional networks for biomedical image segmentation,” in _Proc. Medical Image Computing and Computer-Assisted Intervention (MICCAI)_, Lecture Notes in Computer Science, vol. 9351, Munich, Germany, 2015, pp. 234–241, doi: 10.1007/978-3-319-24574-4_28.",
+  "year": 2015,
+  "kind": "conference"
+ },
+ "chen2018": {
+  "manual": "L.-C. Chen, Y. Zhu, G. Papandreou, F. Schroff, and H. Adam, “Encoder-decoder with atrous separable convolution for semantic image segmentation,” in _Proc. European Conference on Computer Vision (ECCV)_, Lecture Notes in Computer Science, vol. 11211, Munich, Germany, 2018, pp. 833–851, doi: 10.1007/978-3-030-01234-2_49.",
+  "year": 2018,
+  "kind": "conference"
+ },
+ "loshchilov": {
+  "manual": "I. Loshchilov and F. Hutter, “Decoupled weight decay regularization,” in _Proc. International Conference on Learning Representations (ICLR)_, New Orleans, LA, USA, 2019, doi: 10.48550/arXiv.1711.05101.",
+  "year": 2019,
+  "kind": "conference"
+ },
+ "holm": {
+  "manual": "S. Holm, “A simple sequentially rejective multiple test procedure,” _Scandinavian Journal of Statistics_, vol. 6, no. 2, pp. 65–70, 1979. [Online]. Available: https://www.jstor.org/stable/4615733.",
+  "year": 1979,
+  "kind": "journal"
+ },
+ "paszke": {
+  "manual": "A. Paszke et al., “PyTorch: An imperative style, high-performance deep learning library,” in _Proc. Advances in Neural Information Processing Systems (NeurIPS)_, vol. 32, Vancouver, Canada, 2019, pp. 8024–8035.",
+  "year": 2019,
+  "kind": "conference"
+ },
+ "karim": {
+  "manual": "F. Karim, “Flood Area Segmentation,” Kaggle. https://www.kaggle.com/datasets/faizalkarim/flood-area-segmentation (accessed Dec. 10, 2026).",
+  "year": 2022,
+  "kind": "dataset"
+ },
+ "smp": {
+  "manual": "P. Iakubovskii, _Segmentation Models Pytorch_. GitHub. [Online]. Available: https://github.com/qubvel-org/segmentation_models.pytorch (accessed Dec. 10, 2026).",
+  "year": 2019,
+  "kind": "software"
+ }
+}
