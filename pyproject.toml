@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "floodnet-seg"
+version = "0.1.0"
+description = "Segmentasi semantik multikelas FloodNet: U-Net + ResNet-34 vs DeepLabV3+ + ResNet-50 (kontrol: DeepLabV3+ + ResNet-34)."
+readme = "README.md"
+requires-python = ">=3.11"
+# Versi persis dipatok di requirements.txt (PRD §10). Daftar ini hanya nama paket.
+dependencies = [
+    "torch",
+    "torchvision",
+    "segmentation-models-pytorch",
+    "numpy",
+    "opencv-python-headless",
+    "pyyaml",
+    "pandas",
+    "scipy",
+    "matplotlib",
+    "tqdm",
+    "pillow",
+    "imagehash",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+floodnet = "floodnet_seg.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

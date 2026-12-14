@@ -1,0 +1,19 @@
+# M1 - model utama 1 (PRD §6, K1). U-Net + ResNet-34, bobot awal ImageNet (K2).
+# Decoder 5 tahap dengan skip connection di setiap skala.
+id: M1
+name: m1_unet_r34
+display_name: U-Net + ResNet-34
+role: main
+architecture: Unet            # nama kelas di segmentation_models_pytorch (smp)
+encoder_name: resnet34
+encoder_weights: imagenet
+# Diteruskan apa adanya ke konstruktor smp. Ditulis lengkap (termasuk yang sama
+# dengan bawaan smp 0.6.0) agar model tidak berubah bila bawaan smp berubah.
+# Jumlah kelas keluaran diambil dari classes.yaml (num_classes).
+arch_params:
+  in_channels: 3
+  encoder_depth: 5
+  decoder_channels: [256, 128, 64, 32, 16]
+  decoder_use_norm: batchnorm
+  decoder_attention_type: null
+  decoder_interpolation: nearest

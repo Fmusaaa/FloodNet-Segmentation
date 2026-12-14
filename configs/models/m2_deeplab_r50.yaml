@@ -1,0 +1,21 @@
+# M2 - model utama 2 (PRD §6, K1). DeepLabV3+ + ResNet-50, bobot awal ImageNet (K2).
+# Output stride 16, ASPP separable (rate 12/24/36 = bawaan smp), satu skip fitur
+# tingkat rendah (stride 4), upsampling x4.
+# Catatan paper: DeepLabV3 asli memakai rate 6/12/18 untuk output stride 16;
+# kita mengikuti PRD (bawaan smp) dan menyebutnya di paper.
+id: M2
+name: m2_deeplab_r50
+display_name: DeepLabV3+ + ResNet-50
+role: main
+architecture: DeepLabV3Plus
+encoder_name: resnet50
+encoder_weights: imagenet
+arch_params:
+  in_channels: 3
+  encoder_depth: 5
+  encoder_output_stride: 16
+  decoder_channels: 256
+  decoder_atrous_rates: [12, 24, 36]
+  decoder_aspp_separable: true
+  decoder_aspp_dropout: 0.5
+  upsampling: 4

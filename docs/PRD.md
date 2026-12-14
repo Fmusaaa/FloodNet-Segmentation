@@ -3,8 +3,8 @@
 | Item | Nilai |
 |---|---|
 | Nama proyek | `floodnet-seg` (folder `~/FloodNet-Segmentation`) |
-| Versi PRD | 1.0 — 14 Desember 2026 |
-| Status | **DISETUJUI ARAH**; keputusan default di §17 berlaku kecuali penulis mengubahnya sebelum Fase 2 |
+| Versi PRD | 1.1 — 14 Desember 2026 (penyesuaian teknis F1, lihat §20) |
+| Status | **DISETUJUI**; keputusan §17 dikunci penulis di F0 (14 Des 2026) dengan nilai default |
 | Dibangun | **Dari nol** di sesi Claude Code baru. Proyek lama (`~/Segmentation-U-Net`, biner 2 label) hanya rujukan pengalaman |
 | Luaran | Kode yang dapat direproduksi + hasil eksperimen + naskah paper template AICT (Inggris + draf Indonesia) + bahan presentasi |
 
@@ -136,7 +136,7 @@ Arah H1 dan H3 belum pasti; hasil apa pun dilaporkan apa adanya.
 | Split | ±60/20/20%; jumlah per split **diharapkan** train 1.445, val 450, test 448 | **Verifikasi di Fase 2** |
 | Lisensi | Community Data License Agreement – Permissive 1.0 (https://cdla.io/permissive-1-0/) | README resmi |
 | Sitasi | M. Rahnemoonfar, T. Chowdhury, A. Sarkar, D. Varshney, M. Yari, R. R. Murphy, "FloodNet: A High Resolution Aerial Imagery Dataset for Post Flood Scene Understanding," *IEEE Access*, vol. 9, pp. 89644–89654, 2021, doi: 10.1109/ACCESS.2021.3090981 | README resmi |
-| Lokasi lokal | `data/raw/FloodNet-Supervised_v1.0/` (gitignore) | — |
+| Lokasi lokal | `data/FloodNet/FloodNet-Supervised_v1.0/` (gitignore; diatur di `configs/base.yaml`) | Diubah 1.1 (§20) |
 
 Penulis mengunduh sendiri dari Dropbox, lalu mengekstrak ke `data/raw/`. Asisten kode tidak mengunduh atas nama penulis.
 
@@ -210,7 +210,7 @@ Implementasi: `segmentation_models_pytorch` (smp) dengan `classes = 10`, keluara
 | Parameter | Nilai |
 |---|---|
 | Masukan latih | Potongan 512×512 dari citra 1024×768 |
-| Batch | 8 (turunkan ke 4 bila VRAM < 12 GB; dicatat) |
+| Batch | 8 (turunkan ke 4 bila VRAM < 12 GB; dicatat) → **4 untuk semua model** (RTX 4050 Laptop 6 GB, §20) |
 | Optimizer | AdamW, lr 3 × 10⁻⁴, weight decay 10⁻⁴ |
 | Jadwal lr | Warmup linear 3 epoch, lalu cosine annealing |
 | Epoch maksimum | 100 |
@@ -236,7 +236,7 @@ Piksel padding diberi label `ignore_index` (mis. 255) dan diabaikan oleh loss da
 ### 7.3 Ketahanan pelatihan
 
 - Bisa dilanjutkan: run yang sudah punya `test_metrics.csv` dilewati; checkpoint `last.pt` per epoch untuk lanjut di tengah.
-- Training dijalankan dengan `nohup` + log berkas.
+- Training dijalankan dengan `nohup` + log berkas (Linux/Mac); di Windows dengan `Start-Process` + log berkas (§20).
 - `run_info.json` per run: GPU, VRAM, CPU, OS, versi Python/PyTorch/CUDA/smp, git commit, hash konfigurasi, hash daftar
   split, seed, waktu, epoch berhenti, epoch terbaik, mIoU val terbaik.
 
@@ -347,6 +347,7 @@ FloodNet-Segmentation/
 ## 12. Antarmuka perintah (CLI)
 
 ```bash
+floodnet config                             # muat & validasi configs/, ringkasan + hash (ditambah 1.1)
 floodnet check                              # integritas data, statistik kelas, daftar split
 floodnet cache                              # resize 4000×3000 → 1024×768 (sekali)
 floodnet train --model m1_unet_r34 --seed 42
@@ -479,3 +480,4 @@ pencarian baru khusus FloodNet multikelas dan kelas tidak seimbang. Matriks masa
 | Tanggal | Versi | Perubahan |
 |---|---|---|
 | 14 Des 2026 | 1.0 | Dokumen awal: pindah dari Flood Area Segmentation (biner) ke FloodNet (10 kelas); U-Net-R34 vs DeepLabV3+-R50 + kontrol DeepLabV3+-R34 |
+| 14 Des 2026 | 1.1 | F0: keputusan K1–K10 disetujui penulis dengan nilai default. Penyesuaian teknis yang disetujui di F0 (tidak mengubah §17, sebelum ada hasil apa pun): **A** lokasi data `data/FloodNet/FloodNet-Supervised_v1.0/` (sudah diekstrak penulis; tidak dipindah); **B** training latar di Windows memakai `Start-Process` + log + resume sebagai pengganti `nohup` (versi `nohup` tetap disediakan untuk Linux/Mac); **C** batch 4 untuk ketiga model karena GPU training RTX 4050 Laptop 6 GB (aturan §7.1: < 12 GB → 4); **D** pengembangan & smoke test di laptop Windows yang sama (Python 3.13.7, PyTorch 2.14.1 + CUDA 13.0), kode memilih perangkat otomatis CUDA → MPS → CPU sehingga tetap jalan di Mac M4. F1: ditambah perintah `floodnet config` (validasi + hash konfigurasi). Catatan: rate ASPP 12/24/36 (bawaan smp) berbeda dari 6/12/18 di paper DeepLabV3 untuk output stride 16; dipertahankan sesuai §6 dan disebut di paper |

@@ -1,0 +1,71 @@
+# =============================================================================
+# Kelas FloodNet (PRD §5.2).
+#
+# STATUS: BELUM DIVERIFIKASI.
+# README resmi hanya memberi daftar bernomor 1-10, dan catatan versi dataset
+# (DATASET-VERSION-NOTE-v1.0.txt) menyebut ID 0-9. Keduanya klaim dokumen,
+# bukan bukti. Aturan keras #3: ID kelas diverifikasi dari data.
+#
+# Fase 2 (`floodnet check`) menghitung nilai piksel unik di SEMUA mask.
+# Setelah itu kolom `id` dan `color` diisi dan `verified` diubah menjadi true.
+# Bila ada nilai asing: berhenti dan tanya penulis.
+# Kode pelatihan menolak berjalan selama `verified: false`.
+#
+# `groups` = kelompok analisis (PRD §5.2, §9.1). Kelompok `flooded`
+# dipakai untuk "mIoU kelompok tergenang".
+# =============================================================================
+
+verified: false
+num_classes: 10
+
+classes:
+  - readme_order: 1
+    name: Background
+    groups: [background]
+    id: null
+    color: null
+  - readme_order: 2
+    name: Building Flooded
+    groups: [flooded]
+    id: null
+    color: null
+  - readme_order: 3
+    name: Building Non-Flooded
+    groups: [non_flooded]
+    id: null
+    color: null
+  - readme_order: 4
+    name: Road Flooded
+    groups: [flooded]
+    id: null
+    color: null
+  - readme_order: 5
+    name: Road Non-Flooded
+    groups: [non_flooded]
+    id: null
+    color: null
+  - readme_order: 6
+    name: Water
+    groups: [water]
+    id: null
+    color: null
+  - readme_order: 7
+    name: Tree
+    groups: [vegetation]
+    id: null
+    color: null
+  - readme_order: 8
+    name: Vehicle
+    groups: [small_object]
+    id: null
+    color: null
+  - readme_order: 9
+    name: Pool
+    groups: [small_object, water]
+    id: null
+    color: null
+  - readme_order: 10
+    name: Grass
+    groups: [vegetation]
+    id: null
+    color: null

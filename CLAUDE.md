@@ -20,7 +20,8 @@ Penulis adalah mahasiswa yang ingin **belajar**: sebelum tiap fase jelaskan apa 
 4. Keputusan PRD §17 tidak diubah setelah melihat hasil test; perubahan dicatat di PRD §20.
 5. Jangan commit `data/`, checkpoint (`*.pt`), atau hasil mentah besar. Jangan unduh dataset atas nama penulis.
 6. Hasil mentah di `results/runs/` tidak diedit manual; laporan selalu dibangun ulang dengan `floodnet report`.
-7. Training panjang dijalankan sebagai proses latar (`nohup ... > log 2>&1 &`) dan harus bisa dilanjutkan (resume).
+7. Training panjang dijalankan sebagai proses latar dan harus bisa dilanjutkan (resume): Linux/Mac
+   `nohup ... > log 2>&1 &`; Windows `Start-Process` dengan log ke berkas (PRD §20, penyesuaian B).
 8. Laporkan hasil apa adanya, termasuk yang tidak signifikan atau gagal.
 
 ## Konvensi

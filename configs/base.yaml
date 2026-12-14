@@ -1,0 +1,99 @@
+# =============================================================================
+# Konfigurasi dasar proyek FloodNet (PRD §5, §7, §8, §9).
+#
+# ATURAN KERAS #1: semua angka proyek (ukuran, hiperparameter, seed, ambang)
+# hanya ada di folder configs/. Kode membaca angka dari sini; tidak ada
+# "angka ajaib" di kode. Kunci yang hilang atau salah ketik langsung ditolak
+# oleh pemuat (src/floodnet_seg/config.py).
+#
+# Keputusan PRD §17 dikunci di Fase 0 (14 Des 2026). Perubahan dicatat di §20.
+# =============================================================================
+
+paths:
+  # Penyesuaian A (PRD §20): dataset sudah diekstrak penulis ke lokasi ini
+  # dan tidak dipindah. Semua path relatif terhadap akar proyek.
+  raw_root: data/FloodNet/FloodNet-Supervised_v1.0
+  color_masks_root: data/FloodNet/ColorMasks-FloodNetv1.0
+  cache_root: data/cache/1024x768
+  results_root: results
+  smoke_results_root: results_smoke
+
+dataset:                    # PRD §5.1 (split resmi, K7)
+  splits: [train, val, test]
+  image_dir: "{split}/{split}-org-img"     # {split} diganti nama split
+  mask_dir: "{split}/{split}-label-img"
+  image_suffix: ".jpg"
+  mask_suffix: "_lab.png"                  # 10165.jpg <-> 10165_lab.png
+  expected_counts:          # README resmi; dibandingkan dengan data di Fase 2
+    train: 1445
+    val: 450
+    test: 448
+  ignore_index: 255         # label piksel padding; diabaikan loss & metrik
+
+preprocess:                 # PRD §5.4, K6
+  cache_width: 1024
+  cache_height: 768
+  image_interpolation: area       # cv2.INTER_AREA untuk foto
+  mask_interpolation: nearest     # cv2.INTER_NEAREST untuk mask (label tetap bulat)
+  normalize_mean: [0.485, 0.456, 0.406]   # rerata ImageNet (urutan RGB)
+  normalize_std: [0.229, 0.224, 0.225]    # simpangan baku ImageNet (RGB)
+
+experiment:                 # PRD §8, K1, K3, K4
+  # Urutan eksekusi: seed di luar, model di dalam ->
+  # M1-s42, M2-s42, M3-s42, lalu seed 43, lalu seed 44.
+  models: [m1_unet_r34, m2_deeplab_r50, m3_deeplab_r34]
+  seeds: [42, 43, 44]
+
+train:                      # PRD §7.1 (sama untuk M1-M3)
+  crop_size: 512            # potongan acak 512x512 dari citra 1024x768
+  # PRD: batch 8, turun ke 4 bila VRAM < 12 GB. GPU training = RTX 4050
+  # Laptop 6 GB -> 4 untuk SEMUA model agar adil (penyesuaian C, PRD §20).
+  batch_size: 4
+  max_epochs: 100
+  amp: true                 # float16 otomatis di CUDA; tidak dipakai di CPU/MPS
+  optimizer:
+    name: adamw
+    lr: 3.0e-4
+    weight_decay: 1.0e-4
+  scheduler:
+    name: cosine            # cosine annealing setelah warmup
+    warmup_epochs: 3        # warmup linear
+  early_stopping:
+    monitor: val_miou       # hanya data val (aturan keras #2)
+    patience: 20
+  loss:
+    ce_weight: 1.0          # Cross Entropy : Dice = 1 : 1
+    dice_weight: 1.0
+    ce_class_weights: false # K5: tanpa bobot kelas di CE
+
+augment:                    # PRD §7.2 (selalu aktif, hanya data latih)
+  scale_min: 0.5            # skala acak 0,5-1,5 dari 1024x768, lalu crop
+  scale_max: 1.5
+  hflip_p: 0.5
+  vflip_p: 0.5
+  rot90_p: 0.5
+  brightness: 0.2           # +-20%
+  contrast: 0.2
+  saturation: 0.2
+  hue_degrees: 5            # +-5 derajat
+  gaussian_blur_p: 0.1
+
+evaluate:                   # PRD §9.1 (val & test: citra utuh 1024x768)
+  batch_size: 1
+
+stats:                      # PRD §9.2
+  bootstrap_resamples: 2000
+  alpha: 0.05
+  correction: holm
+  comparisons:              # PRD §8: [model_a, model_b]
+    - [m1_unet_r34, m2_deeplab_r50]     # pertanyaan utama
+    - [m1_unet_r34, m3_deeplab_r34]     # efek decoder (encoder sama R34)
+    - [m3_deeplab_r34, m2_deeplab_r50]  # efek encoder (decoder sama DeepLabV3+)
+
+efficiency:                 # PRD §9.3
+  warmup_iters: 5
+  timed_iters: 30
+  batch_size: 1
+
+report:                     # PRD §9.3
+  n_failure_cases: 5

@@ -1,2 +1,9 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Akhir baris seragam (LF) di repo agar sama di Windows dan Mac.
+* text=auto eol=lf
+
+# Berkas biner: jangan diubah akhir barisnya.
+*.docx binary
+*.xlsx binary
+*.png binary
+*.jpg binary
+*.pdf binary
