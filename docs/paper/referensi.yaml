@@ -455,3 +455,13 @@ noisyann2025:
   section: '4'
   claim: Anotasi piksel penginderaan jauh mahal dan pasti mengandung derau, terutama di batas antarkelas
   checked: abstrak
+controlled2026:
+  doi: 10.1007/s12518-026-00828-6
+  title: A controlled comparison of U-Net, DeepLabV3 and DeepLabV3 + for multi-class semantic segmentation of high-resolution
+    UAV RGB imagery
+  section: '2.2'
+  claim: Perbandingan terkendali U-Net, DeepLabV3, DeepLabV3+ dengan encoder ResNet-34 yang sama, split tetap, 3 seed, uji Wilcoxon
+    pada 372 tile UAV RGB pertanian Vietnam (6 kelas); di CE ketiganya setara (mIoU 0,706/0,708/0,712, semua p > 0,23); galat utama
+    kelas minoritas terserap ke Vegetation (kelas mayoritas 55%); pembobotan kelas & focal loss menaikkan recall tetapi tidak mIoU;
+    U-Net paling tidak stabil antar-seed saat rebalancing
+  checked: abstrak (disalin penulis; teks lengkap tertutup)

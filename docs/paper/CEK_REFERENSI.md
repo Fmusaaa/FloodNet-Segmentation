@@ -4,10 +4,10 @@
 
 | Aturan | Nilai | Lulus |
 |---|---|---|
-| Jumlah entri ≥ 50 | 71 | ya |
-| Artikel jurnal ≥ 70% | 59/71 = 83% | ya |
-| Jurnal 2023–2026 ≥ 70% (dari semua entri) | 52/71 = 73% | ya |
-| Sitasi diri ≤ 15% | 0/71 = 0% (daftar nama penulis kosong) | ya |
+| Jumlah entri ≥ 50 | 72 | ya |
+| Artikel jurnal ≥ 70% | 60/72 = 83% | ya |
+| Jurnal 2023–2026 ≥ 70% (dari semua entri) | 53/72 = 74% | ya |
+| Sitasi diri ≤ 15% | 0/72 = 0% (daftar nama penulis kosong) | ya |
 
 ## Masalah
 
@@ -88,6 +88,7 @@
 | 69 | wilcoxon | journal-article | 1945 | 3 | Uji peringkat bertanda Wilcoxon untuk perbandingan berpasangan | metadata (karya metode baku; isi metode diketahui umum) |
 | 70 | edgebench2026 | journal-article | 2026 | 4 | Benchmark segmentasi ringan di Jetson dengan 3 seed dan latensi FP32/FP16; contoh pelaporan akurasi-efisiensi | abstrak |
 | 71 | noisyann2025 | journal-article | 2025 | 4 | Anotasi piksel penginderaan jauh mahal dan pasti mengandung derau, terutama di batas antarkelas | abstrak |
+| 72 | controlled2026 | journal-article | 2026 | 2.2 | Perbandingan terkendali U-Net, DeepLabV3, DeepLabV3+ dengan encoder ResNet-34 yang sama, split tetap, 3 seed, uji Wilcoxon pada 372 tile UAV RGB pertanian Vietnam (6 kelas); di CE ketiganya setara (mIoU 0,706/0,708/0,712, semua p > 0,23); galat utama kelas minoritas terserap ke Vegetation (kelas mayoritas 55%); pembobotan kelas & focal loss menaikkan recall tetapi tidak mIoU; U-Net paling tidak stabil antar-seed saat rebalancing | abstrak (disalin penulis; teks lengkap tertutup) |
 
 ## Format IEEE (urutan daftar, bukan urutan sitasi)
 
@@ -162,3 +163,4 @@
 [69] F. Wilcoxon, “Individual Comparisons by Ranking Methods,” _Biometrics Bulletin_, vol. 1, no. 6, Art. no. 80, Dec. 1945, doi: 10.2307/3001968.  
 [70] V. Spasev, I. Dimitrovski, I. Kitanovski, and P. Lameski, “Benchmarking Lightweight Semantic Segmentation for Crop and Weed Perception in Real Time on Embedded Edge Hardware,” _AgriEngineering_, vol. 8, no. 12, Art. no. 538, Dec. 2026, doi: 10.3390/agriengineering8120538.  
 [71] Y. Sun, D. Liang, S.-Y. Li, S. Chen, and S.-J. Huang, “Handling Noisy Annotation for Remote Sensing Semantic Segmentation via Boundary-Aware Knowledge Distillation,” _IEEE Transactions on Geoscience and Remote Sensing_, vol. 63, pp. 1–20, 2025, doi: 10.1109/tgrs.2025.3562073.  
+[72] M. H. Tieu, S. Kumar, A. Kumar, and K. Kothari, “A controlled comparison of U-Net, DeepLabV3 and DeepLabV3 + for multi-class semantic segmentation of high-resolution UAV RGB imagery,” _Applied Geomatics_, vol. 18, no. 4, Art. no. 175, Dec. 2026, doi: 10.1007/s12518-026-00828-6.  

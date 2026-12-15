@@ -2910,5 +2910,37 @@
   "month": null,
   "doi": "10.1109/tgrs.2025.3562073",
   "manual": null
+ },
+ {
+  "key": "controlled2026",
+  "type": "journal-article",
+  "title": "A controlled comparison of U-Net, DeepLabV3 and DeepLabV3 + for multi-class semantic segmentation of high-resolution UAV RGB imagery",
+  "authors": [
+   [
+    "Manh Hoang",
+    "Tieu"
+   ],
+   [
+    "Shashi",
+    "Kumar"
+   ],
+   [
+    "Anil",
+    "Kumar"
+   ],
+   [
+    "Kritika",
+    "Kothari"
+   ]
+  ],
+  "container": "Applied Geomatics",
+  "volume": "18",
+  "issue": "4",
+  "page": null,
+  "article_number": "175",
+  "year": 2026,
+  "month": 12,
+  "doi": "10.1007/s12518-026-00828-6",
+  "manual": null
  }
 ]
