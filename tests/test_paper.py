@@ -1,0 +1,164 @@
+"""Uji modul naskah (F8): format angka, pengurai naskah, sitasi, penulis docx, dan cek aturan. Tanpa data asli."""
+
+from __future__ import annotations
+
+import struct
+import zipfile
+import zlib
+from pathlib import Path
+
+import pytest
+
+from floodnet_seg.paper.checks import check_manuscript, png_dpi, words
+from floodnet_seg.paper.docx_writer import DocxBuilder, TableSpec, docx_text, top_level_children
+from floodnet_seg.paper.facts import FactError, Facts, fmt
+from floodnet_seg.paper.manuscript import ManuscriptError, _compress, inline_runs, parse, resolve
+from floodnet_seg.paper.references import load_paper_config
+
+ROOT = Path(__file__).resolve().parents[1]
+TEMPLATE = ROOT / "docs" / "paper" / "AICT_Paper_Template.docx"
+
+SOURCE = """---
+title: "A Short Title"
+keywords: [alpha, beta]
+abstract: "Score {{A.x|pct1}}% [@k2]."
+---
+
+# 1. INTRODUCTION
+
+First [@k1; @k2; @k3] see Fig. {fig:f1} and {eq:e1}.
+
+- bullet *italic* and **bold**
+
+@eq e1: y = a_{i} x^{2}
+
+@fig f1 G1 half: Caption {{A.x|f2}}.
+
+# 2. RELATED WORK
+
+## 2.1 One
+
+Again [@k1].
+
+#! REFERENCES
+"""
+
+
+def test_fmt_languages_and_specs() -> None:
+    assert fmt(0.70314, "pct2", "en") == "70.31"
+    assert fmt(0.70314, "pct2", "id") == "70,31"
+    assert fmt(0.0463, "spct2", "en") == "+4.63"
+    assert fmt(1445, "int", "en") == "1,445" and fmt(1445, "int", "id") == "1.445"
+    assert fmt(1.0957, "x2", "en") == "1.10×"
+    assert fmt(2.8e-27, "p", "en") == "< 0.001" and fmt(2.8e-27, "p", "id") == "< 0,001"
+    assert fmt(0.0123, "p", "en") == "= 0.012"
+    assert fmt([42, 43, 44], "list", "en") == "42, 43, 44"
+    with pytest.raises(FactError):
+        fmt(1.0, "bogus", "en")
+
+
+def test_facts_unknown_key() -> None:
+    with pytest.raises(FactError):
+        Facts({"A.x": 1}).raw("A.y")
+
+
+def test_citation_compression() -> None:
+    assert _compress([1, 2, 3, 5]) == "1–3,5"
+    assert _compress([2, 1]) == "1,2"
+    assert _compress([4, 1, 2, 6, 5]) == "1,2,4–6"
+
+
+def test_parse_and_resolve_numbers_citations_in_order() -> None:
+    meta, blocks = parse(SOURCE)
+    ms = resolve(meta, blocks, Facts({"A.x": 0.5}), {"k1", "k2", "k3"}, "en")
+    # abstrak di-resolve lebih dulu -> k2 menjadi [1]
+    assert ms.meta["abstract"] == "Score 50.0% [1]."
+    assert ms.citation_order == ["k2", "k1", "k3"]
+    para = next(b for b in ms.blocks if b.kind == "para")
+    assert para.text == "First [1–3] see Fig. 1 and (1)."
+    fig = next(b for b in ms.blocks if b.kind == "figure")
+    assert (fig.source, fig.width, fig.number, fig.text) == ("G1", "half", 1, "Caption 0.50.")
+    assert ms.first_mention["fig:f1"] < ms.blocks.index(fig)
+    bullet = next(b for b in ms.blocks if b.kind == "bullet")
+    assert bullet.runs == [("bullet ", False, False), ("italic", False, True), (" and ", False, False), ("bold", True, False)]
+    assert [b.kind for b in ms.blocks][-2:] == ["heading", "references"]
+    assert next(b for b in ms.blocks if b.text == "2.1 One").section == "2. RELATED WORK"
+
+
+def test_resolve_rejects_unknown_citation_and_label() -> None:
+    meta, blocks = parse(SOURCE)
+    with pytest.raises(ManuscriptError):
+        resolve(meta, blocks, Facts({"A.x": 0.5}), {"k1", "k2"}, "en")
+    bad = SOURCE.replace("{fig:f1}", "{fig:nope}")
+    meta, blocks = parse(bad)
+    with pytest.raises(ManuscriptError):
+        resolve(meta, blocks, Facts({"A.x": 0.5}), {"k1", "k2", "k3"}, "en")
+
+
+def test_inline_runs_plain() -> None:
+    assert inline_runs("plain") == [("plain", False, False)]
+
+
+def _png(path: Path, dpi: int) -> Path:
+    """PNG 2×1 piksel dengan chunk pHYs (DPI)."""
+    def chunk(tag: bytes, data: bytes) -> bytes:
+        return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data))
+    ppm = round(dpi / 0.0254)
+    raw = zlib.compress(b"\x00" + b"\xff\xff\xff" * 2)
+    path.write_bytes(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", 2, 1, 8, 2, 0, 0, 0))
+                     + chunk(b"pHYs", struct.pack(">IIB", ppm, ppm, 1)) + chunk(b"IDAT", raw) + chunk(b"IEND", b""))
+    return path
+
+
+def test_png_dpi_and_words(tmp_path: Path) -> None:
+    assert round(png_dpi(_png(tmp_path / "a.png", 300)) or 0) == 300
+    assert words("U-Net vs DeepLabV3+ on FloodNet") == 5
+
+
+def test_top_level_children() -> None:
+    xml = '<w:p><w:r><w:t>a</w:t></w:r></w:p><w:tbl><w:tr/></w:tbl><w:sectPr><w:pgSz/></w:sectPr>'
+    parts = top_level_children(xml)
+    assert [p[:6] for p in parts] == ["<w:p><", "<w:tbl", "<w:sec"]
+
+
+@pytest.mark.skipif(not TEMPLATE.is_file(), reason="template AICT tidak ada")
+def test_docx_builder_on_template(tmp_path: Path) -> None:
+    d = DocxBuilder(TEMPLATE, "1A3A6B", "E8F0FB", "1A3A6B")
+    d.paragraph("Title-AICT", "My Title")
+    d.paragraph("BodyText-AICT", [("Body with λ_{CE} & <tags>", False, False)])
+    d.equation("y = x^{2}")
+    d.figure(_png(tmp_path / "f.png", 300), 75)
+    d.table(TableSpec(["A", "B"], [["1", "**2**"], ["3", "4"]], [1, 1], best_rows=(1,)))
+    d.reference(1, 'A. B, "T," _Journal Name_, vol. 1, 2024, doi: 10.1/a_b_c.')
+    out = d.save(tmp_path / "x.docx", "My Title", "Short")
+    with zipfile.ZipFile(out) as z:
+        names = z.namelist()
+        doc = z.read("word/document.xml").decode("utf-8")
+        rels = z.read("word/_rels/document.xml.rels").decode("utf-8")
+        headers = "".join(z.read(n).decode("utf-8") for n in names if n.startswith("word/header"))
+    assert "word/media/fig1.png" in names and 'Id="rIdFig1"' in rels
+    assert doc.count("<w:sectPr") == 1 and "logo-name" not in doc or "r:embed" in doc
+    assert "Replace with Running Title" not in headers and "Short" in headers
+    assert 'w:vertAlign w:val="subscript"' in doc and 'w:vertAlign w:val="superscript"' in doc
+    assert 'w:fill="E8F0FB"' in doc
+    text = docx_text(out)
+    assert "My Title" in text and "Body with λCE & <tags>" in text
+    assert "LAYOUT GUIDE" not in text and "First Author Name" not in text
+    assert "Journal Name" in text and "10.1/a_b_c" in text  # DOI bergaris bawah tidak dimiringkan
+
+
+def test_check_manuscript_flags_problems(tmp_path: Path) -> None:
+    meta, blocks = parse(SOURCE)
+    ms = resolve(meta, blocks, Facts({"A.x": 0.5}), {"k1", "k2", "k3"}, "en")
+    rules = {"title_max_words": 20, "abstract_min_words": 150, "abstract_max_words": 250, "keywords_min": 5,
+             "keywords_max": 10, "intro_min_paragraphs": 4, "intro_max_paragraphs": 6, "related_min_subsections": 2,
+             "related_max_subsections": 4, "conclusion_min_paragraphs": 2, "conclusion_max_paragraphs": 3,
+             "figure_dpi": 300}
+    ref_cfg = load_paper_config(ROOT / "configs", ROOT)
+    rep = check_manuscript(ms, rules, [], ref_cfg, {"G1": _png(tmp_path / "g.png", 150)}, "text TODO")
+    failed = {c.rule for c in rep.items if not c.ok and c.blocking}
+    assert not rep.passed
+    assert any(r.startswith("Abstrak") for r in failed) and any(r.startswith("Kata kunci 5") for r in failed)
+    assert any(r.startswith("Gambar ≥") for r in failed) and "Tidak ada sisa teks contoh template" in failed
+    assert any(r.startswith("Referensi yang disitasi: Jumlah") for r in failed)
+    assert not any(r.startswith("Gambar disebut") for r in failed)

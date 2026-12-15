@@ -40,7 +40,7 @@ def test_ieee_journal_format() -> None:
 def test_ieee_article_number_and_et_al() -> None:
     rec = record_from_crossref("k", _msg(2024, n_authors=7, page="2208"))
     text = format_ieee(rec, max_before_et_al=6)
-    assert text.startswith("L.-C. Chen0 et al.,") and "Art. no. 2208" in text
+    assert text.startswith("L.-C. Chen0 et al.,") and "art. no. 2208" in text
 
 
 def test_format_authors_three() -> None:

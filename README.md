@@ -12,7 +12,7 @@ Segmentasi semantik **multikelas (10 kelas)** citra drone pascabanjir pada datas
 Loss Cross Entropy + Dice, AdamW, 3 seed per model, split resmi train/val/test.
 Spesifikasi lengkap: [`docs/PRD.md`](docs/PRD.md). Aturan kerja: [`CLAUDE.md`](CLAUDE.md).
 
-> Status: **Fase 7 selesai** (training, hasil test, kajian pustaka). README final ditulis di Fase 10.
+> Status: **Fase 8 selesai** (training, hasil test, kajian pustaka, naskah paper). README final ditulis di Fase 10.
 
 ## Pemasangan
 
@@ -91,12 +91,25 @@ python scripts\verify_references.py --abstract khan   # abstrak (cache) untuk me
 
 Daftar kurasi di `docs/paper/referensi.yaml`, aturan template di `configs/paper.yaml`, ringkasan di [`docs/KAJIAN_PUSTAKA.md`](docs/KAJIAN_PUSTAKA.md).
 
+## Naskah paper (F8)
+
+```powershell
+python scripts\build_paper.py                   # docx Inggris + draf Indonesia -> results/paper/
+python scripts\build_paper.py --lang en --reuse-figures   # cepat: pakai gambar yang sudah ada
+```
+
+Teks sumber ada di `docs/paper/naskah_en.md` dan `naskah_id.md`. Angkanya berupa placeholder `{{KUNCI|format}}`
+yang diisi dari tabel `floodnet report`, sitasinya `[@kunci]` dinomori otomatis (IEEE), dan gambar/tabel dibuat
+ulang dari hasil. Docx disusun di atas template AICT tanpa pustaka tambahan, lalu dicek terhadap aturan template;
+hasil ceknya ada di [`docs/paper/CEK_NASKAH.md`](docs/paper/CEK_NASKAH.md). Nama penulis, afiliasi, dan e-mail diisi
+penulis langsung di front matter naskah.
+
 ## Struktur
 
 ```
 configs/            semua angka proyek (base.yaml, classes.yaml, models/*.yaml, paper.yaml)
 src/floodnet_seg/   kode paket (config.py, cli.py, data/, models/, training/, evaluation/, reporting/, paper/, utils/)
-scripts/            training latar Windows, verifikasi referensi
+scripts/            training latar Windows, verifikasi referensi, pembangun naskah
 tests/              pytest
 docs/               PRD.md, PENJELASAN.md, KAJIAN_PUSTAKA.md, paper/
 data/, results/     tidak di-commit

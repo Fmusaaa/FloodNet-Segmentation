@@ -190,7 +190,7 @@ def _pages(rec: Record) -> str | None:
         a, b = (p.strip() for p in rec.page.split("-"))
         return f"pp. {a}–{b}"
     number = rec.article_number or rec.page
-    return f"Art. no. {number}" if number else None
+    return f"art. no. {number}" if number else None
 
 
 def format_ieee(rec: Record, max_before_et_al: int) -> str:

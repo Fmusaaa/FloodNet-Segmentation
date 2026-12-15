@@ -16,3 +16,30 @@ references:
   request_timeout_s: 60
   user_agent: floodnet-seg-refcheck/0.1   # tanpa data pribadi
   self_authors: []               # nama keluarga penulis naskah ini (untuk menghitung sitasi diri); diisi penulis
+
+# Naskah (PRD §14, F8). Dibaca oleh scripts/build_paper.py.
+manuscript:
+  template: docs/paper/AICT_Paper_Template.docx
+  sources:                         # teks sumber naskah (angka = placeholder dari laporan, sitasi = [@kunci])
+    en: docs/paper/naskah_en.md
+    id: docs/paper/naskah_id.md
+  report_dir: results/report       # sumber angka: CSV `floodnet report`
+  output_dir: results/paper        # docx + gambar + laporan cek (dibangun ulang, tidak di-commit)
+  check_report: docs/paper/CEK_NASKAH.md
+  figure_dpi: 300                  # template AICT: minimal 300 DPI
+  figure_width_mm: 160             # template AICT: lebar penuh ≈ 160 mm
+  figure_half_width_mm: 75         # template AICT: setengah lebar ≈ 75 mm
+  title_max_words: 20
+  abstract_min_words: 150
+  abstract_max_words: 250
+  keywords_min: 5
+  keywords_max: 10
+  intro_min_paragraphs: 4
+  intro_max_paragraphs: 6
+  related_min_subsections: 2
+  related_max_subsections: 4
+  conclusion_min_paragraphs: 2
+  conclusion_max_paragraphs: 3
+  header_fill: 1A3A6B             # template: baris judul tabel biru navy
+  best_row_fill: E8F0FB           # template: baris hasil terbaik biru muda
+  best_row_color: 1A3A6B
