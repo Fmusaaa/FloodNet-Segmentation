@@ -162,3 +162,19 @@ def test_check_manuscript_flags_problems(tmp_path: Path) -> None:
     assert any(r.startswith("Gambar ≥") for r in failed) and "Tidak ada sisa teks contoh template" in failed
     assert any(r.startswith("Referensi yang disitasi: Jumlah") for r in failed)
     assert not any(r.startswith("Gambar disebut") for r in failed)
+
+
+@pytest.mark.skipif(not TEMPLATE.is_file(), reason="template AICT tidak ada")
+def test_docx_builder_black_white_tables(tmp_path: Path) -> None:
+    bw = {"color": "000000", "outer_rule_size": 12, "header_rule_size": 6}
+    d = DocxBuilder(TEMPLATE, "1A3A6B", "E8F0FB", "1A3A6B", bw)
+    d.caption("TableCaption-AICT", "Table 1. ", [("Caption", False, False)])
+    d.table(TableSpec(["A", "B"], [["1", "2"], ["3", "4"]], [1, 1], best_rows=(0,)))
+    out = d.save(tmp_path / "bw.docx", "T")
+    with zipfile.ZipFile(out) as z:
+        doc = z.read("word/document.xml").decode("utf-8")
+    body = doc[doc.index("Caption"):]
+    assert "1A3A6B" not in body and "E8F0FB" not in body and "w:fill=" not in body
+    assert body.count('w:sz="12"') == 2 * 2  # garis atas (judul kolom) + garis bawah (baris terakhir), 2 kolom
+    assert body.count('w:sz="6"') == 2 and '<w:left w:val="nil"/>' in body
+    assert '<w:color w:val="000000"/>' in body

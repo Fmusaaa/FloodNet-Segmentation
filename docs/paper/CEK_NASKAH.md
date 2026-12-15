@@ -24,6 +24,8 @@
 | Isian nama/afiliasi/e-mail penulis | belum diisi | peringatan (isian penulis) |
 | Tidak ada sisa teks contoh template | - | lulus |
 
+Salinan tabel hitam-putih (isi sama): `results\paper\paper_en_bw.docx`
+
 ### Indonesia — `results\paper\paper_id.docx`
 
 | Aturan | Nilai | Status |
@@ -47,4 +49,6 @@
 | Urutan daftar pustaka = urutan sitasi pertama | 72 rujukan | lulus |
 | Isian nama/afiliasi/e-mail penulis | belum diisi | peringatan (isian penulis) |
 | Tidak ada sisa teks contoh template | - | lulus |
+
+Salinan tabel hitam-putih (isi sama): `results\paper\paper_id_bw.docx`
 

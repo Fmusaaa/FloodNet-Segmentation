@@ -12,6 +12,7 @@ import struct
 import zipfile
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Any
 from xml.sax.saxutils import escape, unescape
 
 from floodnet_seg.paper.manuscript import Run
@@ -41,6 +42,7 @@ class DocxBuilder:
     header_fill: str
     best_fill: str
     best_color: str
+    bw: dict[str, Any] | None = None   # varian hitam-putih (booktabs): color, outer_rule_size, header_rule_size
     parts: list[str] = field(default_factory=list)
     images: list[tuple[str, bytes]] = field(default_factory=list)
 
@@ -84,7 +86,9 @@ class DocxBuilder:
 
     def caption(self, style: str, label: str, text: list[Run]) -> None:
         if style == "TableCaption-AICT":
-            body = self._run(label) + "".join(self._run(t, b, i, '<w:b w:val="0"/>' if not b else "") for t, b, i in text)
+            color = f'<w:color w:val="{self.bw["color"]}"/>' if self.bw else ""
+            body = self._run(label, extra=color) + "".join(
+                self._run(t, b, i, ('<w:b w:val="0"/>' if not b else "") + color) for t, b, i in text)
         else:
             body = self._run(label, True) + "".join(self._run(t, b, i) for t, b, i in text)
         self.parts.append(f'<w:p><w:pPr><w:pStyle w:val="{style}"/></w:pPr>{body}</w:p>')
@@ -126,6 +130,9 @@ class DocxBuilder:
 
     # --- tabel ---------------------------------------------------------------------------------------------
     def table(self, spec: TableSpec) -> None:
+        if self.bw:
+            self._table_bw(spec)
+            return
         total = TEXT_WIDTH_MM * TWIPS_PER_MM
         widths = [int(total * w / sum(spec.widths)) for w in spec.widths]
         border = "".join(f'<w:{s} w:val="single" w:sz="4" w:space="0" w:color="{self.header_fill}"/>'
@@ -152,6 +159,41 @@ class DocxBuilder:
         grid = "".join(f'<w:gridCol w:w="{w}"/>' for w in widths)
         self.parts.append('<w:tbl><w:tblPr><w:tblStyle w:val="TableGrid"/><w:tblW w:w="0" w:type="auto"/>'
                           '<w:jc w:val="center"/><w:tblLook w:val="04A0" w:firstRow="1" w:lastRow="0" '
+                          'w:firstColumn="1" w:lastColumn="0" w:noHBand="0" w:noVBand="1"/></w:tblPr>'
+                          f'<w:tblGrid>{grid}</w:tblGrid>{"".join(rows)}</w:tbl>')
+
+    def _table_bw(self, spec: TableSpec) -> None:
+        """Tabel hitam-putih gaya booktabs: tanpa warna latar dan garis tegak; garis tebal di atas & bawah tabel,
+        garis tipis di bawah judul kolom. Baris terbaik hanya dicetak tebal."""
+        assert self.bw is not None
+        color, outer, mid = self.bw["color"], self.bw["outer_rule_size"], self.bw["header_rule_size"]
+        total = TEXT_WIDTH_MM * TWIPS_PER_MM
+        widths = [int(total * w / sum(spec.widths)) for w in spec.widths]
+
+        def rule(side: str, size: int | None) -> str:
+            if size is None:
+                return f'<w:{side} w:val="nil"/>'
+            return f'<w:{side} w:val="single" w:sz="{size}" w:space="0" w:color="{color}"/>'
+
+        def cell(text: str, width: int, style: str, top: int | None, bottom: int | None, bold: bool) -> str:
+            borders = rule("top", top) + rule("left", None) + rule("bottom", bottom) + rule("right", None)
+            extra = (f'<w:b/><w:color w:val="{color}"/>' if bold else "")
+            runs = "".join(self._run(t, b, i, extra) for t, b, i in _cell_runs(text))
+            return (f'<w:tc><w:tcPr><w:tcW w:w="{width}" w:type="dxa"/><w:tcBorders>{borders}</w:tcBorders>'
+                    f'</w:tcPr><w:p><w:pPr><w:pStyle w:val="{style}"/></w:pPr>{runs}</w:p></w:tc>')
+
+        rows = ['<w:tr><w:trPr><w:tblHeader/><w:cantSplit/></w:trPr>' +
+                "".join(cell(h, widths[j], "TableHeader-AICT", outer, mid, True) for j, h in enumerate(spec.header))
+                + "</w:tr>"]
+        last = len(spec.rows) - 1
+        for i, row in enumerate(spec.rows):
+            cells = [cell(text, widths[j], "TableContentLeft-AICT" if j in spec.left_cols else "TableContent-AICT",
+                          None, outer if i == last else None, i in spec.best_rows) for j, text in enumerate(row)]
+            rows.append("<w:tr><w:trPr><w:cantSplit/></w:trPr>" + "".join(cells) + "</w:tr>")
+        grid = "".join(f'<w:gridCol w:w="{w}"/>' for w in widths)
+        nil = "".join(f'<w:{s} w:val="nil"/>' for s in ("top", "left", "bottom", "right", "insideH", "insideV"))
+        self.parts.append('<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/><w:jc w:val="center"/>'
+                          f'<w:tblBorders>{nil}</w:tblBorders><w:tblLook w:val="04A0" w:firstRow="1" w:lastRow="0" '
                           'w:firstColumn="1" w:lastColumn="0" w:noHBand="0" w:noVBand="1"/></w:tblPr>'
                           f'<w:tblGrid>{grid}</w:tblGrid>{"".join(rows)}</w:tbl>')
 

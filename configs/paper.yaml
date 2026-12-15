@@ -43,3 +43,8 @@ manuscript:
   header_fill: 1A3A6B             # template: baris judul tabel biru navy
   best_row_fill: E8F0FB           # template: baris hasil terbaik biru muda
   best_row_color: 1A3A6B
+  bw_variant:                     # salinan hitam-putih (gaya booktabs); isi & cek sama, hanya tampilan tabel
+    suffix: _bw                    # paper_en_bw.docx, paper_id_bw.docx
+    color: "000000"                # garis, teks judul kolom, dan keterangan tabel
+    outer_rule_size: 12            # garis atas & bawah tabel, 1/8 pt (12 = 1,5 pt)
+    header_rule_size: 6            # garis di bawah baris judul kolom (0,75 pt)

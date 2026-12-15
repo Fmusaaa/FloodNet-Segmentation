@@ -94,7 +94,7 @@ Daftar kurasi di `docs/paper/referensi.yaml`, aturan template di `configs/paper.
 ## Naskah paper (F8)
 
 ```powershell
-python scripts\build_paper.py                   # docx Inggris + draf Indonesia -> results/paper/
+python scripts\build_paper.py                   # docx Inggris + Indonesia (gaya AICT + salinan tabel hitam-putih *_bw) -> results/paper/
 python scripts\build_paper.py --lang en --reuse-figures   # cepat: pakai gambar yang sudah ada
 ```
 

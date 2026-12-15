@@ -1,6 +1,6 @@
 """Bangun naskah paper AICT (F8): docx Inggris + draf Indonesia dari teks sumber, angka laporan, dan referensi.
 
-    python scripts/build_paper.py                 # kedua bahasa; gambar dibuat ulang
+    python scripts/build_paper.py                 # kedua bahasa, versi AICT + hitam-putih; gambar dibuat ulang
     python scripts/build_paper.py --lang en --reuse-figures
 
 Syarat: `floodnet report` sudah dijalankan pada hasil test lengkap, dan `scripts/verify_references.py` sudah
@@ -47,9 +47,9 @@ def load_records(path: Path) -> dict[str, Record]:
 
 
 def write_docx(ms: Manuscript, tables: dict, figures: dict[str, Path], records: dict[str, Record], rules: dict,
-               max_authors: int, out: Path) -> Path:
+               max_authors: int, out: Path, bw: dict | None = None) -> Path:
     lab = LABELS[ms.lang]
-    d = DocxBuilder(ROOT / rules["template"], rules["header_fill"], rules["best_row_fill"], rules["best_row_color"])
+    d = DocxBuilder(ROOT / rules["template"], rules["header_fill"], rules["best_row_fill"], rules["best_row_color"], bw)
     meta = ms.meta
     d.paragraph("Title-AICT", meta["title"])
     d.authors(str(meta.get("authors", "")))
@@ -140,11 +140,15 @@ def main() -> int:
         used = {b.source for b in ms.blocks if b.kind == "figure"}
         out = write_docx(ms, tables, figures, records, rules, ref_cfg.max_authors_before_et_al,
                          out_dir / f"paper_{lang}.docx")
+        bw = rules["bw_variant"]
+        out_bw = write_docx(ms, tables, figures, records, rules, ref_cfg.max_authors_before_et_al,
+                            out_dir / f"paper_{lang}{bw['suffix']}.docx", bw)
         cited = [records[k] for k in ms.citation_order]
         rep = check_manuscript(ms, rules, cited, ref_cfg, {k: figures[k] for k in used}, docx_text(out))
         all_ok &= rep.passed
         report_md += [rep.markdown(f"{'Inggris' if lang == 'en' else 'Indonesia'} — `{out.relative_to(ROOT)}`"), ""]
-        print(f"[{lang}] {out.relative_to(ROOT)}: {len(ms.citation_order)} rujukan, {len(ms.figure_numbers)} gambar, "
+        report_md += [f"Salinan tabel hitam-putih (isi sama): `{out_bw.relative_to(ROOT)}`", ""]
+        print(f"[{lang}] {out.relative_to(ROOT)} (+ {out_bw.name}): {len(ms.citation_order)} rujukan, {len(ms.figure_numbers)} gambar, "
               f"{len(ms.table_numbers)} tabel, {len(ms.equation_numbers)} persamaan")
         for c in rep.items:
             if not c.ok:
