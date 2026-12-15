@@ -62,7 +62,7 @@ Hanya rujukan inti yang ditampilkan; daftar lengkap ada di `CEK_REFERENSI.md`. "
 | Shaheen 2025 (SwinSegFormer) | Medan reseptif terbatas, komputasi tinggi | Encoder Swin hierarkis + decoder ringan | mIoU **val** 75,1% | abstrak |
 | Preetha 2026 | Kondisi banjir rumit secara visual | Swin + decoder ringan, CLAHE, TTA, DenseCRF; 10 kelas; 224×224 | mIoU **val** 84,1% | abstrak |
 | FloodLens 2026 (konf.) | Label mahal | UNet++ R34/EffNet-B4 + pseudo-label (>1000 foto tak berlabel); 10 kelas | mIoU val 0,77; R34 lebih cepat 3 ms | abstrak |
-| IC2SDA 2025 (konf.) | Area tergenang vs tidak | U-Net vs DeepLabV3+ di FloodNet | Abstrak tanpa angka; ResearchGate (403) & IEEE Xplore tidak terbaca | abstrak |
+| Kerkatou 2025 (IC2SDA, konf.) | Segmentasi semua komponen adegan banjir | U-Net dan DeepLabV3+ **sama-sama ResNet-50**, FloodNet 10 kelas, 256×256, CE, AdamW, ±60 epoch, satu run | Hanya val: mIoU 0,377 vs 0,678; recall Vehicle 3% vs 37,6%; overfitting terutama DeepLabV3+; ada inkonsistensi internal (398 vs 1.445 foto latih; teks grafik U-Net 0,50–0,54 vs tabel 0,377) | teks lengkap (PDF) |
 | INGARSS 2025 (konf.) | Objek kecil terlewat; tergenang ↔ tidak tertukar | U-Net + optimasi hiperparameter metaheuristik (GOA) | GOA-U-Net terbaik (angka tak ada di abstrak) | abstrak |
 | RescueNet 2023 | Dataset bencana hanya anotasi bangunan | Dataset UAV Hurricane Michael, label piksel semua kelas | Benchmark model SOTA | abstrak |
 | Sui 2025 (TDBOSegNet), Shi 2025 | Jalan/bangunan tergenang; anotasi mahal | ASPP + SAM; segmentasi interaktif berbasis prompt | Lebih baik dari pembanding di data UAV sendiri | abstrak |
@@ -105,6 +105,7 @@ Tabel lengkap dibangun ulang oleh `floodnet report` → `results/report/tables/T
 | Shaheen 2025 | SwinSegFormer | ? | val | 75,1 |
 | Preetha 2026 | Swin + DenseCRF + TTA | 10 | val, 224×224 | 84,1 |
 | FloodLens 2026 | UNet++ EffNet-B4 semi-sup. | 10 | val | 77 |
+| Kerkatou 2025 (Tabel III) | U-Net-R50 / DeepLabV3+-R50 | 10 | val, satu run, 256×256 | 37,7 / 67,8 |
 | **Penelitian ini** | U-Net-R34 / DeepLabV3+-R50 / DeepLabV3+-R34 | 10 | **test resmi** (448), 3 seed | 65,67 / 70,31 / 69,15 |
 | **Penelitian ini** (eksploratif) | idem | 9 (tanpa Background) | test resmi | 72,45 / 74,50 / 73,83 |
 
@@ -152,7 +153,13 @@ Yang terlihat dari literatur yang terbaca:
   - Dugaan: FloodNet punya objek multi-skala dan kelas yang sangat timpang (Grass ±55%, Vehicle/Pool ±0,2%). Sebagian keunggulan juga berasal dari Background yang bising (analisis eksploratif v1.6).
   - Pola serupa ada di kedua data: kelas mayoritas "menyerap" kelas lain. Di data mereka itu Vegetation; di data kita Grass/Tree dan Background.
   - Dugaan ini perlu ditulis sebagai dugaan, bukan temuan.
-- **IC2SDA 2025** (U-Net vs DeepLabV3+ di FloodNet) teks lengkapnya masih belum terbaca. ResearchGate menolak akses otomatis dan IEEE Xplore kosong. Penulis perlu membukanya sendiri: bila PDF-nya tersedia di ResearchGate, cek split, jumlah kelas, seed/uji statistik, dan angkanya. Sebelum itu, paper ini dirujuk hanya sebagai "studi yang membandingkan U-Net dan DeepLabV3+ di FloodNet".
+- **Kerkatou 2025 (IC2SDA)** adalah satu-satunya perbandingan U-Net vs DeepLabV3+ di FloodNet 10 kelas yang terbaca utuh (PDF dari penulis). Encodernya sama (ResNet-50), jadi selisihnya murni efek decoder. Bedanya dengan kita:
+  1. Hanya satu run dan hanya angka **val**, tanpa test, tanpa sebaran antar-seed, tanpa uji statistik.
+  2. Resolusinya 256×256, sedangkan kita crop 512 dari 1024×768 dan menguji di 1024×768. Objek kecil hampir hilang di 256, cocok dengan recall Vehicle U-Net 3% mereka.
+  3. Selisih decoder mereka sangat besar (+0,30 mIoU val), sedangkan selisih decoder kita jauh lebih kecil (M3−M1 +0,035 di test, encoder R34) dan signifikan. Dugaan: resep latih atau resolusi rendah merugikan U-Net di studi mereka. Teks mereka sendiri menyebut val mIoU U-Net 0,50–0,54 di grafik, tidak cocok dengan tabel 0,377, sehingga angka 0,377 perlu dikutip hati-hati.
+  4. Mereka tidak mengukur latensi, hanya waktu per epoch di Colab T4.
+
+  Kesimpulannya, klaim kebaruan kita yang aman untuk FloodNet adalah: perbandingan U-Net vs DeepLabV3+ pertama yang (a) memakai beberapa seed dan uji statistik berpasangan pada test resmi, (b) mengurai efek decoder vs encoder, dan (c) melaporkan efisiensi inferensi. Tulis "sejauh penelusuran kami", karena literatur tidak bisa dijamin lengkap.
 
 ## 5. Yang masih perlu dicek penulis (akses kampus/PDF)
 
@@ -160,7 +167,6 @@ Yang terlihat dari literatur yang terbaca:
 |---|---|
 | FloodNet versi IEEE Access 2021 | Apakah Tabel 4 sama dengan arXiv v1 (yang terbaca adalah arXiv) |
 | Khan 2023 | Angka Tabel 3 dan set evaluasinya (dibaca lewat ringkasan, bukan PDF) |
-| IC2SDA 2025 | Protokol, angka, seed/uji statistik; apakah tumpang tindih dengan kebaruan kita (lihat §4) |
 | Applied Geomatics 2026 | Teks lengkap: rincian uji Wilcoxon (per tile atau per seed), efisiensi, dan latensi bila ada |
 | Shaheen 2025, Preetha 2026, Asad 2023 | Jumlah kelas, split, dan angka per kelas (yang terbaca hanya abstrak) |
 | Maier-Hein 2024 | Kutipan rekomendasi per-foto vs gabungan, untuk membela pilihan mIoU gabungan (§9.2) |

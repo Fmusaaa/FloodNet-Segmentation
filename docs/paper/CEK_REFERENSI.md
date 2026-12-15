@@ -35,7 +35,7 @@
 | 16 | fawakherji | journal-article | 2025 | 2.1 | DeepFlood: dataset citra udara + SAR dengan label vegetasi tergenang, salah satu area tersulit | abstrak |
 | 17 | floodclass2023 | journal-article | 2023 | 2.1 | 11 model CNN untuk klasifikasi citra FloodNet (tergenang vs tidak), bukan segmentasi | abstrak |
 | 18 | floodlens2026 | proceedings-article | 2026 | 2.1 | UNet++ (ResNet34/EfficientNet-B4) semi-supervised di FloodNet 10 kelas; mIoU validasi 0,77; ResNet34 lebih cepat 3 ms | abstrak |
-| 19 | ic2sda2025 | proceedings-article | 2025 | 2.1 | Membandingkan U-Net dan DeepLabV3+ di FloodNet untuk area tergenang/tidak (abstrak tanpa angka; protokol belum terbaca) | abstrak |
+| 19 | ic2sda2025 | proceedings-article | 2025 | 2.1 | U-Net dan DeepLabV3+ sama-sama ResNet-50 di FloodNet 10 kelas, 256×256, CE, AdamW, ±60 epoch, satu run; hanya angka val: mIoU U-Net 0,377 vs DeepLabV3+ 0,678; recall Vehicle 3% vs 37,6%; tanpa angka test, seed ganda, atau uji statistik | teks lengkap (PDF dari penulis) |
 | 20 | icrai2023 | proceedings-article | 2023 | 2.1 | Perbandingan UNet, SegNet, PSPNet, DeepLabV3+ dan SegFormer di RescueNet & FloodNet; SegFormer terbaik, mIoU 82,22% di FloodNet | abstrak |
 | 21 | ingarss2025 | proceedings-article | 2025 | 2.1 | U-Net dengan hiperparameter dioptimasi metaheuristik (GOA) di FloodNet; model sering melewatkan objek kecil dan keliru tergenang vs tidak | abstrak |
 | 22 | karci | journal-article | 2026 | 2.1 | Perbandingan UNet, SegNet, DeepLabV3+ dengan backbone EfficientNet/ResNet untuk segmentasi banjir; UNet-EfficientNet terbaik (IoU 0,927) | abstrak |

@@ -118,8 +118,9 @@ ic2sda2025:
   doi: 10.1109/ic2sda68097.2025.11331401
   title: 'Flood Scene Understanding Using U-Net and DeepLabV3+: Semantic Segmentation on FloodNet'
   section: '2.1'
-  claim: Membandingkan U-Net dan DeepLabV3+ di FloodNet untuk area tergenang/tidak (abstrak tanpa angka; protokol belum terbaca)
-  checked: abstrak
+  claim: 'U-Net dan DeepLabV3+ sama-sama ResNet-50 di FloodNet 10 kelas, 256×256, CE, AdamW, ±60 epoch, satu run; hanya angka
+    val: mIoU U-Net 0,377 vs DeepLabV3+ 0,678; recall Vehicle 3% vs 37,6%; tanpa angka test, seed ganda, atau uji statistik'
+  checked: teks lengkap (PDF dari penulis)
 icrai2023:
   doi: 10.1109/icrai57502.2023.10089539
   title: Natural Disaster Damage Assessment using Semantic Segmentation of UAV Imagery
@@ -460,8 +461,8 @@ controlled2026:
   title: A controlled comparison of U-Net, DeepLabV3 and DeepLabV3 + for multi-class semantic segmentation of high-resolution
     UAV RGB imagery
   section: '2.2'
-  claim: Perbandingan terkendali U-Net, DeepLabV3, DeepLabV3+ dengan encoder ResNet-34 yang sama, split tetap, 3 seed, uji Wilcoxon
-    pada 372 tile UAV RGB pertanian Vietnam (6 kelas); di CE ketiganya setara (mIoU 0,706/0,708/0,712, semua p > 0,23); galat utama
-    kelas minoritas terserap ke Vegetation (kelas mayoritas 55%); pembobotan kelas & focal loss menaikkan recall tetapi tidak mIoU;
-    U-Net paling tidak stabil antar-seed saat rebalancing
+  claim: Perbandingan terkendali U-Net, DeepLabV3, DeepLabV3+ dengan encoder ResNet-34 yang sama, split tetap, 3 seed, uji
+    Wilcoxon pada 372 tile UAV RGB pertanian Vietnam (6 kelas); di CE ketiganya setara (mIoU 0,706/0,708/0,712, semua p >
+    0,23); galat utama kelas minoritas terserap ke Vegetation (kelas mayoritas 55%); pembobotan kelas & focal loss menaikkan
+    recall tetapi tidak mIoU; U-Net paling tidak stabil antar-seed saat rebalancing
   checked: abstrak (disalin penulis; teks lengkap tertutup)

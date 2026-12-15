@@ -103,11 +103,20 @@
   source: abstrak
   note: memakai >1000 foto tak berlabel (pseudo-label); abstrak memberi 0,77
 - ref: ic2sda2025
-  model: U-Net vs DeepLabV3+
-  classes: tidak disebut
-  split: tidak disebut
-  input: tidak disebut
-  eval_split: tidak disebut
-  miou: null
-  source: abstrak
-  note: perbandingan paling mirip penelitian ini, tetapi angka & protokol belum terbaca (teks lengkap tertutup)
+  model: U-Net (ResNet-50)
+  classes: 10
+  split: resmi 1445/450/448 (teks juga menyebut hanya 398 foto latih berlabel; tidak konsisten)
+  input: 256×256
+  eval_split: val
+  miou: 37.7
+  source: Tabel III (PDF)
+  note: satu run, CE, AdamW, batch 32, ±60 epoch; teks grafik menyebut val mIoU U-Net berosilasi 0,50–0,54, tidak cocok dengan tabel
+- ref: ic2sda2025
+  model: DeepLabV3+ (ResNet-50)
+  classes: 10
+  split: resmi 1445/450/448 (teks juga menyebut hanya 398 foto latih berlabel; tidak konsisten)
+  input: 256×256
+  eval_split: val
+  miou: 67.8
+  source: Tabel III (PDF)
+  note: satu run; tanpa angka test, seed ganda, atau uji statistik; recall Vehicle 37,6% (U-Net 3%)
