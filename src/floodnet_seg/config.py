@@ -178,6 +178,7 @@ class EvaluateConfig:
 @dataclass(frozen=True)
 class StatsConfig:
     bootstrap_resamples: int
+    bootstrap_seed: int
     alpha: float
     correction: str
     comparisons: tuple[tuple[str, str], ...]
@@ -193,6 +194,10 @@ class EfficiencyConfig:
 @dataclass(frozen=True)
 class ReportConfig:
     n_failure_cases: int
+    n_examples: int
+    example_seed: int
+    n_confused_pairs: int
+    figure_dpi: int
 
 
 @dataclass(frozen=True)
@@ -480,6 +485,19 @@ def _validate_base(base: BaseConfig, models: dict[str, ModelConfig]) -> None:
         for name in (a, b):
             if name not in base.experiment.models:
                 raise ConfigError(f"base.yaml: stats.comparisons menyebut '{name}' yang tidak ada di experiment.models")
+    st = base.stats
+    if st.correction != "holm":
+        raise ConfigError("base.yaml: stats.correction hanya mendukung 'holm' (PRD §9.2)")
+    if not 0 < st.alpha < 1 or st.bootstrap_resamples < 1:
+        raise ConfigError("base.yaml: stats.alpha harus di antara 0 dan 1, stats.bootstrap_resamples >= 1")
+    ef = base.efficiency
+    if ef.warmup_iters < 0 or ef.timed_iters < 1 or ef.batch_size < 1:
+        raise ConfigError("base.yaml: efficiency.warmup_iters >= 0, timed_iters >= 1, batch_size >= 1")
+    rp = base.report
+    if min(rp.n_failure_cases, rp.n_examples, rp.n_confused_pairs, rp.figure_dpi) < 1:
+        raise ConfigError("base.yaml: report.n_failure_cases, n_examples, n_confused_pairs, figure_dpi harus >= 1")
+    if rp.example_seed not in base.experiment.seeds or rp.example_seed not in base.smoke.seeds:
+        raise ConfigError("base.yaml: report.example_seed harus ada di experiment.seeds dan smoke.seeds")
     if len(set(base.experiment.seeds)) != len(base.experiment.seeds):
         raise ConfigError("base.yaml: experiment.seeds tidak boleh duplikat")
     pp = base.preprocess

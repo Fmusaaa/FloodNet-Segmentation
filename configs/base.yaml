@@ -126,6 +126,7 @@ evaluate:                   # PRD §9.1 (val & test: citra utuh 1024x768)
 
 stats:                      # PRD §9.2
   bootstrap_resamples: 2000
+  bootstrap_seed: 0         # pengacak bootstrap: CI bisa diulang persis (ditetapkan di F4, sebelum test dilihat)
   alpha: 0.05
   correction: holm
   comparisons:              # PRD §8: [model_a, model_b]
@@ -138,8 +139,12 @@ efficiency:                 # PRD §9.3
   timed_iters: 30
   batch_size: 1
 
-report:                     # PRD §9.3
-  n_failure_cases: 5
+report:                     # PRD §9.3, §13 (ditetapkan di F4, sebelum test dilihat)
+  n_failure_cases: 5         # T5/G8: foto test dengan mIoU terendah per model
+  n_examples: 4              # G6: contoh prediksi, dipilih merata menurut peringkat mIoU per foto (bukan dipilih tangan)
+  example_seed: 42           # seed run yang prediksinya digambar (G6, G8); harus ada di experiment.seeds & smoke.seeds
+  n_confused_pairs: 5        # pasangan kelas (label -> tebakan) paling sering tertukar yang dilaporkan
+  figure_dpi: 150            # resolusi grafik PNG
 
 smoke:                      # `floodnet all --smoke`: alur lengkap pada data sintetis -> paths.smoke_results_root
   counts: {train: 8, val: 4, test: 4}

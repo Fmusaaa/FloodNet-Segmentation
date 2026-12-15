@@ -35,9 +35,10 @@ def test_config_command_prints_hash(capsys: pytest.CaptureFixture[str]) -> None:
     assert "m2_deeplab_r50" in out
 
 
-def test_unbuilt_command_reports_phase(capsys: pytest.CaptureFixture[str]) -> None:
-    assert main(["report"]) == 1
-    assert "Fase 4" in capsys.readouterr().err
+def test_report_without_results_still_builds(config_copy: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    """Belum ada run sama sekali: laporan tetap dibangun dan jujur menyebut test belum ada."""
+    assert main(["--config-dir", str(config_copy), "report"]) == 0
+    assert "test lengkap: belum" in capsys.readouterr().out
 
 
 def test_train_requires_model_or_all() -> None:

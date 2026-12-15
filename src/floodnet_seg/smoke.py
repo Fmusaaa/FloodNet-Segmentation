@@ -2,7 +2,7 @@
 
 Tujuannya bukan angka bagus, melainkan memastikan SEMUA langkah tersambung dan tidak
 error sebelum menghabiskan belasan jam GPU: buat data -> check -> cache -> latih
-semua model & seed -> evaluasi test (-> efisiensi & laporan di Fase 4).
+semua model & seed -> evaluasi test -> efisiensi -> laporan.
 
 Konfigurasi smoke diturunkan dari konfigurasi asli: semua nilai sama kecuali ukuran
 yang diganti dengan bagian ``smoke`` di base.yaml. Keluaran ke ``paths.smoke_results_root``.
@@ -19,6 +19,8 @@ from dataclasses import dataclass
 from floodnet_seg.config import ProjectConfig
 from floodnet_seg.data.cache import run_cache
 from floodnet_seg.data.check import run_check
+from floodnet_seg.evaluation.efficiency import run_efficiency
+from floodnet_seg.reporting.summary import ReportResult, build_report
 from floodnet_seg.training.predict import evaluate_test_run
 from floodnet_seg.training.runs import TrainingError, experiment_runs
 from floodnet_seg.training.trainer import TrainOutcome, train_run
@@ -30,6 +32,7 @@ class SmokeResult:
     config: ProjectConfig
     train: list[TrainOutcome]
     test: dict[tuple[str, int], dict[str, float]]
+    report: ReportResult
 
 
 def smoke_config(cfg: ProjectConfig) -> ProjectConfig:
@@ -100,4 +103,8 @@ def run_smoke(cfg: ProjectConfig, log: Callable[[str], None] = print) -> SmokeRe
     outcomes = [train_run(scfg, model, seed, pretrained=scfg.base.smoke.pretrained, log=log)
                 for model, seed in experiment_runs(scfg)]
     test = {(model, seed): evaluate_test_run(scfg, model, seed, log=log) for model, seed in experiment_runs(scfg)}
-    return SmokeResult(config=scfg, train=outcomes, test=test)
+    run_efficiency(scfg, log=log)
+    report = build_report(scfg, log=log)
+    if not report.test_complete:
+        raise TrainingError("Smoke: laporan tidak melihat hasil test lengkap")
+    return SmokeResult(config=scfg, train=outcomes, test=test, report=report)

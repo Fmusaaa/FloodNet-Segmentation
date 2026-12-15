@@ -20,12 +20,6 @@ from pathlib import Path
 from floodnet_seg import __version__
 from floodnet_seg.config import ConfigError, ProjectConfig, load_config
 
-# Fase tempat tiap perintah yang belum tersedia akan dibangun (PRD §16).
-PLANNED_PHASE: dict[str, int] = {
-    "efficiency": 4,
-    "report": 4,
-}
-
 Handler = Callable[[argparse.Namespace, ProjectConfig], int]
 
 
@@ -241,8 +235,8 @@ def _cmd_all(args: argparse.Namespace, cfg: ProjectConfig) -> int:
             from floodnet_seg.smoke import run_smoke
 
             result = run_smoke(cfg)
-            print(f"\nSMOKE LULUS: {len(result.train)} run dilatih & dievaluasi di "
-                  f"{result.config.base.paths.results_root}")
+            print(f"\nSMOKE LULUS: {len(result.train)} run dilatih & dievaluasi, efisiensi diukur, laporan di "
+                  f"{result.report.summary}")
             for (model, seed), metrics in result.test.items():
                 print(f"  {model:<16} seed {seed}: test mIoU {metrics['miou']:.4f}")
             return 0
@@ -252,16 +246,36 @@ def _cmd_all(args: argparse.Namespace, cfg: ProjectConfig) -> int:
         with keep_system_awake():
             for model, seed in experiment_runs(cfg):
                 train_run(cfg, model, seed)
-            return _evaluate_all(cfg, partial=False)
+            code = _evaluate_all(cfg, partial=False)
+        if code == 0:
+            from floodnet_seg.evaluation.efficiency import run_efficiency
+            from floodnet_seg.reporting.summary import build_report
+
+            run_efficiency(cfg)
+            build_report(cfg)
+        return code
     except (TrainingError, CacheError, FileNotFoundError) as exc:
         print(f"Alur berhenti: {exc}", file=sys.stderr)
         return 1
 
 
-def _not_ready(args: argparse.Namespace, cfg: ProjectConfig) -> int:
-    phase = PLANNED_PHASE[args.command]
-    print(f"Perintah '{args.command}' belum tersedia; dibangun di Fase {phase} (PRD §16).", file=sys.stderr)
-    return 1
+def _cmd_efficiency(args: argparse.Namespace, cfg: ProjectConfig) -> int:
+    from floodnet_seg.evaluation.efficiency import run_efficiency
+
+    run_efficiency(cfg)
+    return 0
+
+
+def _cmd_report(args: argparse.Namespace, cfg: ProjectConfig) -> int:
+    from floodnet_seg.reporting.results import ReportError
+    from floodnet_seg.reporting.summary import build_report
+
+    try:
+        build_report(cfg)
+    except (ReportError, FileNotFoundError) as exc:
+        print(f"Laporan gagal dibangun: {exc}", file=sys.stderr)
+        return 1
+    return 0
 
 
 HANDLERS: dict[str, Handler] = {
@@ -271,8 +285,9 @@ HANDLERS: dict[str, Handler] = {
     "train": _cmd_train,
     "status": _cmd_status,
     "evaluate": _cmd_evaluate,
+    "efficiency": _cmd_efficiency,
+    "report": _cmd_report,
     "all": _cmd_all,
-    **{name: _not_ready for name in PLANNED_PHASE},
 }
 
 

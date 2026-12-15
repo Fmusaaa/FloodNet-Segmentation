@@ -61,9 +61,9 @@ doi: 10.1109/ACCESS.2021.3090981.
 | `floodnet train --model m1_unet_r34 --seed 42` | Latih satu run (`--all` = 9 run); otomatis melanjutkan run yang terputus | F3 ✅ |
 | `floodnet status` | Run mana yang sudah selesai | F3 ✅ |
 | `floodnet evaluate` | Metrik test dari checkpoint terbaik (val), sekali per run, setelah semua run selesai (`--partial` untuk pengecualian) | F3 ✅ |
-| `floodnet efficiency` | Parameter, GFLOPs, latensi | F4 |
-| `floodnet report` | Tabel, statistik, grafik, `RINGKASAN.md` | F4 |
-| `floodnet all --smoke` | Uji jalur cepat pada data sintetis → `results_smoke/` | F3 ✅ |
+| `floodnet efficiency` | Parameter, GFLOPs, latensi GPU & CPU (bobot acak, masukan nol; tanpa data test) → `results/efficiency/` | F4 ✅ |
+| `floodnet report` | Bangun ulang tabel T0–T6, uji statistik, grafik G2–G8, jawaban H1–H5 → `results/report/RINGKASAN.md`; sebelum `evaluate` hanya bagian latih, data, efisiensi | F4 ✅ |
+| `floodnet all --smoke` | Uji jalur cepat pada data sintetis (latih → evaluasi → efisiensi → laporan) → `results_smoke/` | F3 ✅, F4 ✅ |
 
 ## Training panjang di Windows (F5)
 

@@ -18,9 +18,12 @@ dirata-rata (``nanmean``).
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import TYPE_CHECKING
 
 import numpy as np
-import torch
+
+if TYPE_CHECKING:  # PyTorch hanya dibutuhkan confusion_matrix(); laporan & statistik cukup NumPy
+    import torch
 
 
 @dataclass(frozen=True)
@@ -91,6 +94,8 @@ def confusion_matrix(target: torch.Tensor, pred: torch.Tensor, num_classes: int,
 
     Dihitung di perangkat yang sama dengan tensor masukan (GPU bila ada) agar cepat.
     """
+    import torch
+
     valid = target != ignore_index
     index = target[valid].long() * num_classes + pred[valid].long()
     if index.device.type == "mps":  # bincount belum tentu tersedia di Apple MPS
