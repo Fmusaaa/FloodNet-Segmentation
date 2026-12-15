@@ -18,6 +18,7 @@ from floodnet_seg.reporting.analysis import (
     spread,
     top_confused_pairs,
 )
+from floodnet_seg.reporting.results import read_failure_notes
 from floodnet_seg.reporting.summary import build_report
 
 
@@ -68,3 +69,13 @@ def test_partial_report_before_training(config_copy: Path) -> None:
     assert "test lengkap: belum" in text
     assert "menunggu `floodnet evaluate`" in text and "menunggu `floodnet efficiency`" in text
     assert (out.folder / "tables" / "T0_status_run.csv").is_file()
+
+
+def test_failure_notes_read_from_author_file(config_copy: Path) -> None:
+    cfg = load_config(config_copy)
+    path = cfg.base.paths.failure_notes
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text('"7450": >-\n  air dilabel\n  Background\n8784: kolam\n', encoding="utf-8")
+    assert read_failure_notes(cfg) == {"7450": "air dilabel Background", "8784": "kolam"}
+    path.unlink()
+    assert read_failure_notes(cfg) == {}

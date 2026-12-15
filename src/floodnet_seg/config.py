@@ -50,6 +50,7 @@ class PathsConfig:
     data_report_dir: Path
     splits_dir: Path
     smoke_results_root: Path
+    failure_notes: Path         # dugaan penyebab kasus gagal (T5), ditulis penulis
 
 
 @dataclass(frozen=True)

@@ -46,7 +46,7 @@ from floodnet_seg.reporting.analysis import (
     analyze_test,
     training_rows,
 )
-from floodnet_seg.reporting.results import ExperimentResults, collect_results
+from floodnet_seg.reporting.results import ExperimentResults, collect_results, read_failure_notes
 
 REPORT_DIRNAME = "report"
 SUMMARY_NAME = "RINGKASAN.md"
@@ -231,7 +231,7 @@ def build_report(cfg: ProjectConfig, log: Callable[[str], None] = print) -> Repo
     if results.test_complete:
         ta = analyze_test(cfg, results)
         t1, t2, t2b, t3, t5 = (tables.main_table(ta), tables.class_table(cfg, ta), tables.confused_table(cfg, ta),
-                               tables.stats_table(ta), tables.failure_table(cfg, ta))
+                               tables.stats_table(ta), tables.failure_table(cfg, ta, read_failure_notes(cfg)))
         out.tables += [tables.write_table(t, tdir) for t in (t1, t2, t2b, t3, t5)]
         figs["G3"] = figures.class_iou(cfg, ta, fdir / "G3_iou_per_kelas.png", lang)
         figs["G4"] = figures.confusion_matrices(cfg, ta, fdir / "G4_confusion.png", lang)

@@ -20,6 +20,7 @@ paths:
   data_report_dir: results/data        # keluaran `floodnet check` (PRD §5.3)
   splits_dir: results/splits           # daftar file per split + SHA-256 (PRD §10)
   smoke_results_root: results_smoke
+  failure_notes: docs/catatan_kasus_gagal.yaml   # dugaan penyebab kasus gagal T5 (ditulis penulis di F6)
 
 dataset:                    # PRD §5.1 (split resmi, K7)
   splits: [train, val, test]

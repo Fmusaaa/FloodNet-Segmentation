@@ -152,7 +152,7 @@ def class_iou(cfg: ProjectConfig, ta: TestAnalysis, path: Path, lang: str = "id"
     ax.set_xlim(0, 1)
     ax.set_xlabel(t["iou"].format(n=next(iter(ta.models.values())).class_iou.shape[0]))
     ax.set_title(t["class_iou"], loc="left")
-    ax.legend(loc="lower right")
+    ax.legend(loc="upper left", bbox_to_anchor=(1.0, 1.0))
     return _save(fig, path, cfg.base.report.figure_dpi)
 
 

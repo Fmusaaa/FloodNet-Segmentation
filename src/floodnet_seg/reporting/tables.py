@@ -176,7 +176,9 @@ def efficiency_table(cfg: ProjectConfig, efficiency: list[dict[str, Any]] | None
     return t
 
 
-def failure_table(cfg: ProjectConfig, ta: TestAnalysis) -> Table:
+def failure_table(cfg: ProjectConfig, ta: TestAnalysis, notes: dict[str, str] | None = None) -> Table:
+    """T5; ``notes`` = dugaan penyebab per foto dari berkas penulis (``paths.failure_notes``)."""
+    notes = notes or {}
     names = list(cfg.classes.names)
     t = Table("T5_kasus_gagal", "Foto test dengan mIoU terendah per model",
               ["Model", "Foto", "mIoU foto", "Kelas dominan (porsi)", "Tertukar terbesar (porsi foto)",
@@ -185,11 +187,13 @@ def failure_table(cfg: ProjectConfig, ta: TestAnalysis) -> Table:
         s = ta.models[model]
         for c in cases:
             t.add([s.model_id, c.stem, c.miou, names[c.dominant_id], c.dominant_share, names[c.pair_true],
-                   names[c.pair_pred], c.pair_share, ""],
+                   names[c.pair_pred], c.pair_share, notes.get(c.stem, "")],
                   [s.model_id, c.stem, fnum(c.miou, 3), f"{names[c.dominant_id]} ({100 * c.dominant_share:.0f}%)",
-                   f"{names[c.pair_true]} → {names[c.pair_pred]} ({100 * c.pair_share:.0f}%)", "(diisi penulis, F6)"])
+                   f"{names[c.pair_true]} → {names[c.pair_pred]} ({100 * c.pair_share:.0f}%)", notes.get(c.stem, "(belum diisi)")])
     n_seeds = next(iter(ta.models.values())).class_iou.shape[0]
-    t.note = f"mIoU foto = rerata {n_seeds} seed. Kolom \"dugaan penyebab\" diisi setelah melihat gambar G8 (tidak otomatis)."
+    t.note = (f"mIoU foto = rerata {n_seeds} seed; kelas yang ditebak tetapi tidak ada di label ikut dihitung "
+              "(IoU 0), sehingga foto yang hanya berisi sedikit kelas mudah bernilai rendah. Dugaan penyebab = tafsiran "
+              f"dari melihat G8, dibaca dari `{cfg.base.paths.failure_notes.name}` (bukan hasil hitungan).")
     t.csv_columns = ["model_id", "stem", "image_miou", "dominant_class", "dominant_share", "pair_true",
                      "pair_pred", "pair_share", "suspected_cause"]
     return t

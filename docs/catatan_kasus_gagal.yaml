@@ -1,0 +1,28 @@
+# Dugaan penyebab kasus gagal (T5 / G8), dibaca oleh `floodnet report` (paths.failure_notes di base.yaml).
+# Kunci = nama foto test; isi = dugaan penyebab singkat. Ini tafsiran dari melihat gambar, bukan hasil hitungan.
+# Draf awal disusun dari pengamatan G8 (seed 42) pada 15 Des 2026, setelah evaluasi test; penulis memeriksa
+# dan mengubah bila tidak setuju. Mengubah berkas ini tidak mengubah angka apa pun di laporan.
+
+"7450": >-
+  Kebisingan label: badan air banjir yang luas dilabel Background (sudah tercatat di F2, PRD §20 v1.2);
+  model menebak Water / Road Flooded, yang secara visual masuk akal.
+"8784": >-
+  Kebisingan label serupa 7450: kolam/genangan di kiri dilabel Background; model menebak Water.
+"7743": >-
+  Label kasar: seluruh foto dilabel Water padahal tepi kiri-kanan adalah rumput; pantulan matahari
+  (silau) di permukaan air ditebak Background oleh ketiga model.
+"7926": >-
+  Semak/vegetasi lebat dilabel Grass, ketiga model menebak Tree; batas Tree vs Grass pada semak ambigu
+  (frame berurutan dengan 7927).
+"7927": >-
+  Sama dengan 7926 (frame berurutan): semak lebat dilabel Grass, ditebak Tree.
+"8511": >-
+  Padang rumput dengan bercak vegetasi gelap/basah: DeepLabV3+ menebak sebagian besar sebagai Water
+  (lahan basah ambigu); pada U-Net, tebakan kecil Water/Road Flooded di tepi atas yang tidak ada di
+  label ikut menurunkan mIoU foto.
+"10829": >-
+  Air banjir keruh kecokelatan di sudut kiri atas ditebak Road Non-Flooded (warna dan tekstur mirip jalan).
+"6594": >-
+  Foto hampir seluruhnya Grass: jalan tipis dan pohon kecil terlewat, ditambah tebakan kecil kelas lain
+  (mis. Vehicle) yang tidak ada di label; dengan sedikit kelas per foto, tiap kesalahan kecil menurunkan
+  mIoU foto sangat besar.

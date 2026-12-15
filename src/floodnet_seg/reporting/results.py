@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
+import yaml
 
 from floodnet_seg.config import ProjectConfig
 from floodnet_seg.data.splits import read_split_list, split_list_path, stem_sort_key
@@ -125,6 +126,18 @@ def read_class_stats(cfg: ProjectConfig) -> list[dict[str, Any]] | None:
         return None
     with path.open(encoding="utf-8") as fh:
         return list(csv.DictReader(fh))
+
+
+def read_failure_notes(cfg: ProjectConfig) -> dict[str, str]:
+    """Dugaan penyebab kasus gagal per foto test (kunci = nama foto); kosong bila berkas belum ada."""
+    path = cfg.base.paths.failure_notes
+    if not path.is_file():
+        return {}
+    with path.open(encoding="utf-8") as fh:
+        data = yaml.safe_load(fh) or {}
+    if not isinstance(data, dict):
+        raise ReportError(f"{path}: isi harus pemetaan nama foto -> dugaan penyebab")
+    return {str(stem): " ".join(str(text).split()) for stem, text in data.items()}
 
 
 def collect_results(cfg: ProjectConfig) -> ExperimentResults:
