@@ -1,0 +1,2914 @@
+[
+ {
+  "key": "adikari",
+  "type": "journal-article",
+  "title": "Computer vision in flash flood forecasting: A narrative review of applications, integration pathways, and future directions",
+  "authors": [
+   [
+    "Hasitha",
+    "Adikari"
+   ],
+   [
+    "Christian",
+    "O’Leary"
+   ],
+   [
+    "Joe",
+    "Harrington"
+   ],
+   [
+    "Conor",
+    "Lynch"
+   ]
+  ],
+  "container": "Environmental Modelling & Software",
+  "volume": "198",
+  "issue": null,
+  "page": "106910",
+  "article_number": "106910",
+  "year": 2026,
+  "month": 3,
+  "doi": "10.1016/j.envsoft.2026.106910",
+  "manual": null
+ },
+ {
+  "key": "hernandez",
+  "type": "journal-article",
+  "title": "Flood Detection Using Real-Time Image Segmentation from Unmanned Aerial Vehicles on Edge-Computing Platform",
+  "authors": [
+   [
+    "Daniel",
+    "Hernández"
+   ],
+   [
+    "José M.",
+    "Cecilia"
+   ],
+   [
+    "Juan-Carlos",
+    "Cano"
+   ],
+   [
+    "Carlos T.",
+    "Calafate"
+   ]
+  ],
+  "container": "Remote Sensing",
+  "volume": "14",
+  "issue": "1",
+  "page": "223",
+  "article_number": null,
+  "year": 2022,
+  "month": 1,
+  "doi": "10.3390/rs14010223",
+  "manual": null
+ },
+ {
+  "key": "misra",
+  "type": "journal-article",
+  "title": "Mapping global floods with 10 years of satellite radar data",
+  "authors": [
+   [
+    "Amit",
+    "Misra"
+   ],
+   [
+    "Kevin",
+    "White"
+   ],
+   [
+    "Simone Fobi",
+    "Nsutezo"
+   ],
+   [
+    "William",
+    "Straka"
+   ],
+   [
+    "Juan",
+    "Lavista"
+   ]
+  ],
+  "container": "Nature Communications",
+  "volume": "16",
+  "issue": "1",
+  "page": null,
+  "article_number": "5762",
+  "year": 2025,
+  "month": 7,
+  "doi": "10.1038/s41467-025-60973-1",
+  "manual": null
+ },
+ {
+  "key": "munawar",
+  "type": "journal-article",
+  "title": "UAVs in Disaster Management: Application of Integrated Aerial Imagery and Convolutional Neural Network for Flood Detection",
+  "authors": [
+   [
+    "Hafiz",
+    "Munawar"
+   ],
+   [
+    "Fahim",
+    "Ullah"
+   ],
+   [
+    "Siddra",
+    "Qayyum"
+   ],
+   [
+    "Sara",
+    "Khan"
+   ],
+   [
+    "Mohammad",
+    "Mojtahedi"
+   ]
+  ],
+  "container": "Sustainability",
+  "volume": "13",
+  "issue": "14",
+  "page": "7547",
+  "article_number": null,
+  "year": 2021,
+  "month": 7,
+  "doi": "10.3390/su13147547",
+  "manual": null
+ },
+ {
+  "key": "nearing",
+  "type": "journal-article",
+  "title": "Global prediction of extreme floods in ungauged watersheds",
+  "authors": [
+   [
+    "Grey",
+    "Nearing"
+   ],
+   [
+    "Deborah",
+    "Cohen"
+   ],
+   [
+    "Vusumuzi",
+    "Dube"
+   ],
+   [
+    "Martin",
+    "Gauch"
+   ],
+   [
+    "Oren",
+    "Gilon"
+   ],
+   [
+    "Shaun",
+    "Harrigan"
+   ],
+   [
+    "Avinatan",
+    "Hassidim"
+   ],
+   [
+    "Daniel",
+    "Klotz"
+   ],
+   [
+    "Frederik",
+    "Kratzert"
+   ],
+   [
+    "Asher",
+    "Metzger"
+   ],
+   [
+    "Sella",
+    "Nevo"
+   ],
+   [
+    "Florian",
+    "Pappenberger"
+   ],
+   [
+    "Christel",
+    "Prudhomme"
+   ],
+   [
+    "Guy",
+    "Shalev"
+   ],
+   [
+    "Shlomo",
+    "Shenzis"
+   ],
+   [
+    "Tadele Yednkachw",
+    "Tekalign"
+   ],
+   [
+    "Dana",
+    "Weitzner"
+   ],
+   [
+    "Yossi",
+    "Matias"
+   ]
+  ],
+  "container": "Nature",
+  "volume": "627",
+  "issue": "8004",
+  "page": "559-563",
+  "article_number": null,
+  "year": 2024,
+  "month": 3,
+  "doi": "10.1038/s41586-024-07145-1",
+  "manual": null
+ },
+ {
+  "key": "reichstein",
+  "type": "journal-article",
+  "title": "Early warning of complex climate risk with integrated artificial intelligence",
+  "authors": [
+   [
+    "Markus",
+    "Reichstein"
+   ],
+   [
+    "Vitus",
+    "Benson"
+   ],
+   [
+    "Jan",
+    "Blunk"
+   ],
+   [
+    "Gustau",
+    "Camps-Valls"
+   ],
+   [
+    "Felix",
+    "Creutzig"
+   ],
+   [
+    "Carina J.",
+    "Fearnley"
+   ],
+   [
+    "Boran",
+    "Han"
+   ],
+   [
+    "Kai",
+    "Kornhuber"
+   ],
+   [
+    "Nasim",
+    "Rahaman"
+   ],
+   [
+    "Bernhard",
+    "Schölkopf"
+   ],
+   [
+    "José María",
+    "Tárraga"
+   ],
+   [
+    "Ricardo",
+    "Vinuesa"
+   ],
+   [
+    "Karen",
+    "Dall"
+   ],
+   [
+    "Joachim",
+    "Denzler"
+   ],
+   [
+    "Dorothea",
+    "Frank"
+   ],
+   [
+    "Giulia",
+    "Martini"
+   ],
+   [
+    "Naomi",
+    "Nganga"
+   ],
+   [
+    "Danielle C.",
+    "Maddix"
+   ],
+   [
+    "Kommy",
+    "Weldemariam"
+   ]
+  ],
+  "container": "Nature Communications",
+  "volume": "16",
+  "issue": "1",
+  "page": null,
+  "article_number": "2564",
+  "year": 2025,
+  "month": 3,
+  "doi": "10.1038/s41467-025-57640-w",
+  "manual": null
+ },
+ {
+  "key": "silwal",
+  "type": "journal-article",
+  "title": "A Comprehensive Review of Machine Learning and Deep Learning Methods for Flood Inundation Mapping",
+  "authors": [
+   [
+    "Abinash",
+    "Silwal"
+   ],
+   [
+    "Anil",
+    "Subedi"
+   ],
+   [
+    "Rajee",
+    "Tamrakar"
+   ],
+   [
+    "Kshitij",
+    "Dahal"
+   ],
+   [
+    "Dewasis",
+    "Dahal"
+   ],
+   [
+    "Kenneth Okechukwu",
+    "Ekpetere"
+   ],
+   [
+    "Mohamed",
+    "Zhran"
+   ]
+  ],
+  "container": "Earth",
+  "volume": "7",
+  "issue": "2",
+  "page": "44",
+  "article_number": null,
+  "year": 2026,
+  "month": 3,
+  "doi": "10.3390/earth7020044",
+  "manual": null
+ },
+ {
+  "key": "tao",
+  "type": "journal-article",
+  "title": "A Review of Cutting-Edge Sensor Technologies for Improved Flood Monitoring and Damage Assessment",
+  "authors": [
+   [
+    "Yixin",
+    "Tao"
+   ],
+   [
+    "Bingwei",
+    "Tian"
+   ],
+   [
+    "Basanta Raj",
+    "Adhikari"
+   ],
+   [
+    "Qi",
+    "Zuo"
+   ],
+   [
+    "Xiaolong",
+    "Luo"
+   ],
+   [
+    "Baofeng",
+    "Di"
+   ]
+  ],
+  "container": "Sensors",
+  "volume": "24",
+  "issue": "21",
+  "page": "7090",
+  "article_number": null,
+  "year": 2024,
+  "month": 11,
+  "doi": "10.3390/s24217090",
+  "manual": null
+ },
+ {
+  "key": "zhangm",
+  "type": "journal-article",
+  "title": "Optical Remote Sensing for Global Flood Disaster Mapping: A Critical Review Towards Operational Readiness",
+  "authors": [
+   [
+    "Molan",
+    "Zhang"
+   ],
+   [
+    "Zhiqiang",
+    "Chen"
+   ],
+   [
+    "Jun",
+    "Wang"
+   ],
+   [
+    "Bandana",
+    "Kar"
+   ],
+   [
+    "Marlon",
+    "Pierce"
+   ],
+   [
+    "Kristy",
+    "Tiampo"
+   ],
+   [
+    "Ronald",
+    "Eguchi"
+   ],
+   [
+    "Margaret",
+    "Glasscoe"
+   ]
+  ],
+  "container": "Remote Sensing",
+  "volume": "17",
+  "issue": "11",
+  "page": "1886",
+  "article_number": null,
+  "year": 2025,
+  "month": 5,
+  "doi": "10.3390/rs17111886",
+  "manual": null
+ },
+ {
+  "key": "aifloodsense2026",
+  "type": "journal-article",
+  "title": "AIFloodSense: A Global Aerial Imagery Dataset for Semantic Segmentation and Understanding of Flooded Environments",
+  "authors": [
+   [
+    "Georgios",
+    "Simantiris"
+   ],
+   [
+    "Konstantinos",
+    "Bacharidis"
+   ],
+   [
+    "Apostolos",
+    "Papanikolaou"
+   ],
+   [
+    "Petros",
+    "Giannakakis"
+   ],
+   [
+    "Costas",
+    "Panagiotakis"
+   ]
+  ],
+  "container": "Remote Sensing",
+  "volume": "18",
+  "issue": "6",
+  "page": "938",
+  "article_number": null,
+  "year": 2026,
+  "month": 3,
+  "doi": "10.3390/rs18060938",
+  "manual": null
+ },
+ {
+  "key": "aini",
+  "type": "journal-article",
+  "title": "Comparison of U-Net and Attention U-Net for Binary Flood Segmentation from UAV Imagery",
+  "authors": [
+   [
+    "Fariida",
+    "Aini"
+   ],
+   [
+    "Muhammad",
+    "Akrom"
+   ],
+   [
+    "Gustina",
+    "Alfa"
+   ]
+  ],
+  "container": "Journal of Applied Informatics and Computing",
+  "volume": "10",
+  "issue": "4",
+  "page": "3132-3139",
+  "article_number": null,
+  "year": 2026,
+  "month": 8,
+  "doi": "10.30871/jaic.v10i4.13263",
+  "manual": null
+ },
+ {
+  "key": "andrew",
+  "type": "journal-article",
+  "title": "Convolutional Neural Network-Based Deep Learning Approach for Automatic Flood Mapping Using NovaSAR-1 and Sentinel-1 Data",
+  "authors": [
+   [
+    "Ogbaje",
+    "Andrew"
+   ],
+   [
+    "Armando",
+    "Apan"
+   ],
+   [
+    "Dev Raj",
+    "Paudyal"
+   ],
+   [
+    "Kithsiri",
+    "Perera"
+   ]
+  ],
+  "container": "ISPRS International Journal of Geo-Information",
+  "volume": "12",
+  "issue": "5",
+  "page": "194",
+  "article_number": null,
+  "year": 2023,
+  "month": 5,
+  "doi": "10.3390/ijgi12050194",
+  "manual": null
+ },
+ {
+  "key": "chandio",
+  "type": "journal-article",
+  "title": "Flood Area Segmentation using Semantic Segmentation-based Deep Learning Models",
+  "authors": [
+   [
+    "Asghar Ali",
+    "Chandio"
+   ],
+   [
+    "Mehwish",
+    "Leghari"
+   ],
+   [
+    "",
+    "Harris"
+   ],
+   [
+    "Sahil",
+    "Umar"
+   ]
+  ],
+  "container": "Fusion Journal of Engineering and Sciences",
+  "volume": null,
+  "issue": null,
+  "page": null,
+  "article_number": null,
+  "year": 2025,
+  "month": 11,
+  "doi": "10.64615/fjes...2025.68",
+  "manual": null
+ },
+ {
+  "key": "charandabi",
+  "type": "journal-article",
+  "title": "TMSA‐Net: Transformer‐Based Multi‐Scale Attention U‐Net for Flood Image Segmentation",
+  "authors": [
+   [
+    "Parham",
+    "Imanzadeh Charandabi"
+   ],
+   [
+    "Shivakumara",
+    "Palaiahnakote"
+   ],
+   [
+    "Apostolos",
+    "Antonacopoulos"
+   ],
+   [
+    "Christian",
+    "Clausner"
+   ]
+  ],
+  "container": "CAAI Transactions on Intelligence Technology",
+  "volume": "11",
+  "issue": "4",
+  "page": "1104-1126",
+  "article_number": null,
+  "year": 2026,
+  "month": 8,
+  "doi": "10.1049/cit2.70169",
+  "manual": null
+ },
+ {
+  "key": "debris2025",
+  "type": "journal-article",
+  "title": "Post-Hurricane Debris and Community Flood Damage Assessment Using Aerial Imagery",
+  "authors": [
+   [
+    "Diksha",
+    "Aggarwal"
+   ],
+   [
+    "Suyog",
+    "Gautam"
+   ],
+   [
+    "Daniel",
+    "Whitehurst"
+   ],
+   [
+    "Kevin",
+    "Kochersberger"
+   ]
+  ],
+  "container": "Remote Sensing",
+  "volume": "17",
+  "issue": "18",
+  "page": "3171",
+  "article_number": null,
+  "year": 2025,
+  "month": 9,
+  "doi": "10.3390/rs17183171",
+  "manual": null
+ },
+ {
+  "key": "fawakherji",
+  "type": "journal-article",
+  "title": "DeepFlood for Inundated Vegetation High-Resolution Dataset for Accurate Flood Mapping and Segmentation",
+  "authors": [
+   [
+    "Mulham",
+    "Fawakherji"
+   ],
+   [
+    "Jeffrey",
+    "Blay"
+   ],
+   [
+    "Matilda",
+    "Anokye"
+   ],
+   [
+    "Leila",
+    "Hashemi-Beni"
+   ],
+   [
+    "Jennifer",
+    "Dorton"
+   ]
+  ],
+  "container": "Scientific Data",
+  "volume": "12",
+  "issue": "1",
+  "page": null,
+  "article_number": "271",
+  "year": 2025,
+  "month": 2,
+  "doi": "10.1038/s41597-025-04554-3",
+  "manual": null
+ },
+ {
+  "key": "floodclass2023",
+  "type": "journal-article",
+  "title": "Flood or Non-Flooded: A Comparative Study of State-of-the-Art Models for Flood Image Classification Using the FloodNet Dataset with Uncertainty Offset Analysis",
+  "authors": [
+   [
+    "Jehoiada",
+    "Jackson"
+   ],
+   [
+    "Sophyani Banaamwini",
+    "Yussif"
+   ],
+   [
+    "Rutherford Agbeshi",
+    "Patamia"
+   ],
+   [
+    "Kwabena",
+    "Sarpong"
+   ],
+   [
+    "Zhiguang",
+    "Qin"
+   ]
+  ],
+  "container": "Water",
+  "volume": "15",
+  "issue": "5",
+  "page": "875",
+  "article_number": null,
+  "year": 2023,
+  "month": 2,
+  "doi": "10.3390/w15050875",
+  "manual": null
+ },
+ {
+  "key": "floodlens2026",
+  "type": "proceedings-article",
+  "title": "FloodLens: A Semi-Supervised Segmentation Framework for Post-Flood Assessment using UAV Imagery",
+  "authors": [
+   [
+    "Voore",
+    "Manaswini"
+   ],
+   [
+    "Raghesh Krishnan",
+    "K"
+   ]
+  ],
+  "container": "2026 International Conference on Intelligent and Sustainable AI Systems (ICOSAAS)",
+  "volume": null,
+  "issue": null,
+  "page": "55-62",
+  "article_number": null,
+  "year": 2026,
+  "month": 7,
+  "doi": "10.1109/icosaas68663.2026.11649384",
+  "manual": null
+ },
+ {
+  "key": "ic2sda2025",
+  "type": "proceedings-article",
+  "title": "Flood Scene Understanding Using U-Net and DeepLabV3+: Semantic Segmentation on FloodNet",
+  "authors": [
+   [
+    "Kerkatou Raid",
+    "Anis"
+   ],
+   [
+    "Belhadef",
+    "Hacene"
+   ],
+   [
+    "Boulmerka",
+    "Aissa"
+   ]
+  ],
+  "container": "2025 International Conference on Intelligent Computer Systems, Data Science and Applications (IC2SDA)",
+  "volume": null,
+  "issue": null,
+  "page": "1-8",
+  "article_number": null,
+  "year": 2025,
+  "month": 11,
+  "doi": "10.1109/ic2sda68097.2025.11331401",
+  "manual": null
+ },
+ {
+  "key": "icrai2023",
+  "type": "proceedings-article",
+  "title": "Natural Disaster Damage Assessment using Semantic Segmentation of UAV Imagery",
+  "authors": [
+   [
+    "Muhammad Haroon",
+    "Asad"
+   ],
+   [
+    "Malik Muhammad",
+    "Asim"
+   ],
+   [
+    "Muhammad Naeem Mumtaz",
+    "Awan"
+   ],
+   [
+    "Muhammad Haroon",
+    "Yousaf"
+   ]
+  ],
+  "container": "2023 International Conference on Robotics and Automation in Industry (ICRAI)",
+  "volume": null,
+  "issue": null,
+  "page": "1-7",
+  "article_number": null,
+  "year": 2023,
+  "month": 3,
+  "doi": "10.1109/icrai57502.2023.10089539",
+  "manual": null
+ },
+ {
+  "key": "ingarss2025",
+  "type": "proceedings-article",
+  "title": "Hybrid Deep Learning for Semantic Segmentation of High-Resolution Aerial Imagery for Post-Flood Scene Understanding",
+  "authors": [
+   [
+    "Yin Win",
+    "Chit"
+   ],
+   [
+    "Jaya",
+    "Sreevalsan-Nair"
+   ]
+  ],
+  "container": "2025 IEEE India Geoscience and Remote Sensing Symposium (InGARSS)",
+  "volume": null,
+  "issue": null,
+  "page": "326-330",
+  "article_number": null,
+  "year": 2025,
+  "month": 12,
+  "doi": "10.1109/ingarss67683.2025.11583805",
+  "manual": null
+ },
+ {
+  "key": "karci",
+  "type": "journal-article",
+  "title": "Deep learning based flood segmentation: evaluating EfficientNet and ResNet for UNet, SegNet and DeepLabV3+",
+  "authors": [
+   [
+    "Şeyda",
+    "Karcı"
+   ],
+   [
+    "Elif",
+    "Özceylan Aslan"
+   ],
+   [
+    "Kazım",
+    "Yıldız"
+   ],
+   [
+    "Önder",
+    "Demir"
+   ]
+  ],
+  "container": "Natural Hazards",
+  "volume": "122",
+  "issue": "6",
+  "page": null,
+  "article_number": "263",
+  "year": 2026,
+  "month": 3,
+  "doi": "10.1007/s11069-026-07972-7",
+  "manual": null
+ },
+ {
+  "key": "kaushik",
+  "type": "journal-article",
+  "title": "Assessing Geo-Foundational Models for Flood Inundation Mapping: Benchmarking Models for Sentinel-1, Sentinel-2, and Planetscope",
+  "authors": [
+   [
+    "Saurabh",
+    "Kaushik"
+   ],
+   [
+    "Lalit",
+    "Maurya"
+   ],
+   [
+    "Beth",
+    "Tellman"
+   ],
+   [
+    "ZhiJie",
+    "Zhang"
+   ]
+  ],
+  "container": "IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing",
+  "volume": "19",
+  "issue": null,
+  "page": "5649-5665",
+  "article_number": null,
+  "year": 2026,
+  "month": null,
+  "doi": "10.1109/jstars.2026.3656855",
+  "manual": null
+ },
+ {
+  "key": "khan",
+  "type": "journal-article",
+  "title": "Multi-Scale and Context-Aware Framework for Flood Segmentation in Post-Disaster High Resolution Aerial Images",
+  "authors": [
+   [
+    "Sultan Daud",
+    "Khan"
+   ],
+   [
+    "Saleh",
+    "Basalamah"
+   ]
+  ],
+  "container": "Remote Sensing",
+  "volume": "15",
+  "issue": "8",
+  "page": "2208",
+  "article_number": null,
+  "year": 2023,
+  "month": 4,
+  "doi": "10.3390/rs15082208",
+  "manual": null
+ },
+ {
+  "key": "lgrsfloodnet2025",
+  "type": "journal-article",
+  "title": "FloodNet: A Multilevel Multimodal Fusion Network With Semantic Consistency Constraint Strategy for Flood Segmentation",
+  "authors": [
+   [
+    "Qifeng",
+    "Ge"
+   ],
+   [
+    "Teng",
+    "Zhao"
+   ],
+   [
+    "Yihang",
+    "Lin"
+   ],
+   [
+    "Zhenzhen",
+    "Yan"
+   ],
+   [
+    "Chen",
+    "Xu"
+   ],
+   [
+    "Xiaoping",
+    "Du"
+   ],
+   [
+    "Xiangtao",
+    "Fan"
+   ]
+  ],
+  "container": "IEEE Geoscience and Remote Sensing Letters",
+  "volume": "22",
+  "issue": null,
+  "page": "1-5",
+  "article_number": null,
+  "year": 2025,
+  "month": null,
+  "doi": "10.1109/lgrs.2025.3610188",
+  "manual": null
+ },
+ {
+  "key": "mahmoudnia",
+  "type": "journal-article",
+  "title": "GeoAI Framework for Evaluation of Deep Learning Models in Water Body Segmentation",
+  "authors": [
+   [
+    "Amirhossein",
+    "Mahmoudnia"
+   ],
+   [
+    "Mohammad",
+    "Kordmafi"
+   ]
+  ],
+  "container": "ISPRS Annals of the Photogrammetry, Remote Sensing and Spatial Information Sciences",
+  "volume": "X-4/W8-2025",
+  "issue": null,
+  "page": "465-472",
+  "article_number": null,
+  "year": 2026,
+  "month": 5,
+  "doi": "10.5194/isprs-annals-x-4-w8-2025-465-2026",
+  "manual": null
+ },
+ {
+  "key": "moghimi",
+  "type": "journal-article",
+  "title": "A Comparative Performance Analysis of Popular Deep Learning Models and Segment Anything Model (SAM) for River Water Segmentation in Close-Range Remote Sensing Imagery",
+  "authors": [
+   [
+    "Armin",
+    "Moghimi"
+   ],
+   [
+    "Mario",
+    "Welzel"
+   ],
+   [
+    "Turgay",
+    "Celik"
+   ],
+   [
+    "Torsten",
+    "Schlurmann"
+   ]
+  ],
+  "container": "IEEE Access",
+  "volume": "12",
+  "issue": null,
+  "page": "52067-52085",
+  "article_number": null,
+  "year": 2024,
+  "month": null,
+  "doi": "10.1109/access.2024.3385425",
+  "manual": null
+ },
+ {
+  "key": "nhres2025",
+  "type": "journal-article",
+  "title": "Post-disaster flooded region segmentation using DeepLabv3+ and unmanned aerial system imagery",
+  "authors": [
+   [
+    "Akila Agnes",
+    "Sundaresan"
+   ],
+   [
+    "Appadurai Arun",
+    "Solomon"
+   ]
+  ],
+  "container": "Natural Hazards Research",
+  "volume": "5",
+  "issue": "2",
+  "page": "363-371",
+  "article_number": null,
+  "year": 2025,
+  "month": 6,
+  "doi": "10.1016/j.nhres.2024.12.003",
+  "manual": null
+ },
+ {
+  "key": "polushko",
+  "type": "journal-article",
+  "title": "BlessemFlood21: A High-Resolution Georeferenced Dataset for Advanced Analysis of River Flood Scenarios",
+  "authors": [
+   [
+    "Vladyslav",
+    "Polushko"
+   ],
+   [
+    "Alexander",
+    "Jenal"
+   ],
+   [
+    "Jens",
+    "Bongartz"
+   ],
+   [
+    "Immanuel",
+    "Weber"
+   ],
+   [
+    "Damjan",
+    "Hatic"
+   ],
+   [
+    "Ronald",
+    "Rösch"
+   ],
+   [
+    "Thomas",
+    "März"
+   ],
+   [
+    "Markus",
+    "Rauhut"
+   ],
+   [
+    "Andreas",
+    "Weinmann"
+   ]
+  ],
+  "container": "IEEE Access",
+  "volume": "12",
+  "issue": null,
+  "page": "176389-176405",
+  "article_number": null,
+  "year": 2024,
+  "month": null,
+  "doi": "10.1109/access.2024.3487413",
+  "manual": null
+ },
+ {
+  "key": "preetha",
+  "type": "journal-article",
+  "title": "Optimized flood scene segmentation with swin transformer-based architecture",
+  "authors": [
+   [
+    "S.",
+    "Preetha"
+   ],
+   [
+    "Siva Priya",
+    "M S"
+   ],
+   [
+    "P.",
+    "Manikandan"
+   ]
+  ],
+  "container": "Scientific Reports",
+  "volume": "16",
+  "issue": "1",
+  "page": null,
+  "article_number": "20532",
+  "year": 2026,
+  "month": 3,
+  "doi": "10.1038/s41598-026-39188-x",
+  "manual": null
+ },
+ {
+  "key": "rahnemoonfar",
+  "type": "journal-article",
+  "title": "FloodNet: A High Resolution Aerial Imagery Dataset for Post Flood Scene Understanding",
+  "authors": [
+   [
+    "Maryam",
+    "Rahnemoonfar"
+   ],
+   [
+    "Tashnim",
+    "Chowdhury"
+   ],
+   [
+    "Argho",
+    "Sarkar"
+   ],
+   [
+    "Debvrat",
+    "Varshney"
+   ],
+   [
+    "Masoud",
+    "Yari"
+   ],
+   [
+    "Robin Roberson",
+    "Murphy"
+   ]
+  ],
+  "container": "IEEE Access",
+  "volume": "9",
+  "issue": null,
+  "page": "89644-89654",
+  "article_number": null,
+  "year": 2021,
+  "month": null,
+  "doi": "10.1109/access.2021.3090981",
+  "manual": null
+ },
+ {
+  "key": "rescuenet",
+  "type": "journal-article",
+  "title": "RescueNet: A High Resolution UAV Semantic Segmentation Dataset for Natural Disaster Damage Assessment",
+  "authors": [
+   [
+    "Maryam",
+    "Rahnemoonfar"
+   ],
+   [
+    "Tashnim",
+    "Chowdhury"
+   ],
+   [
+    "Robin",
+    "Murphy"
+   ]
+  ],
+  "container": "Scientific Data",
+  "volume": "10",
+  "issue": "1",
+  "page": null,
+  "article_number": "913",
+  "year": 2023,
+  "month": 12,
+  "doi": "10.1038/s41597-023-02799-4",
+  "manual": null
+ },
+ {
+  "key": "semisupdamage2023",
+  "type": "journal-article",
+  "title": "Post Disaster Damage Assessment Using Ultra-High-Resolution Aerial Imagery with Semi-Supervised Transformers",
+  "authors": [
+   [
+    "Deepank Kumar",
+    "Singh"
+   ],
+   [
+    "Vedhus",
+    "Hoskere"
+   ]
+  ],
+  "container": "Sensors",
+  "volume": "23",
+  "issue": "19",
+  "page": "8235",
+  "article_number": null,
+  "year": 2023,
+  "month": 10,
+  "doi": "10.3390/s23198235",
+  "manual": null
+ },
+ {
+  "key": "shaheen",
+  "type": "journal-article",
+  "title": "SwinSegFormer: Advancing Aerial Image Semantic Segmentation for Flood Detection",
+  "authors": [
+   [
+    "Muhammad Tariq",
+    "Shaheen"
+   ],
+   [
+    "Hafsa",
+    "Iqbal"
+   ],
+   [
+    "Numan",
+    "Khurshid"
+   ],
+   [
+    "Haleema",
+    "Sadia"
+   ],
+   [
+    "Nasir",
+    "Saeed"
+   ]
+  ],
+  "container": "IEEE Open Journal of the Computer Society",
+  "volume": "6",
+  "issue": null,
+  "page": "645-657",
+  "article_number": null,
+  "year": 2025,
+  "month": null,
+  "doi": "10.1109/ojcs.2025.3565185",
+  "manual": null
+ },
+ {
+  "key": "shi",
+  "type": "journal-article",
+  "title": "An Interactive Prompt Based Network for Urban Floods Area Segmentation Using UAV Images",
+  "authors": [
+   [
+    "Lingfei",
+    "Shi"
+   ],
+   [
+    "Kun",
+    "Yang"
+   ],
+   [
+    "Yunfang",
+    "Chen"
+   ],
+   [
+    "Gong",
+    "Chen"
+   ]
+  ],
+  "container": "IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing",
+  "volume": "18",
+  "issue": null,
+  "page": "935-948",
+  "article_number": null,
+  "year": 2025,
+  "month": null,
+  "doi": "10.1109/jstars.2024.3498865",
+  "manual": null
+ },
+ {
+  "key": "shokati",
+  "type": "journal-article",
+  "title": "Rapid flood mapping from aerial imagery using fine-tuned SAM and ResNet-backboned U-Net",
+  "authors": [
+   [
+    "Hadi",
+    "Shokati"
+   ],
+   [
+    "Kay D.",
+    "Seufferheld"
+   ],
+   [
+    "Peter",
+    "Fiener"
+   ],
+   [
+    "Thomas",
+    "Scholten"
+   ]
+  ],
+  "container": "Hydrology and Earth System Sciences",
+  "volume": "30",
+  "issue": "3",
+  "page": "743-756",
+  "article_number": null,
+  "year": 2026,
+  "month": 2,
+  "doi": "10.5194/hess-30-743-2026",
+  "manual": null
+ },
+ {
+  "key": "simantiris",
+  "type": "journal-article",
+  "title": "Unsupervised Color-Based Flood Segmentation in UAV Imagery",
+  "authors": [
+   [
+    "Georgios",
+    "Simantiris"
+   ],
+   [
+    "Costas",
+    "Panagiotakis"
+   ]
+  ],
+  "container": "Remote Sensing",
+  "volume": "16",
+  "issue": "12",
+  "page": "2126",
+  "article_number": null,
+  "year": 2024,
+  "month": 6,
+  "doi": "10.3390/rs16122126",
+  "manual": null
+ },
+ {
+  "key": "sui",
+  "type": "journal-article",
+  "title": "TDBOSegNet: A Semantic Segmentation Model for Typical Disaster-Bearing Objects in UAV Images of Flood Disasters",
+  "authors": [
+   [
+    "Yanwei",
+    "Sui"
+   ],
+   [
+    "Weifeng",
+    "Shan"
+   ],
+   [
+    "Maofa",
+    "Wang"
+   ],
+   [
+    "Yu",
+    "Yang"
+   ],
+   [
+    "Mengyu",
+    "Wang"
+   ]
+  ],
+  "container": "Canadian Journal of Remote Sensing",
+  "volume": "51",
+  "issue": "1",
+  "page": null,
+  "article_number": "2589555",
+  "year": 2025,
+  "month": 12,
+  "doi": "10.1080/07038992.2025.2589555",
+  "manual": null
+ },
+ {
+  "key": "toma",
+  "type": "journal-article",
+  "title": "Flooded area detection and mapping from Sentinel-1 imagery. Complementary approaches and comparative performance evaluation",
+  "authors": [
+   [
+    "Andrei",
+    "Toma"
+   ],
+   [
+    "Ionuț",
+    "Șandric"
+   ],
+   [
+    "Bogdan-Andrei",
+    "Mihai"
+   ]
+  ],
+  "container": "European Journal of Remote Sensing",
+  "volume": "57",
+  "issue": "1",
+  "page": null,
+  "article_number": "2414004",
+  "year": 2024,
+  "month": 12,
+  "doi": "10.1080/22797254.2024.2414004",
+  "manual": null
+ },
+ {
+  "key": "azad2024",
+  "type": "journal-article",
+  "title": "Medical Image Segmentation Review: The Success of U-Net",
+  "authors": [
+   [
+    "Reza",
+    "Azad"
+   ],
+   [
+    "Ehsan Khodapanah",
+    "Aghdam"
+   ],
+   [
+    "Amelie",
+    "Rauland"
+   ],
+   [
+    "Yiwei",
+    "Jia"
+   ],
+   [
+    "Atlas Haddadi",
+    "Avval"
+   ],
+   [
+    "Afshin",
+    "Bozorgpour"
+   ],
+   [
+    "Sanaz",
+    "Karimijafarbigloo"
+   ],
+   [
+    "Joseph Paul",
+    "Cohen"
+   ],
+   [
+    "Ehsan",
+    "Adeli"
+   ],
+   [
+    "Dorit",
+    "Merhof"
+   ]
+  ],
+  "container": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+  "volume": "46",
+  "issue": "12",
+  "page": "10076-10095",
+  "article_number": null,
+  "year": 2024,
+  "month": 12,
+  "doi": "10.1109/tpami.2024.3435571",
+  "manual": null
+ },
+ {
+  "key": "chen2017deeplab",
+  "type": "journal-article",
+  "title": "DeepLab: Semantic Image Segmentation with Deep Convolutional Nets, Atrous Convolution, and Fully Connected CRFs",
+  "authors": [
+   [
+    "Liang-Chieh",
+    "Chen"
+   ],
+   [
+    "George",
+    "Papandreou"
+   ],
+   [
+    "Iasonas",
+    "Kokkinos"
+   ],
+   [
+    "Kevin",
+    "Murphy"
+   ],
+   [
+    "Alan L.",
+    "Yuille"
+   ]
+  ],
+  "container": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+  "volume": "40",
+  "issue": "4",
+  "page": "834-848",
+  "article_number": null,
+  "year": 2018,
+  "month": 4,
+  "doi": "10.1109/tpami.2017.2699184",
+  "manual": null
+ },
+ {
+  "key": "chen2018",
+  "type": "book-chapter",
+  "title": "Encoder-Decoder with Atrous Separable Convolution for Semantic Image Segmentation",
+  "authors": [
+   [
+    "Liang-Chieh",
+    "Chen"
+   ],
+   [
+    "Yukun",
+    "Zhu"
+   ],
+   [
+    "George",
+    "Papandreou"
+   ],
+   [
+    "Florian",
+    "Schroff"
+   ],
+   [
+    "Hartwig",
+    "Adam"
+   ]
+  ],
+  "container": "Lecture Notes in Computer Science",
+  "volume": null,
+  "issue": null,
+  "page": "833-851",
+  "article_number": null,
+  "year": 2018,
+  "month": null,
+  "doi": "10.1007/978-3-030-01234-2_49",
+  "manual": null
+ },
+ {
+  "key": "chenm",
+  "type": "journal-article",
+  "title": "Hierarchical Transfer Learning with Transformers to Improve Semantic Segmentation in Remote Sensing Land Use",
+  "authors": [
+   [
+    "Miaomiao",
+    "Chen"
+   ],
+   [
+    "Lianfa",
+    "Li"
+   ]
+  ],
+  "container": "Remote Sensing",
+  "volume": "17",
+  "issue": "2",
+  "page": "290",
+  "article_number": null,
+  "year": 2025,
+  "month": 1,
+  "doi": "10.3390/rs17020290",
+  "manual": null
+ },
+ {
+  "key": "glia2025",
+  "type": "journal-article",
+  "title": "UAV Imagery Real-Time Semantic Segmentation with Global–Local Information Attention",
+  "authors": [
+   [
+    "Zikang",
+    "Zhang"
+   ],
+   [
+    "Gongquan",
+    "Li"
+   ]
+  ],
+  "container": "Sensors",
+  "volume": "25",
+  "issue": "6",
+  "page": "1786",
+  "article_number": null,
+  "year": 2025,
+  "month": 3,
+  "doi": "10.3390/s25061786",
+  "manual": null
+ },
+ {
+  "key": "he2016",
+  "type": "proceedings-article",
+  "title": "Deep Residual Learning for Image Recognition",
+  "authors": [
+   [
+    "Kaiming",
+    "He"
+   ],
+   [
+    "Xiangyu",
+    "Zhang"
+   ],
+   [
+    "Shaoqing",
+    "Ren"
+   ],
+   [
+    "Jian",
+    "Sun"
+   ]
+  ],
+  "container": "2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)",
+  "volume": null,
+  "issue": null,
+  "page": "770-778",
+  "article_number": null,
+  "year": 2016,
+  "month": 6,
+  "doi": "10.1109/cvpr.2016.90",
+  "manual": null
+ },
+ {
+  "key": "huang",
+  "type": "journal-article",
+  "title": "Deep-Learning-Based Semantic Segmentation of Remote Sensing Images: A Survey",
+  "authors": [
+   [
+    "Liwei",
+    "Huang"
+   ],
+   [
+    "Bitao",
+    "Jiang"
+   ],
+   [
+    "Shouye",
+    "Lv"
+   ],
+   [
+    "Yanbo",
+    "Liu"
+   ],
+   [
+    "Ying",
+    "Fu"
+   ]
+  ],
+  "container": "IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing",
+  "volume": "17",
+  "issue": null,
+  "page": "8370-8396",
+  "article_number": null,
+  "year": 2024,
+  "month": null,
+  "doi": "10.1109/jstars.2023.3335891",
+  "manual": null
+ },
+ {
+  "key": "lgrsdlv3",
+  "type": "journal-article",
+  "title": "Enhancing Aerial Semantic Segmentation With Feature Aggregation Network for DeepLabV3+",
+  "authors": [
+   [
+    "Gia-Vuong",
+    "Nguyen"
+   ],
+   [
+    "Thien",
+    "Huynh-The"
+   ]
+  ],
+  "container": "IEEE Geoscience and Remote Sensing Letters",
+  "volume": "21",
+  "issue": null,
+  "page": "1-5",
+  "article_number": null,
+  "year": 2024,
+  "month": null,
+  "doi": "10.1109/lgrs.2024.3432922",
+  "manual": null
+ },
+ {
+  "key": "mambauav2024",
+  "type": "journal-article",
+  "title": "Mamba-UAV-SegNet: A Multi-Scale Adaptive Feature Fusion Network for Real-Time Semantic Segmentation of UAV Aerial Imagery",
+  "authors": [
+   [
+    "Longyang",
+    "Huang"
+   ],
+   [
+    "Jintao",
+    "Tan"
+   ],
+   [
+    "Zhonghui",
+    "Chen"
+   ]
+  ],
+  "container": "Drones",
+  "volume": "8",
+  "issue": "11",
+  "page": "671",
+  "article_number": null,
+  "year": 2024,
+  "month": 11,
+  "doi": "10.3390/drones8110671",
+  "manual": null
+ },
+ {
+  "key": "ovssuav2025",
+  "type": "journal-article",
+  "title": "Toward High-Resolution UAV Imagery Open-Vocabulary Semantic Segmentation",
+  "authors": [
+   [
+    "Zimo",
+    "Chen"
+   ],
+   [
+    "Yuxiang",
+    "Xie"
+   ],
+   [
+    "Yingmei",
+    "Wei"
+   ]
+  ],
+  "container": "Drones",
+  "volume": "9",
+  "issue": "7",
+  "page": "470",
+  "article_number": null,
+  "year": 2025,
+  "month": 7,
+  "doi": "10.3390/drones9070470",
+  "manual": null
+ },
+ {
+  "key": "ricecomp2023",
+  "type": "journal-article",
+  "title": "Evaluation and Comparison of Semantic Segmentation Networks for Rice Identification Based on Sentinel-2 Imagery",
+  "authors": [
+   [
+    "Huiyao",
+    "Xu"
+   ],
+   [
+    "Jia",
+    "Song"
+   ],
+   [
+    "Yunqiang",
+    "Zhu"
+   ]
+  ],
+  "container": "Remote Sensing",
+  "volume": "15",
+  "issue": "6",
+  "page": "1499",
+  "article_number": null,
+  "year": 2023,
+  "month": 3,
+  "doi": "10.3390/rs15061499",
+  "manual": null
+ },
+ {
+  "key": "ronneberger",
+  "type": "book-chapter",
+  "title": "U-Net: Convolutional Networks for Biomedical Image Segmentation",
+  "authors": [
+   [
+    "Olaf",
+    "Ronneberger"
+   ],
+   [
+    "Philipp",
+    "Fischer"
+   ],
+   [
+    "Thomas",
+    "Brox"
+   ]
+  ],
+  "container": "Lecture Notes in Computer Science",
+  "volume": null,
+  "issue": null,
+  "page": "234-241",
+  "article_number": null,
+  "year": 2015,
+  "month": null,
+  "doi": "10.1007/978-3-319-24574-4_28",
+  "manual": null
+ },
+ {
+  "key": "uavseg2025",
+  "type": "journal-article",
+  "title": "UAVSeg: Dual-Encoder Cross-Scale Attention Network for UAV Images’ Semantic Segmentation",
+  "authors": [
+   [
+    "Zhen",
+    "Wang"
+   ],
+   [
+    "Zhu-Hong",
+    "You"
+   ],
+   [
+    "Nan",
+    "Xu"
+   ],
+   [
+    "Chuanlei",
+    "Zhang"
+   ],
+   [
+    "De-Shuang",
+    "Huang"
+   ]
+  ],
+  "container": "IEEE Transactions on Geoscience and Remote Sensing",
+  "volume": "63",
+  "issue": null,
+  "page": "1-17",
+  "article_number": null,
+  "year": 2025,
+  "month": null,
+  "doi": "10.1109/tgrs.2024.3502401",
+  "manual": null
+ },
+ {
+  "key": "unetensemble2024",
+  "type": "journal-article",
+  "title": "U-Net Ensemble for Enhanced Semantic Segmentation in Remote Sensing Imagery",
+  "authors": [
+   [
+    "Ivica",
+    "Dimitrovski"
+   ],
+   [
+    "Vlatko",
+    "Spasev"
+   ],
+   [
+    "Suzana",
+    "Loshkovska"
+   ],
+   [
+    "Ivan",
+    "Kitanovski"
+   ]
+  ],
+  "container": "Remote Sensing",
+  "volume": "16",
+  "issue": "12",
+  "page": "2077",
+  "article_number": null,
+  "year": 2024,
+  "month": 6,
+  "doi": "10.3390/rs16122077",
+  "manual": null
+ },
+ {
+  "key": "wangyan",
+  "type": "journal-article",
+  "title": "An improved semantic segmentation algorithm for high-resolution remote sensing images based on DeepLabv3+",
+  "authors": [
+   [
+    "Yan",
+    "Wang"
+   ],
+   [
+    "Ling",
+    "Yang"
+   ],
+   [
+    "Xinzhan",
+    "Liu"
+   ],
+   [
+    "Pengfei",
+    "Yan"
+   ]
+  ],
+  "container": "Scientific Reports",
+  "volume": "14",
+  "issue": "1",
+  "page": null,
+  "article_number": "9716",
+  "year": 2024,
+  "month": 4,
+  "doi": "10.1038/s41598-024-60375-1",
+  "manual": null
+ },
+ {
+  "key": "yua",
+  "type": "journal-article",
+  "title": "Deep Learning Methods for Semantic Segmentation in Remote Sensing with Small Data: A Survey",
+  "authors": [
+   [
+    "Anzhu",
+    "Yu"
+   ],
+   [
+    "Yujun",
+    "Quan"
+   ],
+   [
+    "Ru",
+    "Yu"
+   ],
+   [
+    "Wenyue",
+    "Guo"
+   ],
+   [
+    "Xin",
+    "Wang"
+   ],
+   [
+    "Danyang",
+    "Hong"
+   ],
+   [
+    "Haodi",
+    "Zhang"
+   ],
+   [
+    "Junming",
+    "Chen"
+   ],
+   [
+    "Qingfeng",
+    "Hu"
+   ],
+   [
+    "Peipei",
+    "He"
+   ]
+  ],
+  "container": "Remote Sensing",
+  "volume": "15",
+  "issue": "20",
+  "page": "4987",
+  "article_number": null,
+  "year": 2023,
+  "month": 10,
+  "doi": "10.3390/rs15204987",
+  "manual": null
+ },
+ {
+  "key": "akesson",
+  "type": "journal-article",
+  "title": "Random effects during training: Implications for deep learning-based medical image segmentation",
+  "authors": [
+   [
+    "Julius",
+    "Åkesson"
+   ],
+   [
+    "Johannes",
+    "Töger"
+   ],
+   [
+    "Einar",
+    "Heiberg"
+   ]
+  ],
+  "container": "Computers in Biology and Medicine",
+  "volume": "180",
+  "issue": null,
+  "page": "108944",
+  "article_number": "108944",
+  "year": 2024,
+  "month": 9,
+  "doi": "10.1016/j.compbiomed.2024.108944",
+  "manual": null
+ },
+ {
+  "key": "imbalancers2026",
+  "type": "journal-article",
+  "title": "Mitigating Class Imbalance and False-Negative Supervision in Remote Sensing Semantic Segmentation Using Object-Centric Patch Sampling",
+  "authors": [
+   [
+    "Yogesh",
+    "Regmi"
+   ],
+   [
+    "Sandeep",
+    "Gautam"
+   ],
+   [
+    "Gaurav",
+    "Parajuli"
+   ],
+   [
+    "Abinash",
+    "Silwal"
+   ],
+   [
+    "Roshan",
+    "Bhandari"
+   ],
+   [
+    "Tri Dev",
+    "Acharya"
+   ]
+  ],
+  "container": "Remote Sensing",
+  "volume": "18",
+  "issue": "16",
+  "page": "2844",
+  "article_number": null,
+  "year": 2026,
+  "month": 8,
+  "doi": "10.3390/rs18162844",
+  "manual": null
+ },
+ {
+  "key": "maierhein2024",
+  "type": "journal-article",
+  "title": "Metrics reloaded: recommendations for image analysis validation",
+  "authors": [
+   [
+    "Lena",
+    "Maier-Hein"
+   ],
+   [
+    "Annika",
+    "Reinke"
+   ],
+   [
+    "Patrick",
+    "Godau"
+   ],
+   [
+    "Minu D.",
+    "Tizabi"
+   ],
+   [
+    "Florian",
+    "Buettner"
+   ],
+   [
+    "Evangelia",
+    "Christodoulou"
+   ],
+   [
+    "Ben",
+    "Glocker"
+   ],
+   [
+    "Fabian",
+    "Isensee"
+   ],
+   [
+    "Jens",
+    "Kleesiek"
+   ],
+   [
+    "Michal",
+    "Kozubek"
+   ],
+   [
+    "Mauricio",
+    "Reyes"
+   ],
+   [
+    "Michael A.",
+    "Riegler"
+   ],
+   [
+    "Manuel",
+    "Wiesenfarth"
+   ],
+   [
+    "A. Emre",
+    "Kavur"
+   ],
+   [
+    "Carole H.",
+    "Sudre"
+   ],
+   [
+    "Michael",
+    "Baumgartner"
+   ],
+   [
+    "Matthias",
+    "Eisenmann"
+   ],
+   [
+    "Doreen",
+    "Heckmann-Nötzel"
+   ],
+   [
+    "Tim",
+    "Rädsch"
+   ],
+   [
+    "Laura",
+    "Acion"
+   ],
+   [
+    "Michela",
+    "Antonelli"
+   ],
+   [
+    "Tal",
+    "Arbel"
+   ],
+   [
+    "Spyridon",
+    "Bakas"
+   ],
+   [
+    "Arriel",
+    "Benis"
+   ],
+   [
+    "Matthew B.",
+    "Blaschko"
+   ],
+   [
+    "M. Jorge",
+    "Cardoso"
+   ],
+   [
+    "Veronika",
+    "Cheplygina"
+   ],
+   [
+    "Beth A.",
+    "Cimini"
+   ],
+   [
+    "Gary S.",
+    "Collins"
+   ],
+   [
+    "Keyvan",
+    "Farahani"
+   ],
+   [
+    "Luciana",
+    "Ferrer"
+   ],
+   [
+    "Adrian",
+    "Galdran"
+   ],
+   [
+    "Bram",
+    "van Ginneken"
+   ],
+   [
+    "Robert",
+    "Haase"
+   ],
+   [
+    "Daniel A.",
+    "Hashimoto"
+   ],
+   [
+    "Michael M.",
+    "Hoffman"
+   ],
+   [
+    "Merel",
+    "Huisman"
+   ],
+   [
+    "Pierre",
+    "Jannin"
+   ],
+   [
+    "Charles E.",
+    "Kahn"
+   ],
+   [
+    "Dagmar",
+    "Kainmueller"
+   ],
+   [
+    "Bernhard",
+    "Kainz"
+   ],
+   [
+    "Alexandros",
+    "Karargyris"
+   ],
+   [
+    "Alan",
+    "Karthikesalingam"
+   ],
+   [
+    "Florian",
+    "Kofler"
+   ],
+   [
+    "Annette",
+    "Kopp-Schneider"
+   ],
+   [
+    "Anna",
+    "Kreshuk"
+   ],
+   [
+    "Tahsin",
+    "Kurc"
+   ],
+   [
+    "Bennett A.",
+    "Landman"
+   ],
+   [
+    "Geert",
+    "Litjens"
+   ],
+   [
+    "Amin",
+    "Madani"
+   ],
+   [
+    "Klaus",
+    "Maier-Hein"
+   ],
+   [
+    "Anne L.",
+    "Martel"
+   ],
+   [
+    "Peter",
+    "Mattson"
+   ],
+   [
+    "Erik",
+    "Meijering"
+   ],
+   [
+    "Bjoern",
+    "Menze"
+   ],
+   [
+    "Karel G. M.",
+    "Moons"
+   ],
+   [
+    "Henning",
+    "Müller"
+   ],
+   [
+    "Brennan",
+    "Nichyporuk"
+   ],
+   [
+    "Felix",
+    "Nickel"
+   ],
+   [
+    "Jens",
+    "Petersen"
+   ],
+   [
+    "Nasir",
+    "Rajpoot"
+   ],
+   [
+    "Nicola",
+    "Rieke"
+   ],
+   [
+    "Julio",
+    "Saez-Rodriguez"
+   ],
+   [
+    "Clara I.",
+    "Sánchez"
+   ],
+   [
+    "Shravya",
+    "Shetty"
+   ],
+   [
+    "Maarten",
+    "van Smeden"
+   ],
+   [
+    "Ronald M.",
+    "Summers"
+   ],
+   [
+    "Abdel A.",
+    "Taha"
+   ],
+   [
+    "Aleksei",
+    "Tiulpin"
+   ],
+   [
+    "Sotirios A.",
+    "Tsaftaris"
+   ],
+   [
+    "Ben",
+    "Van Calster"
+   ],
+   [
+    "Gaël",
+    "Varoquaux"
+   ],
+   [
+    "Paul F.",
+    "Jäger"
+   ]
+  ],
+  "container": "Nature Methods",
+  "volume": "21",
+  "issue": "2",
+  "page": "195-212",
+  "article_number": null,
+  "year": 2024,
+  "month": 2,
+  "doi": "10.1038/s41592-023-02151-z",
+  "manual": null
+ },
+ {
+  "key": "milletari",
+  "type": "proceedings-article",
+  "title": "V-Net: Fully Convolutional Neural Networks for Volumetric Medical Image Segmentation",
+  "authors": [
+   [
+    "Fausto",
+    "Milletari"
+   ],
+   [
+    "Nassir",
+    "Navab"
+   ],
+   [
+    "Seyed-Ahmad",
+    "Ahmadi"
+   ]
+  ],
+  "container": "2016 Fourth International Conference on 3D Vision (3DV)",
+  "volume": null,
+  "issue": null,
+  "page": "565-571",
+  "article_number": null,
+  "year": 2016,
+  "month": 10,
+  "doi": "10.1109/3dv.2016.79",
+  "manual": null
+ },
+ {
+  "key": "rainio",
+  "type": "journal-article",
+  "title": "Evaluation metrics and statistical tests for machine learning",
+  "authors": [
+   [
+    "Oona",
+    "Rainio"
+   ],
+   [
+    "Jarmo",
+    "Teuho"
+   ],
+   [
+    "Riku",
+    "Klén"
+   ]
+  ],
+  "container": "Scientific Reports",
+  "volume": "14",
+  "issue": "1",
+  "page": null,
+  "article_number": "6086",
+  "year": 2024,
+  "month": 3,
+  "doi": "10.1038/s41598-024-56706-x",
+  "manual": null
+ },
+ {
+  "key": "reinke2024",
+  "type": "journal-article",
+  "title": "Understanding metric-related pitfalls in image analysis validation",
+  "authors": [
+   [
+    "Annika",
+    "Reinke"
+   ],
+   [
+    "Minu D.",
+    "Tizabi"
+   ],
+   [
+    "Michael",
+    "Baumgartner"
+   ],
+   [
+    "Matthias",
+    "Eisenmann"
+   ],
+   [
+    "Doreen",
+    "Heckmann-Nötzel"
+   ],
+   [
+    "A. Emre",
+    "Kavur"
+   ],
+   [
+    "Tim",
+    "Rädsch"
+   ],
+   [
+    "Carole H.",
+    "Sudre"
+   ],
+   [
+    "Laura",
+    "Acion"
+   ],
+   [
+    "Michela",
+    "Antonelli"
+   ],
+   [
+    "Tal",
+    "Arbel"
+   ],
+   [
+    "Spyridon",
+    "Bakas"
+   ],
+   [
+    "Arriel",
+    "Benis"
+   ],
+   [
+    "Florian",
+    "Buettner"
+   ],
+   [
+    "M. Jorge",
+    "Cardoso"
+   ],
+   [
+    "Veronika",
+    "Cheplygina"
+   ],
+   [
+    "Jianxu",
+    "Chen"
+   ],
+   [
+    "Evangelia",
+    "Christodoulou"
+   ],
+   [
+    "Beth A.",
+    "Cimini"
+   ],
+   [
+    "Keyvan",
+    "Farahani"
+   ],
+   [
+    "Luciana",
+    "Ferrer"
+   ],
+   [
+    "Adrian",
+    "Galdran"
+   ],
+   [
+    "Bram",
+    "van Ginneken"
+   ],
+   [
+    "Ben",
+    "Glocker"
+   ],
+   [
+    "Patrick",
+    "Godau"
+   ],
+   [
+    "Daniel A.",
+    "Hashimoto"
+   ],
+   [
+    "Michael M.",
+    "Hoffman"
+   ],
+   [
+    "Merel",
+    "Huisman"
+   ],
+   [
+    "Fabian",
+    "Isensee"
+   ],
+   [
+    "Pierre",
+    "Jannin"
+   ],
+   [
+    "Charles E.",
+    "Kahn"
+   ],
+   [
+    "Dagmar",
+    "Kainmueller"
+   ],
+   [
+    "Bernhard",
+    "Kainz"
+   ],
+   [
+    "Alexandros",
+    "Karargyris"
+   ],
+   [
+    "Jens",
+    "Kleesiek"
+   ],
+   [
+    "Florian",
+    "Kofler"
+   ],
+   [
+    "Thijs",
+    "Kooi"
+   ],
+   [
+    "Annette",
+    "Kopp-Schneider"
+   ],
+   [
+    "Michal",
+    "Kozubek"
+   ],
+   [
+    "Anna",
+    "Kreshuk"
+   ],
+   [
+    "Tahsin",
+    "Kurc"
+   ],
+   [
+    "Bennett A.",
+    "Landman"
+   ],
+   [
+    "Geert",
+    "Litjens"
+   ],
+   [
+    "Amin",
+    "Madani"
+   ],
+   [
+    "Klaus",
+    "Maier-Hein"
+   ],
+   [
+    "Anne L.",
+    "Martel"
+   ],
+   [
+    "Erik",
+    "Meijering"
+   ],
+   [
+    "Bjoern",
+    "Menze"
+   ],
+   [
+    "Karel G. M.",
+    "Moons"
+   ],
+   [
+    "Henning",
+    "Müller"
+   ],
+   [
+    "Brennan",
+    "Nichyporuk"
+   ],
+   [
+    "Felix",
+    "Nickel"
+   ],
+   [
+    "Jens",
+    "Petersen"
+   ],
+   [
+    "Susanne M.",
+    "Rafelski"
+   ],
+   [
+    "Nasir",
+    "Rajpoot"
+   ],
+   [
+    "Mauricio",
+    "Reyes"
+   ],
+   [
+    "Michael A.",
+    "Riegler"
+   ],
+   [
+    "Nicola",
+    "Rieke"
+   ],
+   [
+    "Julio",
+    "Saez-Rodriguez"
+   ],
+   [
+    "Clara I.",
+    "Sánchez"
+   ],
+   [
+    "Shravya",
+    "Shetty"
+   ],
+   [
+    "Ronald M.",
+    "Summers"
+   ],
+   [
+    "Abdel A.",
+    "Taha"
+   ],
+   [
+    "Aleksei",
+    "Tiulpin"
+   ],
+   [
+    "Sotirios A.",
+    "Tsaftaris"
+   ],
+   [
+    "Ben",
+    "Van Calster"
+   ],
+   [
+    "Gaël",
+    "Varoquaux"
+   ],
+   [
+    "Ziv R.",
+    "Yaniv"
+   ],
+   [
+    "Paul F.",
+    "Jäger"
+   ],
+   [
+    "Lena",
+    "Maier-Hein"
+   ]
+  ],
+  "container": "Nature Methods",
+  "volume": "21",
+  "issue": "2",
+  "page": "182-194",
+  "article_number": null,
+  "year": 2024,
+  "month": 2,
+  "doi": "10.1038/s41592-023-02150-0",
+  "manual": null
+ },
+ {
+  "key": "terven2025",
+  "type": "journal-article",
+  "title": "A comprehensive survey of loss functions and metrics in deep learning",
+  "authors": [
+   [
+    "Juan",
+    "Terven"
+   ],
+   [
+    "Diana-Margarita",
+    "Cordova-Esparza"
+   ],
+   [
+    "Julio-Alejandro",
+    "Romero-González"
+   ],
+   [
+    "Alfonso",
+    "Ramírez-Pedraza"
+   ],
+   [
+    "E. A.",
+    "Chávez-Urbiola"
+   ]
+  ],
+  "container": "Artificial Intelligence Review",
+  "volume": "58",
+  "issue": "7",
+  "page": null,
+  "article_number": "195",
+  "year": 2025,
+  "month": 4,
+  "doi": "10.1007/s10462-025-11198-7",
+  "manual": null
+ },
+ {
+  "key": "yeung2022",
+  "type": "journal-article",
+  "title": "Unified Focal loss: Generalising Dice and cross entropy-based losses to handle class imbalanced medical image segmentation",
+  "authors": [
+   [
+    "Michael",
+    "Yeung"
+   ],
+   [
+    "Evis",
+    "Sala"
+   ],
+   [
+    "Carola-Bibiane",
+    "Schönlieb"
+   ],
+   [
+    "Leonardo",
+    "Rundo"
+   ]
+  ],
+  "container": "Computerized Medical Imaging and Graphics",
+  "volume": "95",
+  "issue": null,
+  "page": "102026",
+  "article_number": "102026",
+  "year": 2022,
+  "month": 1,
+  "doi": "10.1016/j.compmedimag.2021.102026",
+  "manual": null
+ },
+ {
+  "key": "deng2009",
+  "type": "proceedings-article",
+  "title": "ImageNet: A large-scale hierarchical image database",
+  "authors": [
+   [
+    "Jia",
+    "Deng"
+   ],
+   [
+    "Wei",
+    "Dong"
+   ],
+   [
+    "Richard",
+    "Socher"
+   ],
+   [
+    "Li-Jia",
+    "Li"
+   ],
+   [
+    "",
+    "Kai Li"
+   ],
+   [
+    "",
+    "Li Fei-Fei"
+   ]
+  ],
+  "container": "2009 IEEE Conference on Computer Vision and Pattern Recognition",
+  "volume": null,
+  "issue": null,
+  "page": "248-255",
+  "article_number": null,
+  "year": 2009,
+  "month": 6,
+  "doi": "10.1109/cvpr.2009.5206848",
+  "manual": null
+ },
+ {
+  "key": "holm",
+  "type": "journal-article",
+  "title": "",
+  "authors": [],
+  "container": "",
+  "volume": null,
+  "issue": null,
+  "page": null,
+  "article_number": null,
+  "year": 1979,
+  "month": null,
+  "doi": null,
+  "manual": "S. Holm, “A simple sequentially rejective multiple test procedure,” _Scandinavian Journal of Statistics_, vol. 6, no. 2, pp. 65–70, 1979. [Online]. Available: https://www.jstor.org/stable/4615733."
+ },
+ {
+  "key": "loshchilov",
+  "type": "proceedings-article",
+  "title": "",
+  "authors": [],
+  "container": "",
+  "volume": null,
+  "issue": null,
+  "page": null,
+  "article_number": null,
+  "year": 2019,
+  "month": null,
+  "doi": null,
+  "manual": "I. Loshchilov and F. Hutter, “Decoupled weight decay regularization,” in _Proc. International Conference on Learning Representations (ICLR)_, New Orleans, LA, USA, 2019, doi: 10.48550/arXiv.1711.05101."
+ },
+ {
+  "key": "paszke",
+  "type": "proceedings-article",
+  "title": "",
+  "authors": [],
+  "container": "",
+  "volume": null,
+  "issue": null,
+  "page": null,
+  "article_number": null,
+  "year": 2019,
+  "month": null,
+  "doi": null,
+  "manual": "A. Paszke et al., “PyTorch: An imperative style, high-performance deep learning library,” in _Proc. Advances in Neural Information Processing Systems (NeurIPS)_, vol. 32, Vancouver, Canada, 2019, pp. 8024–8035."
+ },
+ {
+  "key": "smp",
+  "type": "software",
+  "title": "",
+  "authors": [],
+  "container": "",
+  "volume": null,
+  "issue": null,
+  "page": null,
+  "article_number": null,
+  "year": 2019,
+  "month": null,
+  "doi": null,
+  "manual": "P. Iakubovskii, _Segmentation Models Pytorch_. GitHub. [Online]. Available: https://github.com/qubvel-org/segmentation_models.pytorch (accessed Dec. 10, 2026)."
+ },
+ {
+  "key": "wilcoxon",
+  "type": "journal-article",
+  "title": "Individual Comparisons by Ranking Methods",
+  "authors": [
+   [
+    "Frank",
+    "Wilcoxon"
+   ]
+  ],
+  "container": "Biometrics Bulletin",
+  "volume": "1",
+  "issue": "6",
+  "page": "80",
+  "article_number": null,
+  "year": 1945,
+  "month": 12,
+  "doi": "10.2307/3001968",
+  "manual": null
+ },
+ {
+  "key": "edgebench2026",
+  "type": "journal-article",
+  "title": "Benchmarking Lightweight Semantic Segmentation for Crop and Weed Perception in Real Time on Embedded Edge Hardware",
+  "authors": [
+   [
+    "Vlatko",
+    "Spasev"
+   ],
+   [
+    "Ivica",
+    "Dimitrovski"
+   ],
+   [
+    "Ivan",
+    "Kitanovski"
+   ],
+   [
+    "Petre",
+    "Lameski"
+   ]
+  ],
+  "container": "AgriEngineering",
+  "volume": "8",
+  "issue": "12",
+  "page": "538",
+  "article_number": null,
+  "year": 2026,
+  "month": 12,
+  "doi": "10.3390/agriengineering8120538",
+  "manual": null
+ },
+ {
+  "key": "noisyann2025",
+  "type": "journal-article",
+  "title": "Handling Noisy Annotation for Remote Sensing Semantic Segmentation via Boundary-Aware Knowledge Distillation",
+  "authors": [
+   [
+    "Yue",
+    "Sun"
+   ],
+   [
+    "Dong",
+    "Liang"
+   ],
+   [
+    "Shao-Yuan",
+    "Li"
+   ],
+   [
+    "Songcan",
+    "Chen"
+   ],
+   [
+    "Sheng-Jun",
+    "Huang"
+   ]
+  ],
+  "container": "IEEE Transactions on Geoscience and Remote Sensing",
+  "volume": "63",
+  "issue": null,
+  "page": "1-20",
+  "article_number": null,
+  "year": 2025,
+  "month": null,
+  "doi": "10.1109/tgrs.2025.3562073",
+  "manual": null
+ }
+]

@@ -18,7 +18,8 @@ from floodnet_seg.reporting.analysis import (
     spread,
     top_confused_pairs,
 )
-from floodnet_seg.reporting.results import read_failure_notes
+from floodnet_seg.reporting.results import ReportError, read_failure_notes, read_literature
+from floodnet_seg.reporting.tables import literature_table
 from floodnet_seg.reporting.summary import build_report
 
 
@@ -79,3 +80,20 @@ def test_failure_notes_read_from_author_file(config_copy: Path) -> None:
     assert read_failure_notes(cfg) == {"7450": "air dilabel Background", "8784": "kolam"}
     path.unlink()
     assert read_failure_notes(cfg) == {}
+
+
+def test_literature_rows_and_table(config_copy: Path) -> None:
+    cfg = load_config(config_copy)
+    path = cfg.base.paths.literature
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("- {ref: a, model: PSPNet, classes: 9, split: s, input: 713, eval_split: test, miou: 79.69,\n"
+                    "   source: Tabel 4, note: '9   kelas'}\n", encoding="utf-8")
+    rows = read_literature(cfg)
+    assert rows[0]["note"] == "9 kelas" and rows[0]["miou"] == 79.69
+    table = literature_table(cfg, rows, None, {})
+    assert table.rows[0][6] == 79.69 and "79.69" in table.markdown()
+    path.write_text("- {ref: a, model: x}\n", encoding="utf-8")
+    with pytest.raises(ReportError, match="kekurangan"):
+        read_literature(cfg)
+    path.unlink()
+    assert read_literature(cfg) == []

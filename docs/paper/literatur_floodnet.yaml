@@ -1,0 +1,113 @@
+# Angka FloodNet dari paper lain untuk T7 (PRD §9.3, §13.1). Dicatat manual di F7 dari sumber yang BENAR-BENAR
+# dibaca (kolom `source`); bila hanya abstrak, ditulis "abstrak". Dibaca oleh `floodnet report` (paths.literature).
+# `ref` = kunci di docs/paper/referensi.yaml. `miou` dalam persen; null = tidak dilaporkan / tidak terbaca.
+# Jangan dibandingkan langsung dengan hasil kita: kelas, split, resolusi, dan set evaluasi berbeda.
+
+- ref: rahnemoonfar
+  model: ENet
+  classes: 9
+  split: 70% latih / 30% val+test (pembagian paper)
+  input: resize 713×713
+  eval_split: test
+  miou: 42.61
+  source: Tabel 4 (arXiv 2012.02951v1)
+  note: 9 kelas tanpa Background; epoch & loss tidak disebut; versi IEEE Access tidak terbaca
+- ref: rahnemoonfar
+  model: DeepLabV3+
+  classes: 9
+  split: 70% latih / 30% val+test (pembagian paper)
+  input: resize 713×713
+  eval_split: test
+  miou: 61.53
+  source: Tabel 4 (arXiv 2012.02951v1)
+  note: backbone tidak disebut; LR awal 0,01 poly
+- ref: rahnemoonfar
+  model: PSPNet (ResNet-101)
+  classes: 9
+  split: 70% latih / 30% val+test (pembagian paper)
+  input: resize 713×713
+  eval_split: test
+  miou: 79.69
+  source: Tabel 4 (arXiv 2012.02951v1)
+  note: terbaik di semua kelas menurut paper; kendaraan & kolam paling sulit
+- ref: khan
+  model: U-Net
+  classes: 9
+  split: 70/30 (strategi paper FloodNet)
+  input: crop 512×512
+  eval_split: tidak disebut
+  miou: 50.84
+  source: Tabel 3 (via ringkasan halaman MDPI, belum dicek ke PDF)
+  note: baseline pralatih di-fine-tune; 200 sampel per kelas + augmentasi
+- ref: khan
+  model: DeepLabv3+
+  classes: 9
+  split: 70/30 (strategi paper FloodNet)
+  input: crop 512×512
+  eval_split: tidak disebut
+  miou: 58.61
+  source: Tabel 3 (via ringkasan halaman MDPI, belum dicek ke PDF)
+  note: idem
+- ref: khan
+  model: PSPNet
+  classes: 9
+  split: 70/30 (strategi paper FloodNet)
+  input: crop 512×512
+  eval_split: tidak disebut
+  miou: 80.35
+  source: Tabel 3 (via ringkasan halaman MDPI, belum dicek ke PDF)
+  note: idem
+- ref: khan
+  model: Res-inception U-shape (usulan)
+  classes: 9
+  split: 70/30 (strategi paper FloodNet)
+  input: crop 512×512
+  eval_split: tidak disebut
+  miou: 84.72
+  source: Tabel 3 (via ringkasan halaman MDPI, belum dicek ke PDF)
+  note: 100 epoch, SGD, loss CE + Dice
+- ref: icrai2023
+  model: SegFormer
+  classes: tidak disebut
+  split: tidak disebut
+  input: tidak disebut
+  eval_split: tidak disebut
+  miou: 82.22
+  source: abstrak
+  note: juga membandingkan UNet, SegNet, PSPNet, DeepLabv3+ (angka di teks lengkap, belum terbaca)
+- ref: shaheen
+  model: SwinSegFormer
+  classes: tidak disebut
+  split: tidak disebut
+  input: tidak disebut
+  eval_split: val
+  miou: 75.1
+  source: abstrak
+  note: teks lengkap IEEE tidak terbaca
+- ref: preetha
+  model: Swin Transformer + decoder ringan
+  classes: 10
+  split: tidak disebut
+  input: 224×224
+  eval_split: val
+  miou: 84.1
+  source: abstrak
+  note: dengan DenseCRF dan TTA; praproses CLAHE + filter bilateral
+- ref: floodlens2026
+  model: UNet++ (EfficientNet-B4), semi-supervised
+  classes: 10
+  split: tidak disebut
+  input: tidak disebut
+  eval_split: val
+  miou: 77.0
+  source: abstrak
+  note: memakai >1000 foto tak berlabel (pseudo-label); abstrak memberi 0,77
+- ref: ic2sda2025
+  model: U-Net vs DeepLabV3+
+  classes: tidak disebut
+  split: tidak disebut
+  input: tidak disebut
+  eval_split: tidak disebut
+  miou: null
+  source: abstrak
+  note: perbandingan paling mirip penelitian ini, tetapi angka & protokol belum terbaca (teks lengkap tertutup)

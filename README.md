@@ -12,7 +12,7 @@ Segmentasi semantik **multikelas (10 kelas)** citra drone pascabanjir pada datas
 Loss Cross Entropy + Dice, AdamW, 3 seed per model, split resmi train/val/test.
 Spesifikasi lengkap: [`docs/PRD.md`](docs/PRD.md). Aturan kerja: [`CLAUDE.md`](CLAUDE.md).
 
-> Status: **Fase 1 selesai** (kerangka proyek). README final ditulis di Fase 10.
+> Status: **Fase 7 selesai** (training, hasil test, kajian pustaka). README final ditulis di Fase 10.
 
 ## Pemasangan
 
@@ -62,7 +62,7 @@ doi: 10.1109/ACCESS.2021.3090981.
 | `floodnet status` | Run mana yang sudah selesai | F3 ✅ |
 | `floodnet evaluate` | Metrik test dari checkpoint terbaik (val), sekali per run, setelah semua run selesai (`--partial` untuk pengecualian) | F3 ✅ |
 | `floodnet efficiency` | Parameter, GFLOPs, latensi GPU & CPU (bobot acak, masukan nol; tanpa data test) → `results/efficiency/` | F4 ✅ |
-| `floodnet report` | Bangun ulang tabel T0–T6, uji statistik, grafik G2–G8, jawaban H1–H5 → `results/report/RINGKASAN.md`; sebelum `evaluate` hanya bagian latih, data, efisiensi | F4 ✅ |
+| `floodnet report` | Bangun ulang tabel T0–T7, uji statistik, grafik G2–G8, jawaban H1–H5 → `results/report/RINGKASAN.md`; sebelum `evaluate` hanya bagian latih, data, efisiensi | F4 ✅ |
 | `floodnet all --smoke` | Uji jalur cepat pada data sintetis (latih → evaluasi → efisiensi → laporan) → `results_smoke/` | F3 ✅, F4 ✅ |
 
 ## Training panjang di Windows (F5)
@@ -82,11 +82,21 @@ powershell -ExecutionPolicy Bypass -File scripts\train_windows.ps1 stop     # he
 - Log ada di `logs/train_<waktu>.log`. Peringatan PyTorch masuk ke `.err.log`.
 - Di Linux/Mac: `nohup floodnet train --all > logs/train.log 2>&1 &`.
 
+## Referensi paper (F7)
+
+```powershell
+python scripts\verify_references.py              # Crossref -> docs/paper/CEK_REFERENSI.md
+python scripts\verify_references.py --abstract khan   # abstrak (cache) untuk mengecek klaim
+```
+
+Daftar kurasi di `docs/paper/referensi.yaml`, aturan template di `configs/paper.yaml`, ringkasan di [`docs/KAJIAN_PUSTAKA.md`](docs/KAJIAN_PUSTAKA.md).
+
 ## Struktur
 
 ```
-configs/            semua angka proyek (base.yaml, classes.yaml, models/*.yaml)
-src/floodnet_seg/   kode paket (config.py, cli.py, data/, models/, training/, evaluation/, reporting/, utils/)
+configs/            semua angka proyek (base.yaml, classes.yaml, models/*.yaml, paper.yaml)
+src/floodnet_seg/   kode paket (config.py, cli.py, data/, models/, training/, evaluation/, reporting/, paper/, utils/)
+scripts/            training latar Windows, verifikasi referensi
 tests/              pytest
 docs/               PRD.md, PENJELASAN.md, KAJIAN_PUSTAKA.md, paper/
 data/, results/     tidak di-commit

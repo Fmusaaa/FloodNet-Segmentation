@@ -226,6 +226,42 @@ def data_table(cfg: ProjectConfig, class_stats: list[dict[str, Any]], split_coun
     return t
 
 
+def literature_table(cfg: ProjectConfig, literature: list[dict[str, Any]], ta: TestAnalysis | None,
+                     split_counts: dict[str, int]) -> Table:
+    """T7: angka FloodNet dari paper lain (``paths.literature``) di samping hasil penelitian ini.
+
+    Baris penelitian ini memberi mIoU semua kelas dan mIoU tanpa kelas kelompok ``background`` (eksploratif),
+    karena sebagian paper melaporkan FloodNet 9 kelas tanpa Background.
+    """
+    t = Table("T7_literatur", "Angka FloodNet di literatur vs penelitian ini (protokol TIDAK sama: lihat kolom)",
+              ["Rujukan", "Model", "Kelas", "Split", "Input", "Dievaluasi di", "mIoU (%)", "Sumber angka", "Catatan"])
+    for r in literature:
+        miou = r["miou"]
+        t.add([r[k] for k in ("ref", "model", "classes", "split", "input", "eval_split", "miou", "source", "note")],
+              [str(r[k]) for k in ("ref", "model", "classes", "split", "input", "eval_split")]
+              + ["–" if miou is None else f"{float(miou):.2f}", str(r["source"]), str(r["note"])])
+    if ta is not None:
+        bg = set(cfg.classes.ids_in_group("background"))
+        keep = [i for i in range(cfg.classes.num_classes) if i not in bg]
+        split = " / ".join(f"{split_counts.get(s, '?')}" for s in cfg.base.dataset.splits)
+        size = f"crop {cfg.base.train.crop_size} dari {cfg.base.preprocess.cache_width}×{cfg.base.preprocess.cache_height}; " \
+               f"uji {cfg.base.preprocess.cache_width}×{cfg.base.preprocess.cache_height}"
+        n_seeds = len(next(iter(ta.models.values())).seeds)
+        for s in ta.models.values():
+            all_c = 100 * s.class_iou.mean(axis=1)
+            sub = 100 * s.class_iou[:, keep].mean(axis=1)
+            for n_cls, vals, note in ((cfg.classes.num_classes, all_c, f"rerata ± sd {n_seeds} seed"),
+                                      (len(keep), sub, "tanpa Background, eksploratif (post-hoc)")):
+                t.add(["ini", s.display_name, n_cls, f"resmi {split}", size, "test", float(vals.mean()), "T1/T2", note],
+                      ["penelitian ini", s.display_name, str(n_cls), f"resmi ({split})", size, "test",
+                       fpm(float(vals.mean()), float(vals.std(ddof=1)) if len(vals) > 1 else 0.0, 2), "T1/T2", note])
+    t.note = ("Angka literatur dicatat dari paper (F7, lihat docs/KAJIAN_PUSTAKA.md) dan TIDAK sebanding langsung: "
+              "jumlah kelas, split, resolusi, dan set evaluasi (val vs test) berbeda. Angka 'abstrak' = hanya abstrak "
+              "yang terbaca.")
+    t.csv_columns = ["ref", "model", "classes", "split", "input", "eval_split", "miou_percent", "source", "note"]
+    return t
+
+
 def write_table(table: Table, folder: Path) -> Path:
     """CSV memakai nama kolom mesin bila ada (``csv_columns``), selain itu judul kolom tampilan."""
     columns = table.csv_columns or table.columns

@@ -1,0 +1,18 @@
+# Konfigurasi naskah paper (PRD §14). Dibaca oleh scripts/verify_references.py, bukan oleh `floodnet`.
+# Aturan referensi template AICT (PRD §14): ditetapkan di PRD, disalin ke sini agar tidak ada angka di kode.
+
+references:
+  list: docs/paper/referensi.yaml            # daftar rujukan yang dikurasi penulis (DOI + klaim yang dirujuk)
+  verified: docs/paper/references_verified.json   # metadata resmi hasil Crossref (dibangun ulang skrip)
+  check_report: docs/paper/CEK_REFERENSI.md       # laporan aturan + daftar IEEE (dibangun ulang skrip)
+  cache: results/references/crossref_cache.json   # tanggapan mentah Crossref (tidak di-commit; berisi abstrak)
+  min_count: 50                  # ≥ 50 entri
+  min_journal_share: 0.70        # ≥ 70% artikel jurnal peer-review
+  min_recent_journal_share: 0.70 # ≥ 70% jurnal terbit dalam rentang di bawah (dihitung terhadap SEMUA entri: tafsiran ketat)
+  recent_from: 2023
+  recent_to: 2026
+  max_self_citation_share: 0.15  # sitasi diri ≤ 15%
+  max_authors_before_et_al: 6    # IEEE: lebih dari 6 penulis -> "penulis pertama et al."
+  request_timeout_s: 60
+  user_agent: floodnet-seg-refcheck/0.1   # tanpa data pribadi
+  self_authors: []               # nama keluarga penulis naskah ini (untuk menghitung sitasi diri); diisi penulis

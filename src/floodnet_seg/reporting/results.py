@@ -140,6 +140,27 @@ def read_failure_notes(cfg: ProjectConfig) -> dict[str, str]:
     return {str(stem): " ".join(str(text).split()) for stem, text in data.items()}
 
 
+LITERATURE_FIELDS = ("ref", "model", "classes", "split", "input", "eval_split", "miou", "source", "note")
+
+
+def read_literature(cfg: ProjectConfig) -> list[dict[str, Any]]:
+    """Baris T7 dari ``paths.literature`` (angka paper lain, dicatat manual saat F7); kosong bila belum ada."""
+    path = cfg.base.paths.literature
+    if not path.is_file():
+        return []
+    with path.open(encoding="utf-8") as fh:
+        data = yaml.safe_load(fh) or []
+    if not isinstance(data, list):
+        raise ReportError(f"{path}: isi harus daftar baris literatur")
+    rows = []
+    for i, row in enumerate(data):
+        missing = [k for k in LITERATURE_FIELDS if k not in row]
+        if missing:
+            raise ReportError(f"{path}: baris {i + 1} kekurangan kunci {missing}")
+        rows.append({k: (" ".join(str(row[k]).split()) if isinstance(row[k], str) else row[k]) for k in LITERATURE_FIELDS})
+    return rows
+
+
 def collect_results(cfg: ProjectConfig) -> ExperimentResults:
     """Baca semua hasil mentah eksperimen. Tidak menulis apa pun."""
     runs: dict[tuple[str, int], RunResult] = {}

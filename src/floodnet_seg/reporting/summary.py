@@ -46,7 +46,7 @@ from floodnet_seg.reporting.analysis import (
     analyze_test,
     training_rows,
 )
-from floodnet_seg.reporting.results import ExperimentResults, collect_results, read_failure_notes
+from floodnet_seg.reporting.results import ExperimentResults, collect_results, read_failure_notes, read_literature
 
 REPORT_DIRNAME = "report"
 SUMMARY_NAME = "RINGKASAN.md"
@@ -274,6 +274,12 @@ def build_report(cfg: ProjectConfig, log: Callable[[str], None] = print) -> Repo
         out.tables.append(tables.write_table(t6, tdir))
         figs["G2"] = figures.class_distribution(cfg, results.class_stats, fdir / "G2_distribusi_kelas.png", lang)
         md.append(_section("8. Data (T6)", t6.markdown()))
+
+    literature = read_literature(cfg)
+    if literature or ta is not None:
+        t7 = tables.literature_table(cfg, literature, ta, results.split_counts)
+        out.tables.append(tables.write_table(t7, tdir))
+        md.append(_section("8b. Literatur FloodNet (T7)", t7.markdown()))
 
     out.figures = list(figs.values())
     fig_lines = "\n".join(f"- {key}: [`{_rel(p, folder)}`]({_rel(p, folder)})" for key, p in sorted(figs.items()))

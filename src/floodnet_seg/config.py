@@ -51,6 +51,7 @@ class PathsConfig:
     splits_dir: Path
     smoke_results_root: Path
     failure_notes: Path         # dugaan penyebab kasus gagal (T5), ditulis penulis
+    literature: Path            # angka FloodNet dari paper lain (T7)
 
 
 @dataclass(frozen=True)

@@ -1,0 +1,457 @@
+# Daftar rujukan F7 (dikurasi; diverifikasi oleh scripts/verify_references.py). 'claim' = untuk apa dirujuk; 'checked' = sumber yang benar-benar dibaca.
+adikari:
+  doi: 10.1016/j.envsoft.2026.106910
+  title: 'Computer vision in flash flood forecasting: A narrative review of applications, integration pathways, and future
+    directions'
+  section: '1'
+  claim: 'Tinjauan computer vision untuk banjir bandang: segmentasi berbasis CNN paling praktis untuk ekstraksi genangan'
+  checked: abstrak
+hernandez:
+  doi: 10.3390/rs14010223
+  title: Flood Detection Using Real-Time Image Segmentation from Unmanned Aerial Vehicles on Edge-Computing Platform
+  section: '1'
+  claim: UAV di skenario banjir butuh AI di tepi (edge) karena infrastruktur cloud sering tidak tersedia; segmentasi real-time
+  checked: abstrak
+misra:
+  doi: 10.1038/s41467-025-60973-1
+  title: Mapping global floods with 10 years of satellite radar data
+  section: '1'
+  claim: Model deep learning Sentinel-1 memetakan banjir global 10 tahun; pemantauan banjir efektif itu penting
+  checked: abstrak
+munawar:
+  doi: 10.3390/su13147547
+  title: 'UAVs in Disaster Management: Application of Integrated Aerial Imagery and Convolutional Neural Network for Flood
+    Detection'
+  section: '1'
+  claim: UAV dan citra udara + CNN untuk deteksi banjir dan penilaian kerusakan dalam manajemen bencana
+  checked: abstrak
+nearing:
+  doi: 10.1038/s41586-024-07145-1
+  title: Global prediction of extreme floods in ungauged watersheds
+  section: '1'
+  claim: AI memprediksi banjir ekstrem di DAS tanpa stasiun ukur; banjir bencana paling umum dan berdampak besar di negara
+    berkembang
+  checked: abstrak
+reichstein:
+  doi: 10.1038/s41467-025-57640-w
+  title: Early warning of complex climate risk with integrated artificial intelligence
+  section: '1'
+  claim: 'Perspektif: AI terintegrasi untuk sistem peringatan dini risiko iklim dan multi-bahaya'
+  checked: abstrak
+silwal:
+  doi: 10.3390/earth7020044
+  title: A Comprehensive Review of Machine Learning and Deep Learning Methods for Flood Inundation Mapping
+  section: '1'
+  claim: Tinjauan ML/DL untuk pemetaan genangan banjir sebagai alternatif model hidrodinamika yang mahal komputasi
+  checked: abstrak
+tao:
+  doi: 10.3390/s24217090
+  title: A Review of Cutting-Edge Sensor Technologies for Improved Flood Monitoring and Damage Assessment
+  section: '1'
+  claim: 'Tinjauan sensor pemantauan banjir: dari sensor darat ke wahana udara/penginderaan jauh resolusi tinggi'
+  checked: abstrak
+zhangm:
+  doi: 10.3390/rs17111886
+  title: 'Optical Remote Sensing for Global Flood Disaster Mapping: A Critical Review Towards Operational Readiness'
+  section: '1'
+  claim: Tinjauan kritis penginderaan jauh optik dan ML untuk pemetaan kerusakan banjir; citra bebas awan sulit didapat saat
+    banjir
+  checked: abstrak
+aifloodsense2026:
+  doi: 10.3390/rs18060938
+  title: 'AIFloodSense: A Global Aerial Imagery Dataset for Semantic Segmentation and Understanding of Flooded Environments'
+  section: '2.1'
+  claim: 'AIFloodSense: 470 citra udara dari 230 kejadian banjir di 64 negara; generalisasi lintas domain masih terbatas'
+  checked: abstrak
+aini:
+  doi: 10.30871/jaic.v10i4.13263
+  title: Comparison of U-Net and Attention U-Net for Binary Flood Segmentation from UAV Imagery
+  section: '2.1'
+  claim: U-Net vs Attention U-Net untuk segmentasi banjir biner dari citra UAV (290 citra, 256×256)
+  checked: abstrak
+andrew:
+  doi: 10.3390/ijgi12050194
+  title: Convolutional Neural Network-Based Deep Learning Approach for Automatic Flood Mapping Using NovaSAR-1 and Sentinel-1
+    Data
+  section: '2.1'
+  claim: U-Net, PSPNet, DeepLabV3 dengan backbone ResNet untuk klasifikasi banjir SAR
+  checked: abstrak
+chandio:
+  doi: 10.64615/fjes...2025.68
+  title: Flood Area Segmentation using Semantic Segmentation-based Deep Learning Models
+  section: '2.1'
+  claim: DeepLabV3 + ResNet-50 untuk segmentasi area banjir, dibandingkan dengan backbone lain
+  checked: abstrak
+charandabi:
+  doi: 10.1049/cit2.70169
+  title: 'TMSA‐Net: Transformer‐Based Multi‐Scale Attention U‐Net for Flood Image Segmentation'
+  section: '2.1'
+  claim: 'TMSA-Net: U-Net + transformer multi-skala untuk segmentasi banjir dengan latar ramai dan puing'
+  checked: abstrak
+debris2025:
+  doi: 10.3390/rs17183171
+  title: Post-Hurricane Debris and Community Flood Damage Assessment Using Aerial Imagery
+  section: '2.1'
+  claim: Citra udara pasca-Hurricane Helene untuk estimasi puing di darat dan air memakai segmentasi
+  checked: abstrak
+fawakherji:
+  doi: 10.1038/s41597-025-04554-3
+  title: DeepFlood for Inundated Vegetation High-Resolution Dataset for Accurate Flood Mapping and Segmentation
+  section: '2.1'
+  claim: 'DeepFlood: dataset citra udara + SAR dengan label vegetasi tergenang, salah satu area tersulit'
+  checked: abstrak
+floodclass2023:
+  doi: 10.3390/w15050875
+  title: 'Flood or Non-Flooded: A Comparative Study of State-of-the-Art Models for Flood Image Classification Using the FloodNet
+    Dataset with Uncertainty Offset Analysis'
+  section: '2.1'
+  claim: 11 model CNN untuk klasifikasi citra FloodNet (tergenang vs tidak), bukan segmentasi
+  checked: abstrak
+floodlens2026:
+  doi: 10.1109/icosaas68663.2026.11649384
+  title: 'FloodLens: A Semi-Supervised Segmentation Framework for Post-Flood Assessment using UAV Imagery'
+  section: '2.1'
+  claim: UNet++ (ResNet34/EfficientNet-B4) semi-supervised di FloodNet 10 kelas; mIoU validasi 0,77; ResNet34 lebih cepat
+    3 ms
+  checked: abstrak
+ic2sda2025:
+  doi: 10.1109/ic2sda68097.2025.11331401
+  title: 'Flood Scene Understanding Using U-Net and DeepLabV3+: Semantic Segmentation on FloodNet'
+  section: '2.1'
+  claim: Membandingkan U-Net dan DeepLabV3+ di FloodNet untuk area tergenang/tidak (abstrak tanpa angka; protokol belum terbaca)
+  checked: abstrak
+icrai2023:
+  doi: 10.1109/icrai57502.2023.10089539
+  title: Natural Disaster Damage Assessment using Semantic Segmentation of UAV Imagery
+  section: '2.1'
+  claim: Perbandingan UNet, SegNet, PSPNet, DeepLabV3+ dan SegFormer di RescueNet & FloodNet; SegFormer terbaik, mIoU 82,22%
+    di FloodNet
+  checked: abstrak
+ingarss2025:
+  doi: 10.1109/ingarss67683.2025.11583805
+  title: Hybrid Deep Learning for Semantic Segmentation of High-Resolution Aerial Imagery for Post-Flood Scene Understanding
+  section: '2.1'
+  claim: U-Net dengan hiperparameter dioptimasi metaheuristik (GOA) di FloodNet; model sering melewatkan objek kecil dan keliru
+    tergenang vs tidak
+  checked: abstrak
+karci:
+  doi: 10.1007/s11069-026-07972-7
+  title: 'Deep learning based flood segmentation: evaluating EfficientNet and ResNet for UNet, SegNet and DeepLabV3+'
+  section: '2.1'
+  claim: Perbandingan UNet, SegNet, DeepLabV3+ dengan backbone EfficientNet/ResNet untuk segmentasi banjir; UNet-EfficientNet
+    terbaik (IoU 0,927)
+  checked: abstrak
+kaushik:
+  doi: 10.1109/jstars.2026.3656855
+  title: 'Assessing Geo-Foundational Models for Flood Inundation Mapping: Benchmarking Models for Sentinel-1, Sentinel-2,
+    and Planetscope'
+  section: '2.1'
+  claim: Model fondasi geospasial vs U-Net/DeepLabv3+ untuk pemetaan genangan; selisih antar model hanya 2–5%
+  checked: abstrak
+khan:
+  doi: 10.3390/rs15082208
+  title: Multi-Scale and Context-Aware Framework for Flood Segmentation in Post-Disaster High Resolution Aerial Images
+  section: '2.1'
+  claim: Model U-shape multi-skala di FloodNet (9 kelas, split 70/30 sendiri, crop 512, CE+Dice); U-Net 50,84, DeepLabV3+
+    58,61, PSPNet 80,35, usulan 84,72 mIoU
+  checked: teks lengkap (ringkasan halaman, angka perlu dicek ke PDF)
+lgrsfloodnet2025:
+  doi: 10.1109/lgrs.2025.3610188
+  title: 'FloodNet: A Multilevel Multimodal Fusion Network With Semantic Consistency Constraint Strategy for Flood Segmentation'
+  section: '2.1'
+  claim: Jaringan fusi SAR-DEM yang juga dinamai 'FloodNet' (bukan dataset FloodNet) — dicatat untuk menghindari kerancuan
+    nama
+  checked: abstrak
+mahmoudnia:
+  doi: 10.5194/isprs-annals-x-4-w8-2025-465-2026
+  title: GeoAI Framework for Evaluation of Deep Learning Models in Water Body Segmentation
+  section: '2.1'
+  claim: U-Net, U-Net++, DeepLabV3+, FPN dengan encoder ResNet-34 yang sama dan protokol identik untuk segmentasi badan air;
+    DeepLabV3+ tertinggi (IoU 0,955)
+  checked: abstrak
+moghimi:
+  doi: 10.1109/access.2024.3385425
+  title: A Comparative Performance Analysis of Popular Deep Learning Models and Segment Anything Model (SAM) for River Water
+    Segmentation in Close-Range Remote Sensing Imagery
+  section: '2.1'
+  claim: SAM, U-Net, DeepLabV3+, LinkNet, PSPNet, PAN (ResNet50) untuk segmentasi air sungai; air sulit karena pantulan langit
+    dan warna beragam
+  checked: abstrak
+nhres2025:
+  doi: 10.1016/j.nhres.2024.12.003
+  title: Post-disaster flooded region segmentation using DeepLabv3+ and unmanned aerial system imagery
+  section: '2.1'
+  claim: DeepLabV3+ untuk delineasi banjir dari citra UAS; ResNet-50 backbone terbaik dibanding ResNet-18, MobileNetV2, Xception
+  checked: abstrak
+polushko:
+  doi: 10.1109/access.2024.3487413
+  title: 'BlessemFlood21: A High-Resolution Georeferenced Dataset for Advanced Analysis of River Flood Scenarios'
+  section: '2.1'
+  claim: 'BlessemFlood21: dataset RGB drone resolusi tinggi bergeoreferensi untuk segmentasi air banjir sungai'
+  checked: abstrak
+preetha:
+  doi: 10.1038/s41598-026-39188-x
+  title: Optimized flood scene segmentation with swin transformer-based architecture
+  section: '2.1'
+  claim: Swin Transformer + decoder ringan di FloodNet 10 kelas; mIoU validasi 84,1% pada 224×224 dengan DenseCRF dan TTA
+  checked: abstrak
+rahnemoonfar:
+  doi: 10.1109/access.2021.3090981
+  title: 'FloodNet: A High Resolution Aerial Imagery Dataset for Post Flood Scene Understanding'
+  section: '2.1'
+  claim: 'Dataset FloodNet (Harvey, UAV 4000×3000); baseline segmentasi ENet/DeepLabV3+/PSPNet di test: mIoU 42,61/61,53/79,69
+    (9 kelas, input 713×713); kendaraan & kolam paling sulit, lalu bangunan/jalan tergenang'
+  checked: teks lengkap (arXiv/ar5iv)
+rescuenet:
+  doi: 10.1038/s41597-023-02799-4
+  title: 'RescueNet: A High Resolution UAV Semantic Segmentation Dataset for Natural Disaster Damage Assessment'
+  section: '2.1'
+  claim: 'RescueNet: dataset UAV pascabencana (Hurricane Michael) beranotasi piksel semua kelas; pelengkap FloodNet'
+  checked: abstrak
+semisupdamage2023:
+  doi: 10.3390/s23198235
+  title: Post Disaster Damage Assessment Using Ultra-High-Resolution Aerial Imagery with Semi-Supervised Transformers
+  section: '2.1'
+  claim: Transformer semi-supervised pada citra udara ultra-resolusi untuk prediksi tingkat kerusakan bangunan multikelas
+  checked: abstrak
+shaheen:
+  doi: 10.1109/ojcs.2025.3565185
+  title: 'SwinSegFormer: Advancing Aerial Image Semantic Segmentation for Flood Detection'
+  section: '2.1'
+  claim: 'SwinSegFormer di FloodNet: mIoU validasi 75,1%; fokus kelas sulit kendaraan, kolam, jalan tergenang/tidak'
+  checked: abstrak
+shi:
+  doi: 10.1109/jstars.2024.3498865
+  title: An Interactive Prompt Based Network for Urban Floods Area Segmentation Using UAV Images
+  section: '2.1'
+  claim: Segmentasi interaktif berbasis prompt untuk banjir perkotaan dari UAV; anotasi pascabencana mahal dan langka
+  checked: abstrak
+shokati:
+  doi: 10.5194/hess-30-743-2026
+  title: Rapid flood mapping from aerial imagery using fine-tuned SAM and ResNet-backboned U-Net
+  section: '2.1'
+  claim: SAM fine-tuned vs U-Net ResNet-50/101 untuk pemetaan banjir dari citra udara; SAM prompt titik terbaik (IoU 0,90)
+  checked: abstrak
+simantiris:
+  doi: 10.3390/rs16122126
+  title: Unsupervised Color-Based Flood Segmentation in UAV Imagery
+  section: '2.1'
+  claim: Segmentasi banjir tanpa supervisi pada citra UAV berbasis warna (LAB, indeks vegetasi)
+  checked: abstrak
+sui:
+  doi: 10.1080/07038992.2025.2589555
+  title: 'TDBOSegNet: A Semantic Segmentation Model for Typical Disaster-Bearing Objects in UAV Images of Flood Disasters'
+  section: '2.1'
+  claim: 'TDBOSegNet: segmentasi objek terdampak (jalan/bangunan tergenang) dari citra banjir UAV dengan ASPP dan SAM'
+  checked: abstrak
+toma:
+  doi: 10.1080/22797254.2024.2414004
+  title: Flooded area detection and mapping from Sentinel-1 imagery. Complementary approaches and comparative performance
+    evaluation
+  section: '2.1'
+  claim: ML dan DL (U-Net, DeepLabV3, Mask R-CNN) untuk deteksi banjir Sentinel-1 di lima lokasi
+  checked: abstrak
+azad2024:
+  doi: 10.1109/tpami.2024.3435571
+  title: 'Medical Image Segmentation Review: The Success of U-Net'
+  section: '2.2'
+  claim: Tinjauan varian U-Net; U-Net arsitektur segmentasi paling luas dipakai berkat desain modular
+  checked: abstrak
+chen2017deeplab:
+  doi: 10.1109/tpami.2017.2699184
+  title: 'DeepLab: Semantic Image Segmentation with Deep Convolutional Nets, Atrous Convolution, and Fully Connected CRFs'
+  section: '2.2'
+  claim: Konvolusi atrous dan ASPP untuk menangkap objek dan konteks multi-skala
+  checked: abstrak
+chen2018:
+  doi: 10.1007/978-3-030-01234-2_49
+  title: Encoder-Decoder with Atrous Separable Convolution for Semantic Image Segmentation
+  section: '2.2'
+  claim: 'DeepLabV3+: ASPP + decoder ringan dengan konvolusi separable'
+  checked: metadata (karya metode baku; isi metode diketahui umum)
+chenm:
+  doi: 10.3390/rs17020290
+  title: Hierarchical Transfer Learning with Transformers to Improve Semantic Segmentation in Remote Sensing Land Use
+  section: '2.2'
+  claim: Transfer learning hierarkis dengan transformer vs CNN untuk segmentasi tutupan lahan
+  checked: abstrak
+glia2025:
+  doi: 10.3390/s25061786
+  title: UAV Imagery Real-Time Semantic Segmentation with Global–Local Information Attention
+  section: '2.2'
+  claim: UNet-ResNet18 dengan attention global-lokal untuk segmentasi UAV real-time (72,4 fps)
+  checked: abstrak
+he2016:
+  doi: 10.1109/cvpr.2016.90
+  title: Deep Residual Learning for Image Recognition
+  section: '2.2'
+  claim: 'ResNet: pembelajaran residual memudahkan pelatihan jaringan dalam (encoder ResNet-34/50)'
+  checked: abstrak
+huang:
+  doi: 10.1109/jstars.2023.3335891
+  title: 'Deep-Learning-Based Semantic Segmentation of Remote Sensing Images: A Survey'
+  section: '2.2'
+  claim: Survei segmentasi semantik citra penginderaan jauh dan tantangannya
+  checked: abstrak
+lgrsdlv3:
+  doi: 10.1109/lgrs.2024.3432922
+  title: Enhancing Aerial Semantic Segmentation With Feature Aggregation Network for DeepLabV3+
+  section: '2.2'
+  claim: DeepLabV3+ unggul di segmentasi aerial berkat ASPP, tetapi kehilangan informasi saat upsampling
+  checked: abstrak
+mambauav2024:
+  doi: 10.3390/drones8110671
+  title: 'Mamba-UAV-SegNet: A Multi-Scale Adaptive Feature Fusion Network for Real-Time Semantic Segmentation of UAV Aerial
+    Imagery'
+  section: '2.2'
+  claim: Ketimpangan kelas, objek kecil, dan batas rumit menyulitkan segmentasi UAV; Mamba-UAV-SegNet real-time
+  checked: abstrak
+ovssuav2025:
+  doi: 10.3390/drones9070470
+  title: Toward High-Resolution UAV Imagery Open-Vocabulary Semantic Segmentation
+  section: '2.2'
+  claim: 'Segmentasi UAV resolusi tinggi: downsampling/cropping mengorbankan detail atau konteks global'
+  checked: abstrak
+ricecomp2023:
+  doi: 10.3390/rs15061499
+  title: Evaluation and Comparison of Semantic Segmentation Networks for Rice Identification Based on Sentinel-2 Imagery
+  section: '2.2'
+  claim: Perbandingan jaringan segmentasi CNN vs Vision Transformer untuk identifikasi padi Sentinel-2
+  checked: abstrak
+ronneberger:
+  doi: 10.1007/978-3-319-24574-4_28
+  title: 'U-Net: Convolutional Networks for Biomedical Image Segmentation'
+  section: '2.2'
+  claim: 'Arsitektur U-Net: encoder-decoder dengan skip connection'
+  checked: metadata (karya metode baku; isi metode diketahui umum)
+uavseg2025:
+  doi: 10.1109/tgrs.2024.3502401
+  title: 'UAVSeg: Dual-Encoder Cross-Scale Attention Network for UAV Images’ Semantic Segmentation'
+  section: '2.2'
+  claim: Objek di citra UAV punya skala beragam; penggabungan fitur rendah-tinggi tanpa olahan menurunkan presisi
+  checked: abstrak
+unetensemble2024:
+  doi: 10.3390/rs16122077
+  title: U-Net Ensemble for Enhanced Semantic Segmentation in Remote Sensing Imagery
+  section: '2.2'
+  claim: Ensemble U-Net dengan tiga backbone berbeda untuk segmentasi penginderaan jauh termasuk data UAV
+  checked: abstrak
+wangyan:
+  doi: 10.1038/s41598-024-60375-1
+  title: An improved semantic segmentation algorithm for high-resolution remote sensing images based on DeepLabv3+
+  section: '2.2'
+  claim: 'MST-DeepLabv3+: DeepLabv3+ dengan backbone ringan dan attention untuk citra penginderaan jauh resolusi tinggi'
+  checked: abstrak
+yua:
+  doi: 10.3390/rs15204987
+  title: 'Deep Learning Methods for Semantic Segmentation in Remote Sensing with Small Data: A Survey'
+  section: '2.2'
+  claim: Tinjauan segmentasi penginderaan jauh dengan sampel kecil; anotasi piksel mahal dan butuh keahlian
+  checked: abstrak
+akesson:
+  doi: 10.1016/j.compbiomed.2024.108944
+  title: 'Random effects during training: Implications for deep learning-based medical image segmentation'
+  section: '2.3'
+  claim: Efek acak saat training (50 seed nnU-Net) membuat perbandingan model segmentasi dengan satu run tidak andal
+  checked: abstrak
+imbalancers2026:
+  doi: 10.3390/rs18162844
+  title: Mitigating Class Imbalance and False-Negative Supervision in Remote Sensing Semantic Segmentation Using Object-Centric
+    Patch Sampling
+  section: '2.3'
+  claim: Ketimpangan kelas dan anotasi tidak lengkap (objek tak berlabel jadi negatif) merusak pelatihan segmentasi penginderaan
+    jauh
+  checked: abstrak
+maierhein2024:
+  doi: 10.1038/s41592-023-02151-z
+  title: 'Metrics reloaded: recommendations for image analysis validation'
+  section: '2.3'
+  claim: 'Rekomendasi metrik validasi: IoU/Dice baku untuk segmentasi semantik kecuali struktur selalu kecil; selang kepercayaan
+    untuk metrik'
+  checked: teks lengkap PMC (sebagian lewat ringkasan)
+milletari:
+  doi: 10.1109/3dv.2016.79
+  title: 'V-Net: Fully Convolutional Neural Networks for Volumetric Medical Image Segmentation'
+  section: '2.3'
+  claim: Loss Dice untuk menangani ketimpangan latar dan objek
+  checked: abstrak
+rainio:
+  doi: 10.1038/s41598-024-56706-x
+  title: Evaluation metrics and statistical tests for machine learning
+  section: '2.3'
+  claim: Panduan metrik evaluasi dan memilih uji statistik untuk membandingkan model ML, termasuk segmentasi
+  checked: abstrak
+reinke2024:
+  doi: 10.1038/s41592-023-02150-0
+  title: Understanding metric-related pitfalls in image analysis validation
+  section: '2.3'
+  claim: Katalog jebakan (pitfall) pemilihan metrik validasi analisis citra hasil konsensus Delphi
+  checked: abstrak
+terven2025:
+  doi: 10.1007/s10462-025-11198-7
+  title: A comprehensive survey of loss functions and metrics in deep learning
+  section: '2.3'
+  claim: Survei pasangan loss–metrik dan multi-loss untuk ketimpangan kelas
+  checked: abstrak
+yeung2022:
+  doi: 10.1016/j.compmedimag.2021.102026
+  title: 'Unified Focal loss: Generalising Dice and cross entropy-based losses to handle class imbalanced medical image segmentation'
+  section: '2.3'
+  claim: Loss segmentasi umumnya berbasis CE, Dice, atau gabungannya; ketahanannya terhadap ketimpangan kelas berbeda
+  checked: abstrak
+deng2009:
+  doi: 10.1109/cvpr.2009.5206848
+  title: 'ImageNet: A large-scale hierarchical image database'
+  section: '3'
+  claim: 'ImageNet: sumber bobot pralatih encoder'
+  checked: abstrak
+holm:
+  manual: 'S. Holm, “A simple sequentially rejective multiple test procedure,” _Scandinavian Journal of Statistics_, vol.
+    6, no. 2, pp. 65–70, 1979. [Online]. Available: https://www.jstor.org/stable/4615733.'
+  kind: journal
+  year: 1979
+  section: '3'
+  claim: Koreksi Holm untuk perbandingan berganda
+  checked: metadata (karya metode baku; isi metode diketahui umum)
+loshchilov:
+  manual: 'I. Loshchilov and F. Hutter, “Decoupled weight decay regularization,” in _Proc. International Conference on Learning
+    Representations (ICLR)_, New Orleans, LA, USA, 2019, doi: 10.48550/arXiv.1711.05101.'
+  kind: conference
+  year: 2019
+  section: '3'
+  claim: Optimizer AdamW (weight decay terpisah)
+  checked: metadata (karya metode baku; isi metode diketahui umum)
+paszke:
+  manual: 'A. Paszke et al., “PyTorch: An imperative style, high-performance deep learning library,” in _Proc. Advances in
+    Neural Information Processing Systems (NeurIPS)_, vol. 32, Vancouver, Canada, 2019, pp. 8024–8035.'
+  kind: conference
+  year: 2019
+  section: '3'
+  claim: PyTorch
+  checked: metadata (karya metode baku; isi metode diketahui umum)
+smp:
+  manual: 'P. Iakubovskii, _Segmentation Models Pytorch_. GitHub. [Online]. Available: https://github.com/qubvel-org/segmentation_models.pytorch
+    (accessed Dec. 10, 2026).'
+  kind: software
+  year: 2019
+  section: '3'
+  claim: Pustaka segmentation_models_pytorch (implementasi U-Net/DeepLabV3+)
+  checked: metadata (karya metode baku; isi metode diketahui umum)
+wilcoxon:
+  doi: 10.2307/3001968
+  title: Individual Comparisons by Ranking Methods
+  section: '3'
+  claim: Uji peringkat bertanda Wilcoxon untuk perbandingan berpasangan
+  checked: metadata (karya metode baku; isi metode diketahui umum)
+edgebench2026:
+  doi: 10.3390/agriengineering8120538
+  title: Benchmarking Lightweight Semantic Segmentation for Crop and Weed Perception in Real Time on Embedded Edge Hardware
+  section: '4'
+  claim: Benchmark segmentasi ringan di Jetson dengan 3 seed dan latensi FP32/FP16; contoh pelaporan akurasi-efisiensi
+  checked: abstrak
+noisyann2025:
+  doi: 10.1109/tgrs.2025.3562073
+  title: Handling Noisy Annotation for Remote Sensing Semantic Segmentation via Boundary-Aware Knowledge Distillation
+  section: '4'
+  claim: Anotasi piksel penginderaan jauh mahal dan pasti mengandung derau, terutama di batas antarkelas
+  checked: abstrak
