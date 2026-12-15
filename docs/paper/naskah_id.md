@@ -61,7 +61,20 @@ menemukan perbedaan signifikan antara U-Net dan DeepLabV3+ pada tile UAV pertani
 memunculkan pertanyaan apakah selisih besar yang dilaporkan pada FloodNet tetap bertahan di bawah protokol terkendali
 pada citra pascabanjir. Penelitian ini menjawab pertanyaan tersebut dengan perbandingan yang dirancang sebelum
 pelatihan pada pembagian resmi FloodNet: semua model memakai alur data, loss, optimizer, jadwal laju belajar, dan aturan
-checkpoint yang sama, dan data uji dipakai satu kali. Kontribusi utama penelitian ini adalah sebagai berikut.
+checkpoint yang sama, dan data uji dipakai satu kali. Lima hipotesis ditetapkan sebelum pelatihan dan dijawab di
+Bagian 4:
+
+- **H1.** DeepLabV3+ dengan ResNet-50 mencapai mIoU setidaknya setara U-Net dengan ResNet-34, berkat konteks
+  multi-skala ASPP dan encoder yang lebih besar (M2 dibanding M1).
+- **H2.** Dengan encoder ResNet-34 yang sama, selisih akibat decoder (M3 dibanding M1) lebih kecil daripada selisih
+  penuh antara M2 dan M1.
+- **H3.** U-Net lebih baik pada objek kecil atau tipis, yaitu kendaraan dan kolam, berkat skip connection
+  multi-skala; tepi jalan, yang juga disebut saat hipotesis ditulis, tidak memiliki metrik khusus sehingga tidak dinilai.
+- **H4.** Kelas tersulit adalah kendaraan, kolam, dan kelas tergenang yang harus dibedakan dari pasangan tidak
+  tergenangnya (Building Flooded dan Road Flooded).
+- **H5.** DeepLabV3+ dengan ResNet-50 lebih berat dan lebih lambat daripada U-Net dengan ResNet-34.
+
+Pengujian hipotesis tersebut dengan protokol terkendali menghasilkan kontribusi berikut.
 
 - Perbandingan terkendali dengan banyak seed antara U-Net dengan ResNet-34 dan DeepLabV3+ dengan ResNet-50 untuk
   segmentasi {{C.classes.num_classes|int}} kelas pada data uji resmi FloodNet, dengan uji Wilcoxon berpasangan per
@@ -249,8 +262,8 @@ W^{−} adalah jumlah peringkat selisih positif dan negatif [@rainio].
 Efisiensi diukur sebagai jumlah parameter, GFLOPs (satu multiply–accumulate dihitung dua FLOP), dan latensi median
 untuk satu citra {{C.base.preprocess.cache_width|f0}} × {{C.base.preprocess.cache_height|f0}}
 ({{S.warmup_iters|int}} iterasi pemanasan dan {{S.timed_iters|int}} iterasi terukur) di GPU dengan presisi campuran dan
-di CPU dengan presisi tunggal memakai {{S.cpu_threads|int}} thread. Lima hipotesis (H1–H5) beserta aturan menjawabnya
-ditetapkan sebelum pelatihan dan sebelum data uji dievaluasi.
+di CPU dengan presisi tunggal memakai {{S.cpu_threads|int}} thread. Hipotesis H1–H5 pada Bagian 1 beserta aturan
+menjawabnya ditetapkan sebelum pelatihan dan sebelum data uji dievaluasi.
 
 ## 3.5 Pengaturan Eksperimen
 

@@ -9,7 +9,7 @@
 | Kata kunci 5–10 | 7 | lulus |
 | Kata kunci urut abjad | deep learning, DeepLabV3+, flood mapping, FloodNet, semantic segmentation, U-Net, unmanned aerial vehicle | lulus |
 | ≥ 2 kata kunci muncul di judul/abstrak | 5 | lulus |
-| Pendahuluan 4–6 paragraf, tanpa subbagian | 5 | lulus |
+| Pendahuluan 4–6 paragraf, tanpa subbagian | 6 | lulus |
 | Penelitian terkait 2–4 subbagian | 4 | lulus |
 | Kesimpulan 2–3 paragraf | 2 | lulus |
 | Gambar disebut di teks sebelum muncul | 8 gambar; terlambat/tidak disebut: - | lulus |
@@ -35,7 +35,7 @@ Salinan tabel hitam-putih (isi sama): `results\paper\paper_en_bw.docx`
 | Kata kunci 5–10 | 7 | lulus |
 | Kata kunci urut abjad | DeepLabV3+, FloodNet, pembelajaran mendalam, pemetaan banjir, segmentasi semantik, U-Net, wahana udara nirawak | lulus |
 | ≥ 2 kata kunci muncul di judul/abstrak | 5 | lulus |
-| Pendahuluan 4–6 paragraf, tanpa subbagian | 5 | lulus |
+| Pendahuluan 4–6 paragraf, tanpa subbagian | 6 | lulus |
 | Penelitian terkait 2–4 subbagian | 4 | lulus |
 | Kesimpulan 2–3 paragraf | 2 | lulus |
 | Gambar disebut di teks sebelum muncul | 8 gambar; terlambat/tidak disebut: - | lulus |

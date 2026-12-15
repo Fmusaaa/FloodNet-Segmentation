@@ -58,7 +58,20 @@ controlled comparison with a shared encoder, three seeds, and Wilcoxon tests fou
 U-Net and DeepLabV3+ on agricultural UAV tiles [@controlled2026], which raises the question of whether the large gaps
 reported on FloodNet survive a controlled protocol on post-flood scenes. This paper addresses that question with a
 pre-registered comparison on the official FloodNet split, in which every model shares the same data pipeline, loss,
-optimiser, schedule, and checkpoint rule, and the test set is used once. The main contributions are as follows.
+optimiser, schedule, and checkpoint rule, and the test set is used once. Five hypotheses were fixed before training
+and are answered in Section 4:
+
+- **H1.** DeepLabV3+ with ResNet-50 reaches at least the mIoU of U-Net with ResNet-34, owing to the multi-scale context
+  of ASPP and the larger encoder (M2 versus M1).
+- **H2.** With the same ResNet-34 encoder, the decoder difference (M3 versus M1) is smaller than the full difference
+  between M2 and M1.
+- **H3.** U-Net is better on small or thin objects, namely vehicles and pools, because of its multi-scale skip
+  connections; road edges, also named when the hypothesis was written, have no dedicated metric and are not assessed.
+- **H4.** The hardest classes are vehicles, pools, and the flooded classes that must be told apart from their
+  non-flooded counterparts (Building Flooded and Road Flooded).
+- **H5.** DeepLabV3+ with ResNet-50 is heavier and slower than U-Net with ResNet-34.
+
+Testing these hypotheses under a controlled protocol leads to the following contributions.
 
 - A controlled, multi-seed comparison of U-Net with ResNet-34 and DeepLabV3+ with ResNet-50 for
   {{C.classes.num_classes|int}}-class segmentation of the official FloodNet test set, with per-image paired Wilcoxon
@@ -243,8 +256,8 @@ W^{−} are the rank sums of positive and negative differences [@rainio].
 Efficiency was measured as the number of parameters, GFLOPs (one multiply–accumulate counted as two FLOPs), and median
 latency for one {{C.base.preprocess.cache_width|f0}} × {{C.base.preprocess.cache_height|f0}} image
 ({{S.warmup_iters|int}} warm-up and {{S.timed_iters|int}} timed iterations) on the GPU with mixed precision and on the
-CPU in single precision with {{S.cpu_threads|int}} threads. Five hypotheses (H1–H5) and the rules for answering them
-were fixed before training and before the test set was evaluated.
+CPU in single precision with {{S.cpu_threads|int}} threads. The hypotheses H1–H5 stated in Section 1, together with the
+rules for answering them, were fixed before training and before the test set was evaluated.
 
 ## 3.5 Experimental Setup
 

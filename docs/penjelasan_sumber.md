@@ -521,6 +521,18 @@ Semua ada di `results/report/` (dibangun ulang oleh `floodnet report`; tidak di-
 
 ## 5. Jawaban RQ1–RQ5
 
+Lima hipotesis ini ditulis di PRD §2.3 **sebelum training** (dan disebut di Pendahuluan paper), lalu dijawab di bawah:
+
+| H | Dugaan awal | Status |
+|---|---|---|
+| H1 | DeepLabV3+ ResNet-50 setidaknya setara U-Net ResNet-34 dalam mIoU (konteks ASPP + encoder lebih besar) | didukung |
+| H2 | Dengan encoder sama (ResNet-34), selisih karena decoder lebih kecil daripada selisih M1 vs M2 | didukung |
+| H3 | U-Net lebih baik pada objek kecil/tipis (kendaraan, kolam) karena skip connection multi-skala | sebagian |
+| H4 | Kelas tersulit: kendaraan, kolam, dan kelas tergenang (Building/Road Flooded) | sebagian |
+| H5 | DeepLabV3+ ResNet-50 lebih berat dan lebih lambat daripada U-Net ResNet-34 | didukung |
+
+Status di atas mengikuti aturan jawaban yang dikunci di F4 (PRD §20 v1.5) dan tercatat di `results/report/RINGKASAN.md`.
+
 ### RQ1: Seberapa baik kedua model menyegmentasi 10 kelas FloodNet?
 
 | Model | mIoU (%) | CI 95% (%) | mDice (%) | Akurasi piksel (%) | Rerata akurasi kelas (%) |
