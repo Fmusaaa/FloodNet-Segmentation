@@ -48,3 +48,7 @@ manuscript:
     color: "000000"                # garis, teks judul kolom, dan keterangan tabel
     outer_rule_size: 12            # garis atas & bawah tabel, 1/8 pt (12 = 1,5 pt)
     header_rule_size: 6            # garis di bawah baris judul kolom (0,75 pt)
+
+explainer:                         # docs/PENJELASAN.md (F9, PRD §15): angka diisi dari laporan seperti naskah
+  source: docs/penjelasan_sumber.md
+  output: docs/PENJELASAN.md

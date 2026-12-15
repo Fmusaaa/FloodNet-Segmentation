@@ -12,7 +12,7 @@ Segmentasi semantik **multikelas (10 kelas)** citra drone pascabanjir pada datas
 Loss Cross Entropy + Dice, AdamW, 3 seed per model, split resmi train/val/test.
 Spesifikasi lengkap: [`docs/PRD.md`](docs/PRD.md). Aturan kerja: [`CLAUDE.md`](CLAUDE.md).
 
-> Status: **Fase 8 selesai** (training, hasil test, kajian pustaka, naskah paper). README final ditulis di Fase 10.
+> Status: **Fase 9 selesai** (training, hasil test, kajian pustaka, naskah paper, bahan belajar). README final ditulis di Fase 10.
 
 ## Pemasangan
 
@@ -104,12 +104,22 @@ ulang dari hasil. Docx disusun di atas template AICT tanpa pustaka tambahan, lal
 hasil ceknya ada di [`docs/paper/CEK_NASKAH.md`](docs/paper/CEK_NASKAH.md). Nama penulis, afiliasi, dan e-mail diisi
 penulis langsung di front matter naskah.
 
+## Bahan belajar & presentasi (F9)
+
+[`docs/PENJELASAN.md`](docs/PENJELASAN.md): konsep (U-Net, DeepLabV3+, loss, metrik, statistik) dengan analogi, alur
+proyek, kode inti baris demi baris, cara membaca tabel/grafik, jawaban RQ1–RQ5, dan tanya-jawab presentasi. Angkanya
+diisi dari laporan; ubah teksnya di `docs/penjelasan_sumber.md`, lalu:
+
+```powershell
+python scripts\build_penjelasan.py
+```
+
 ## Struktur
 
 ```
 configs/            semua angka proyek (base.yaml, classes.yaml, models/*.yaml, paper.yaml)
 src/floodnet_seg/   kode paket (config.py, cli.py, data/, models/, training/, evaluation/, reporting/, paper/, utils/)
-scripts/            training latar Windows, verifikasi referensi, pembangun naskah
+scripts/            training latar Windows, verifikasi referensi, pembangun naskah & penjelasan
 tests/              pytest
 docs/               PRD.md, PENJELASAN.md, KAJIAN_PUSTAKA.md, paper/
 data/, results/     tidak di-commit
