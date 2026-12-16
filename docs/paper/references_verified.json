@@ -1485,39 +1485,18 @@
  },
  {
   "key": "chen2018",
-  "type": "book-chapter",
-  "title": "Encoder-Decoder with Atrous Separable Convolution for Semantic Image Segmentation",
-  "authors": [
-   [
-    "Liang-Chieh",
-    "Chen"
-   ],
-   [
-    "Yukun",
-    "Zhu"
-   ],
-   [
-    "George",
-    "Papandreou"
-   ],
-   [
-    "Florian",
-    "Schroff"
-   ],
-   [
-    "Hartwig",
-    "Adam"
-   ]
-  ],
-  "container": "Lecture Notes in Computer Science",
+  "type": "proceedings-article",
+  "title": "",
+  "authors": [],
+  "container": "",
   "volume": null,
   "issue": null,
-  "page": "833-851",
+  "page": null,
   "article_number": null,
   "year": 2018,
   "month": null,
-  "doi": "10.1007/978-3-030-01234-2_49",
-  "manual": null
+  "doi": null,
+  "manual": "L.-C. Chen, Y. Zhu, G. Papandreou, F. Schroff, and H. Adam, “Encoder-decoder with atrous separable convolution for semantic image segmentation,” in _Proc. European Conference on Computer Vision (ECCV)_, Munich, Germany, 2018, pp. 833–851, doi: 10.1007/978-3-030-01234-2_49."
  },
  {
   "key": "chenm",
@@ -1745,31 +1724,18 @@
  },
  {
   "key": "ronneberger",
-  "type": "book-chapter",
-  "title": "U-Net: Convolutional Networks for Biomedical Image Segmentation",
-  "authors": [
-   [
-    "Olaf",
-    "Ronneberger"
-   ],
-   [
-    "Philipp",
-    "Fischer"
-   ],
-   [
-    "Thomas",
-    "Brox"
-   ]
-  ],
-  "container": "Lecture Notes in Computer Science",
+  "type": "proceedings-article",
+  "title": "",
+  "authors": [],
+  "container": "",
   "volume": null,
   "issue": null,
-  "page": "234-241",
+  "page": null,
   "article_number": null,
   "year": 2015,
   "month": null,
-  "doi": "10.1007/978-3-319-24574-4_28",
-  "manual": null
+  "doi": null,
+  "manual": "O. Ronneberger, P. Fischer, and T. Brox, “U-Net: Convolutional networks for biomedical image segmentation,” in _Proc. Medical Image Computing and Computer-Assisted Intervention (MICCAI)_, Munich, Germany, 2015, pp. 234–241, doi: 10.1007/978-3-319-24574-4_28."
  },
  {
   "key": "uavseg2025",
@@ -2821,27 +2787,42 @@
   "year": 2019,
   "month": null,
   "doi": null,
-  "manual": "P. Iakubovskii, _Segmentation Models Pytorch_. GitHub. [Online]. Available: https://github.com/qubvel-org/segmentation_models.pytorch (accessed Dec. 10, 2026)."
+  "manual": "P. Iakubovskii, _Segmentation Models PyTorch_, version 0.6.0. GitHub. [Online]. Available: https://github.com/qubvel-org/segmentation_models.pytorch (accessed Dec. 10, 2026)."
+ },
+ {
+  "key": "kerby",
+  "type": "journal-article",
+  "title": "The Simple Difference Formula: An Approach to Teaching Nonparametric Correlation",
+  "authors": [
+   [
+    "Dave S.",
+    "Kerby"
+   ]
+  ],
+  "container": "Comprehensive Psychology",
+  "volume": "3",
+  "issue": null,
+  "page": "11.IT.3.1",
+  "article_number": null,
+  "year": 2014,
+  "month": 1,
+  "doi": "10.2466/11.it.3.1",
+  "manual": null
  },
  {
   "key": "wilcoxon",
   "type": "journal-article",
-  "title": "Individual Comparisons by Ranking Methods",
-  "authors": [
-   [
-    "Frank",
-    "Wilcoxon"
-   ]
-  ],
-  "container": "Biometrics Bulletin",
-  "volume": "1",
-  "issue": "6",
-  "page": "80",
+  "title": "",
+  "authors": [],
+  "container": "",
+  "volume": null,
+  "issue": null,
+  "page": null,
   "article_number": null,
   "year": 1945,
-  "month": 12,
-  "doi": "10.2307/3001968",
-  "manual": null
+  "month": null,
+  "doi": null,
+  "manual": "F. Wilcoxon, “Individual comparisons by ranking methods,” _Biometrics Bulletin_, vol. 1, no. 6, pp. 80–83, Dec. 1945, doi: 10.2307/3001968."
  },
  {
   "key": "edgebench2026",

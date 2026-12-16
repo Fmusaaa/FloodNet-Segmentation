@@ -27,21 +27,28 @@ H: dict[str, dict[str, str]] = {
         "r": "r (rank-biserial)", "params": "Params (M)", "gflops": "GFLOPs", "gpu": "GPU latency (ms)",
         "cpu": "CPU latency (ms)", "train": "Training time (h)", "study": "Study", "classes": "Classes",
         "eval": "Evaluated on", "input": "Input (px)", "main": "total (main)", "decoder": "decoder",
-        "encoder": "encoder", "this": "This study", "val": "val", "test": "test", "unknown": "n/r",
-        "single": "single run", "seeds": "mean ± sd, {n} seeds",
+        "encoder": "encoder depth", "this": "This study", "val": "val", "test": "test", "unknown": "n/r",
+        "single": "single run", "seeds": "mean of {n} seeds", "head": "DeepLabV3+ head",
     },
     "id": {
         "item": "Butir", "value": "Nilai", "model": "Model", "miou": "mIoU (%)", "ci": "CI 95% (%)",
         "mdice": "mDice (%)", "pacc": "Akurasi piksel (%)", "macc": "Rerata akurasi kelas (%)", "class": "Kelas",
-        "share": "Piksel test (%)", "iou": "IoU {m} (%)", "diff": "Δ M2−M1 (poin)", "diff3": "Δ M3−M1 (poin)", "comparison": "Perbandingan",
+        "share": "Piksel uji (%)", "iou": "IoU {m} (%)", "diff": "Δ M2−M1 (poin)", "diff3": "Δ M3−M1 (poin)", "comparison": "Perbandingan",
         "factor": "Faktor", "dmiou": "Δ mIoU (poin)", "wlt": "Menang / kalah / seri", "pholm": "p (Holm)",
         "r": "r (rank-biserial)", "params": "Parameter (juta)", "gflops": "GFLOPs", "gpu": "Latensi GPU (ms)",
         "cpu": "Latensi CPU (ms)", "train": "Waktu latih (jam)", "study": "Studi", "classes": "Kelas",
         "eval": "Dievaluasi di", "input": "Input (px)", "main": "total (utama)", "decoder": "decoder",
-        "encoder": "encoder", "this": "Penelitian ini", "val": "val", "test": "test", "unknown": "t/d",
-        "single": "satu run", "seeds": "rerata ± sd, {n} seed",
+        "encoder": "kedalaman encoder", "this": "Penelitian ini", "val": "val", "test": "uji", "unknown": "t/d",
+        "single": "satu kali pelatihan", "seeds": "rerata {n} seed", "head": "head DeepLabV3+",
     },
 }
+
+
+def _clean_cpu(name: str) -> str:
+    """Nama CPU tanpa merek dagang dan awalan generasi (mis. "13th Gen Intel(R) Core(TM) i7" -> "Intel Core i7")."""
+    name = re.sub(r"\((R|TM)\)", "", name)
+    name = re.sub(r"^\d+(st|nd|rd|th) Gen\s+", "", name)
+    return re.sub(r"\s+", " ", name).strip()
 
 
 def build_tables(cfg: ProjectConfig, facts: Facts, lang: str, cite: Callable[[str], str]) -> dict[str, TableSpec]:
@@ -55,7 +62,7 @@ def build_tables(cfg: ProjectConfig, facts: Facts, lang: str, cite: Callable[[st
     b = cfg.base
     tr, aug = b.train, b.augment
     rows_setup = [
-        ["Hardware" if lang == "en" else "Perangkat keras", f"{facts.raw('S.gpu')} ({f('S.gpu_vram_gb', 'f0')} GB), {facts.raw('S.cpu')}"],
+        ["Hardware" if lang == "en" else "Perangkat keras", f"{facts.raw('S.gpu')} ({f('S.gpu_vram_gb', 'f0')} GB), {_clean_cpu(str(facts.raw('S.cpu')))}"],
         ["Software" if lang == "en" else "Perangkat lunak",
          f"Python {facts.raw('S.python')}, PyTorch {facts.raw('S.torch')}, CUDA {facts.raw('S.cuda')}, "
          f"segmentation-models-pytorch {facts.raw('S.segmentation_models_pytorch')}"],
@@ -72,17 +79,20 @@ def build_tables(cfg: ProjectConfig, facts: Facts, lang: str, cite: Callable[[st
          f"AdamW, lr = {tr.optimizer.lr:g}, weight decay = {tr.optimizer.weight_decay:g}"],
         ["Schedule" if lang == "en" else "Jadwal",
          f"{tr.scheduler.warmup_epochs} " + ("warm-up epochs + cosine; max" if lang == "en" else "epoch warmup + cosine; maks.")
-         + f" {tr.max_epochs} epochs; early stopping (val mIoU, patience {tr.early_stopping.patience})"],
+         + f" {tr.max_epochs} " + ("epochs" if lang == "en" else "epoch") + f"; early stopping (val mIoU, patience {tr.early_stopping.patience})"],
         ["Batch / AMP", f"{tr.batch_size} / {'yes' if tr.amp else 'no'}" if lang == "en"
          else f"{tr.batch_size} / {'ya' if tr.amp else 'tidak'}"],
         ["Seeds" if lang == "en" else "Seed", ", ".join(map(str, b.experiment.seeds))],
         ["Statistics", f"Wilcoxon signed-rank + Holm (α = {b.stats.alpha:g}); paired percentile bootstrap, "
-         f"{b.stats.bootstrap_resamples} resamples"] if lang == "en" else
+         f"{fmt(b.stats.bootstrap_resamples, 'int', lang)} resamples"] if lang == "en" else
         ["Statistik", f"Wilcoxon peringkat bertanda + Holm (α = {b.stats.alpha:g}); bootstrap persentil berpasangan, "
-         f"{b.stats.bootstrap_resamples} resampel"],
+         f"{fmt(b.stats.bootstrap_resamples, 'int', lang)} resampel"],
     ]
     if lang == "id":  # desimal koma, kecuali nomor versi perangkat lunak / nama perangkat
         rows_setup = [r if i < 2 else [r[0], re.sub(r"(\d)\.(\d)", r"\1,\2", r[1])] for i, r in enumerate(rows_setup)]
+        # pemisah ribuan ikut terubah oleh regex di atas: kembalikan jumlah resampel ke format Indonesia (2.000)
+        n_res = fmt(b.stats.bootstrap_resamples, "int", lang)
+        rows_setup = [[r[0], r[1].replace(f"{n_res.replace('.', ',')} resampel", f"{n_res} resampel")] for r in rows_setup]
     tables["setup"] = TableSpec([h["item"], h["value"]], rows_setup, [1.1, 4.0], left_cols=(0, 1))
 
     rows = []
@@ -107,7 +117,8 @@ def build_tables(cfg: ProjectConfig, facts: Facts, lang: str, cite: Callable[[st
 
     rows = []
     for c in COMPARISONS:
-        rows.append([c, h[str(facts.raw(f"T3.{c}.kind"))], f(f"T3.{c}.miou_diff", "spct2"),
+        kind = str(facts.raw(f"T3.{c}.kind"))
+        rows.append([c.replace("-", " − "), h["head" if kind == "decoder" else kind], f(f"T3.{c}.miou_diff", "spct2"),
                      f"{f(f'T3.{c}.ci_low', 'spct2')} to {f(f'T3.{c}.ci_high', 'spct2')}" if lang == "en"
                      else f"{f(f'T3.{c}.ci_low', 'spct2')} s.d. {f(f'T3.{c}.ci_high', 'spct2')}",
                      f"{f(f'T3.{c}.wins_b', 'int')} / {f(f'T3.{c}.wins_a', 'int')} / {f(f'T3.{c}.ties', 'int')}",
@@ -140,7 +151,8 @@ def build_tables(cfg: ProjectConfig, facts: Facts, lang: str, cite: Callable[[st
         if lang == "en":
             for term, en in LIT_TERMS_EN.items():
                 model = model.replace(term, en)
-        rows.append([f"{model} {cite(str(r['ref']))}", str(classes), f"{ev}, {h['single']}", inp,
+        runs = h["unknown"] if str(r.get("source", "")).startswith("abstrak") else h["single"]
+        rows.append([f"{model} {cite(str(r['ref']))}", str(classes), f"{ev}, {runs}", inp,
                      fmt(float(miou) / 100, "pct1", lang)])
     n_seeds = len(b.experiment.seeds)
     for m in MODELS:

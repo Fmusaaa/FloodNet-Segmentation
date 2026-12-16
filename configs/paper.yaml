@@ -28,6 +28,8 @@ manuscript:
   check_report: docs/paper/CEK_NASKAH.md
   authors_local: docs/paper/penulis.local.yaml   # isian nama/afiliasi/e-mail asli; TIDAK di-commit (.gitignore)
   figure_dpi: 300                  # template AICT: minimal 300 DPI
+  figure_render_dpi: 330           # DPI saat menggambar: gambar terlebar (G1) tetap >= 300 DPI efektif pada 160 mm
+  figure_max_height_mm: 215        # tinggi maks. gambar (bidang teks A4 257 mm, sisa untuk keterangan) -> G8 diperkecil
   figure_width_mm: 160             # template AICT: lebar penuh ≈ 160 mm
   figure_half_width_mm: 75         # template AICT: setengah lebar ≈ 75 mm
   title_max_words: 20

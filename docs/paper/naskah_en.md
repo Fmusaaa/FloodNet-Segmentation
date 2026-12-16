@@ -8,24 +8,25 @@ contact: "E-mail: [first.author@university.edu]  |  *[corresponding.author@unive
 dateline: "Received: DD Month YYYY | Revised: DD Month YYYY | Accepted: DD Month YYYY | Published: DD Month YYYY"
 keywords: [deep learning, DeepLabV3+, flood mapping, FloodNet, semantic segmentation, U-Net, unmanned aerial vehicle]
 abstract: >-
-  Unmanned aerial vehicle (UAV) imagery acquired after a flood supports rapid damage assessment, yet studies that
-  compare segmentation architectures on such data usually rely on a single training run and unequal protocols, so
-  the reported gaps may partly reflect chance. This study compares U-Net with a ResNet-34 encoder against DeepLabV3+
+  Unmanned aerial vehicle (UAV) imagery acquired after a flood supports rapid damage assessment, yet architecture
+  comparisons on such data usually rely on single training runs and unequal protocols, so reported gaps may partly
+  reflect chance. This study compares U-Net with a ResNet-34 encoder against DeepLabV3+
   with a ResNet-50 encoder for {{C.classes.num_classes|int}}-class semantic segmentation on FloodNet and separates the
-  effect of the decoder from that of the encoder with a DeepLabV3+ ResNet-34 control. All models were trained under
-  one protocol (cross-entropy plus Dice loss, AdamW, official
+  contribution of the DeepLabV3+ head from that of the encoder with a DeepLabV3+ ResNet-34 control. All models were
+  trained under one protocol (cross-entropy plus Dice loss, AdamW, official
   {{T6.n_images.pixel_fraction_train|int}}/{{T6.n_images.pixel_fraction_val|int}}/{{T6.n_images.pixel_fraction_test|int}}
-  split, three seeds each); checkpoints were selected on validation data only and the test set was used once.
-  Differences were tested per image with Wilcoxon signed-rank tests, Holm correction, and paired bootstrap confidence
-  intervals. DeepLabV3+ ResNet-50 reached a test mIoU of {{T1.M2.miou_mean|pct2}}% against
+  split, three seeds each), with checkpoints selected on validation data only. Differences were tested per image with
+  Wilcoxon signed-rank tests, Holm correction, and paired bootstrap confidence intervals (CIs). DeepLabV3+ ResNet-50
+  reached a test mean intersection over union (mIoU) of {{T1.M2.miou_mean|pct2}}% against
   {{T1.M1.miou_mean|pct2}}% for U-Net ({{T3.M2-M1.miou_diff|spct2}} points, 95% CI {{T3.M2-M1.ci_low|pct2}} to
   {{T3.M2-M1.ci_high|pct2}}; better on {{T3.M2-M1.wins_b|int}} of {{T6.n_images.pixel_fraction_test|int}} images;
-  Holm-adjusted p {{T3.M2-M1.p_holm|p}}). Along the path through the control, the DeepLabV3+ head accounted for about
-  {{X.decoder_share|pct0}}% of this gap and the deeper encoder for {{X.encoder_share|pct0}}%, an encoder effect that
-  three seeds could not separate from training variability. Excluding the noisily labelled Background class reduced
-  the gap to {{X.diff9.M2-M1|pct2}} points, and vehicles and pools remained difficult for every model. DeepLabV3+
-  ResNet-50 was {{X.ratio_M2_M1.accel_ms_median|x2}} slower than U-Net on the GPU, while the ResNet-34 control was the
-  fastest. Under a controlled protocol, the DeepLabV3+ head mattered more than encoder depth.
+  Holm-adjusted p {{T3.M2-M1.p_holm|p}}). Along the path through the control, the head accounted for about
+  {{X.decoder_share|pct0}}% of this gap and the deeper encoder for {{X.encoder_share|pct0}}%. In post hoc analyses, the
+  encoder effect could not be separated from seed-to-seed variability, and excluding the noisily labelled Background
+  class reduced the gap to {{X.diff9.M2-M1|pct2}} points; vehicles and pools remained difficult for every model.
+  DeepLabV3+ ResNet-50 was {{X.ratio_M2_M1.accel_ms_median|x2}} slower than U-Net on a graphics processing unit, while
+  the ResNet-34 control was the fastest. Under a controlled protocol, the DeepLabV3+ head, not encoder depth, gave the
+  robust benefit.
 ---
 
 # 1. INTRODUCTION
@@ -46,8 +47,8 @@ vehicles, pools, trees, and grass, has become the reference benchmark for this t
 datasets such as RescueNet [@rescuenet].
 
 U-Net [@ronneberger] and DeepLabV3+ [@chen2018] are the two most common baselines on FloodNet and on flood imagery in
-general, but published comparisons disagree sharply. On FloodNet alone, reported gaps between the two range from a
-few points to about thirty points of mean intersection over union (mIoU), with different input sizes, splits,
+general, but published comparisons disagree sharply. On FloodNet alone, reported gaps between the two range from about
+eight [@khan] to about thirty [@ic2sda2025] points of mean intersection over union (mIoU), with different input sizes, splits,
 numbers of classes, and evaluation sets. Most comparisons also change two things at once, the decoder and the
 encoder, so it is unclear which component is responsible for any difference. In addition, nearly all of them report
 one training run per model, although random effects during training alone can reorder segmentation models
@@ -77,9 +78,9 @@ Testing these hypotheses under a controlled protocol leads to the following cont
 - A controlled, multi-seed comparison of U-Net with ResNet-34 and DeepLabV3+ with ResNet-50 for
   {{C.classes.num_classes|int}}-class segmentation of the official FloodNet test set, with per-image paired Wilcoxon
   tests, Holm correction, and paired bootstrap confidence intervals.
-- A decomposition of the overall gap into a decoder effect and an encoder effect, obtained with a DeepLabV3+ ResNet-34
-  control that shares its encoder with U-Net and its decoder with DeepLabV3+ ResNet-50.
-- A per-class and error analysis that separates genuine model differences from the effect of noisy labels,
+- A decomposition of the overall gap into a head effect and an encoder effect, obtained with a DeepLabV3+ ResNet-34
+  control that starts from the same ImageNet encoder weights as U-Net and uses the same head as DeepLabV3+ ResNet-50.
+- A per-class and error analysis that examines how much of the model differences depends on a noisily labelled class,
   together with an accuracy–efficiency comparison (parameters, GFLOPs, and GPU and CPU latency).
 
 The rest of the paper is organised as follows. Section 2 reviews related work and states the research gap. Section 3
@@ -93,8 +94,8 @@ the results, and Section 5 concludes.
 FloodNet provides high-resolution UAV images captured after Hurricane Harvey with pixel-level annotations, and its
 original baselines reported test mIoU values of 42.61%, 61.53%, and 79.69% for ENet, DeepLabV3+, and PSPNet on nine
 classes [@rahnemoonfar]. Other post-disaster UAV datasets have since appeared, including RescueNet [@rescuenet],
-AIFloodSense, which spans flood events in many countries and shows that cross-domain generalisation remains limited
-[@aifloodsense2026], DeepFlood, which combines aerial and SAR data and highlights flooded vegetation as one of the
+AIFloodSense, which covers flood events in many countries to address the limited geographic diversity of earlier
+datasets [@aifloodsense2026], DeepFlood, which combines aerial and SAR data and highlights flooded vegetation as one of the
 hardest categories [@fawakherji], BlessemFlood21 for river flood water [@polushko], and aerial imagery collected after
 Hurricane Helene for debris estimation [@debris2025]. FloodNet has also been used for image-level classification of
 flooded scenes [@floodclass2023] and for multi-class building damage prediction with semi-supervised transformers
@@ -105,8 +106,8 @@ nine classes with a 70/30 train/validation split [@khan], and SegFormer outperfo
 and RescueNet [@icrai2023]. Transformer-based models have reported validation mIoU of 75.1% (SwinSegFormer)
 [@shaheen] and 84.1% (a Swin Transformer with DenseCRF and test-time augmentation at 224 × 224 pixels) [@preetha],
 while a semi-supervised UNet++ reached about 77% validation mIoU on the ten-class task [@floodlens2026]. Metaheuristic
-hyperparameter optimisation of U-Net still left small objects missed and flooded and non-flooded classes confused
-[@ingarss2025], and the comparison of U-Net and DeepLabV3+ with a ResNet-50 encoder reported validation mIoU of 37.7%
+hyperparameter optimisation of a hybrid U-Net has been proposed to reduce missed small objects and confusion between
+flooded and non-flooded classes [@ingarss2025], and the comparison of U-Net and DeepLabV3+ with a ResNet-50 encoder reported validation mIoU of 37.7%
 and 67.8% from a single run [@ic2sda2025]. Related UAV flood studies address unsupervised colour-based segmentation
 [@simantiris], prompt-based interactive segmentation when annotations are scarce [@shi], segmentation of affected
 objects such as flooded roads and buildings [@sui], multi-scale transformer attention for cluttered scenes
@@ -130,18 +131,17 @@ comparisons cover remote-sensing segmentation [@huang], learning from few labell
 versus CNNs for land cover [@chenm].
 
 Direct comparisons on flood and water data do not agree on a winner. UNet with an EfficientNet encoder outperformed
-SegNet and DeepLabV3+ for flood segmentation [@karci], DeepLabV3 with ResNet-50 was compared against other backbones
-for flood areas [@chandio], and ResNet-50 was the best DeepLabV3+ backbone for UAS flood delineation [@nhres2025]. With
+SegNet and DeepLabV3+ for flood segmentation [@karci], and ResNet-50 was the best DeepLabV3+ backbone for UAS flood delineation [@nhres2025]. With
 a shared ResNet-34 encoder and identical protocols, DeepLabV3+ was the best of four architectures for water-body
 segmentation [@mahmoudnia]. River-water segmentation is complicated by sky reflections and varied water colour
-[@moghimi]; fine-tuned SAM has outperformed U-Net on aerial flood mapping [@shokati]; and geospatial foundation models
-differed from U-Net and DeepLabV3+ by only a few percent in inundation mapping [@kaushik]. On Sentinel-2 rice mapping,
-DeepLabV3 was more accurate than U-Net and a Swin Transformer was best [@ricecomp2023], whereas on Sentinel-1 SAR flood
-data U-Net slightly outperformed PSPNet and DeepLabV3 [@andrew] and outperformed DeepLabV3 and Mask R-CNN [@toma],
+[@moghimi]; fine-tuned SAM has outperformed U-Net on aerial flood mapping [@shokati]; and in inundation mapping the best
+geospatial foundation model improved on U-Net by only about 4% in cross-validation [@kaushik]. On Sentinel-2 rice mapping,
+DeepLabV3 was more accurate than U-Net and a Swin Transformer was best [@ricecomp2023], whereas on NovaSAR-1 and Sentinel-1
+SAR flood data U-Net slightly outperformed PSPNet and DeepLabV3 [@andrew] and outperformed DeepLabV3 and Mask R-CNN [@toma],
 although SAR backscatter differs from RGB drone imagery. The closest design to ours is a
 controlled comparison of U-Net, DeepLabV3, and DeepLabV3+ with the same ResNet-34 encoder, a fixed split, three seeds,
 and Wilcoxon tests on agricultural UAV tiles; it found no significant difference between architectures under
-cross-entropy and reported U-Net as the least stable across seeds [@controlled2026].
+cross-entropy, and U-Net was the least stable across seeds when class rebalancing was applied [@controlled2026].
 
 ## 2.3 Class Imbalance and Evaluation Practice
 
@@ -160,10 +160,11 @@ segmentation models has started to report several seeds together with latency [@
 
 Three gaps follow from this review. First, U-Net versus DeepLabV3+ comparisons on FloodNet use different splits,
 class sets, input sizes, and evaluation sets, and none reports multiple seeds or a paired statistical test on the
-official test set. Second, these comparisons change the decoder and the encoder together, so the source of any
-difference is unknown. Third, accuracy is rarely reported together with model cost, although deployment near the
+official test set. Second, most of these comparisons change the decoder and the encoder together, and the one with
+a shared encoder [@ic2sda2025] reports a single run on validation data, so the source of the difference has not been
+tested. Third, accuracy is rarely reported together with model cost, although deployment near the
 sensor is a stated goal. To the best of our knowledge, this is the first FloodNet study to combine a multi-seed
-paired comparison on the official test set, a decoder-versus-encoder decomposition, and an efficiency analysis.
+paired comparison on the official test set, a head-versus-encoder decomposition, and an efficiency analysis.
 
 # 3. METHODOLOGY
 
@@ -185,25 +186,26 @@ head with M2.
 
 All three models were built with the segmentation-models-pytorch library [@smp] on PyTorch [@paszke], with encoders
 initialised from ImageNet weights [@deng2009]. The U-Net decoder has five upsampling stages with channel widths of
-{{C.models.m1_unet_r34.arch_params.decoder_channels|list}} and skip connections at every scale. Both DeepLabV3+ models use
-an output stride of {{C.models.m2_deeplab_r50.arch_params.encoder_output_stride|int}}, a separable ASPP with
-{{C.models.m2_deeplab_r50.arch_params.decoder_channels|int}} channels and dilation rates of
-{{C.models.m2_deeplab_r50.arch_params.decoder_atrous_rates|list}}, which are the library defaults, rather than the rates
-of 6, 12, and 18 used in the original DeepLabV3 for this output stride [@chen2017deeplab], one low-level skip at stride
-4, and a final ×{{C.models.m2_deeplab_r50.arch_params.upsampling|int}} upsampling. To reach this output stride, the last
+{{C.models.m1_unet_r34.arch_params.decoder_channels|list}} and skip connections from the four encoder stages at strides 2 to 16.
+Both DeepLabV3+ models use an output stride of {{C.models.m2_deeplab_r50.arch_params.encoder_output_stride|int}}, a
+separable ASPP with {{C.models.m2_deeplab_r50.arch_params.decoder_channels|int}} channels, one low-level skip at stride
+4, and a final ×{{C.models.m2_deeplab_r50.arch_params.upsampling|int}} upsampling. The ASPP dilation rates are the
+library defaults ({{C.models.m2_deeplab_r50.arch_params.decoder_atrous_rates|list}}) rather than the rates of 6, 12, and
+18 used by DeepLabV3+ at this output stride [@chen2018]. To reach this output stride, the last
 ResNet stage of the DeepLabV3+ models uses dilated convolutions instead of a stride of 2, so M3 starts from the same
 ImageNet weights as M1 but its encoder needs {{E.latency.M3.gflops_encoder|f0}} instead of
 {{E.latency.M1.gflops_encoder|f0}} GFLOPs. The M3 − M1 contrast therefore covers the whole DeepLabV3+ head (output
 stride, separable ASPP, and a single low-level skip) rather than the decoder layers alone. This head is smaller than
 the U-Net decoder (M3 has {{T4.M3.parameters_million|f2}} M parameters in total against {{T4.M1.parameters_million|f2}} M for M1,
-whose encoder weights are identical), so its gain does not come from added capacity. M2 and M3 share all head settings and differ
+whose encoder weights are identical), so its gain does not come from additional parameters, although the contrast includes the
+higher-resolution deep features of the dilated encoder. M2 and M3 share all head settings and differ
 only in the encoder; the ASPP input width follows the encoder. The ASPP rates also interact with the training crop:
 with {{C.base.train.crop_size|f0}} × {{C.base.train.crop_size|f0}} crops the ASPP input during training was only
 {{E.aspp_taps.feature_train_h|int}} × {{E.aspp_taps.feature_train_w|int}}, so every off-centre tap of the
 rate-{{E.aspp_taps.max_rate|int}} branch fell into zero padding, the branch acted as a 1 × 1 convolution, and its
 off-centre weights kept their initial values (correlation with the initialisation, rounded:
-{{E.aspp_zeroed_val.corr_min_all|f3}}). At the evaluation size ({{E.aspp_taps.feature_eval_h|int}} ×
-{{E.aspp_taps.feature_eval_w|int}}) {{E.aspp_taps.eval_rmax|pct0}}% of these taps cover image content.
+{{E.aspp_zeroed_val.corr_min_all|f3}}). At the evaluation size (an ASPP input of {{E.aspp_taps.feature_eval_w|int}} ×
+{{E.aspp_taps.feature_eval_h|int}}), {{E.aspp_taps.eval_rmax|pct0}}% of these taps cover image content.
 
 ## 3.2 Loss Function and Metric Formulation
 
@@ -235,7 +237,8 @@ number of classes. The Dice score per class is 2TP_{c} / (2TP_{c} + FP_{c} + FN_
 
 ## 3.3 Dataset
 
-FloodNet-Supervised v1.0 contains {{E.data.n_total|int}} UAV images with {{C.classes.num_classes|int}} classes,
+FloodNet-Supervised v1.0 [@rahnemoonfar] (https://github.com/BinaLab/FloodNet-Supervised_v1.0) contains
+{{E.data.n_total|int}} UAV images with {{C.classes.num_classes|int}} classes,
 {{E.data.n_main|int}} of {{E.data.main_size|str}} pixels and {{E.data.n_other|int}} of {{E.data.other_size|str}}
 pixels. The official split, which was kept unchanged, has {{T6.n_images.pixel_fraction_train|int}} training,
 {{T6.n_images.pixel_fraction_val|int}} validation, and {{T6.n_images.pixel_fraction_test|int}} test images. Class
@@ -280,7 +283,7 @@ Models were compared per image. For each test image, the mIoU of the image was a
 differences were tested with the two-sided Wilcoxon signed-rank test [@wilcoxon], dropping zero differences. The three
 planned comparisons (M2 − M1, M3 − M1, and M2 − M3) were corrected with the Holm procedure [@holm] at
 α = {{C.base.stats.alpha|f2}}. The effect size is the matched-pairs rank-biserial correlation in {eq:rb}, where W^{+} and
-W^{−} are the rank sums of positive and negative differences [@rainio]. Because scores were averaged over seeds before
+W^{−} are the rank sums of positive and negative differences [@kerby]. Because scores were averaged over seeds before
 testing, the Wilcoxon tests and the image bootstrap treat the trained networks as fixed and generalise over test
 images, not over training runs; seed-to-seed variation is examined separately in Section 4.3.
 
@@ -302,7 +305,7 @@ random {{C.base.train.crop_size|f0}} × {{C.base.train.crop_size|f0}} crops from
 rotations, colour jitter, and Gaussian blur. The optimiser was AdamW [@loshchilov] with a linear warm-up followed by
 cosine annealing, and training stopped after {{C.base.train.max_epochs|int}} epochs or when validation mIoU had not
 improved for {{C.base.train.early_stopping.patience|int}} epochs. Seeds {{C.base.experiment.seeds|list}} were used for
-every model, giving nine runs and a total training time of {{T0.total_train_hours|f1}} hours. Because of the GPU
+every model, giving nine runs and a total training time of {{T0.total_train_hours|f1}} hours. Because of limited GPU
 memory, each batch held {{C.base.train.batch_size|int}} crops without gradient accumulation, and all BatchNorm layers
 were trained with these small-batch statistics.
 
@@ -315,11 +318,11 @@ were trained with these small-batch statistics.
 Table {tab:main} reports the test results. M2 achieved the highest mIoU, {{T1.M2.miou_mean|pct2}} ± {{T1.M2.miou_sd|pct2}}%,
 followed by the M3 control with {{T1.M3.miou_mean|pct2}} ± {{T1.M3.miou_sd|pct2}}% and M1 with
 {{T1.M1.miou_mean|pct2}} ± {{T1.M1.miou_sd|pct2}}%. The same order holds for mDice, pixel accuracy, and mean class
-accuracy, and the standard deviations across seeds are about one point for every model. Test mIoU was
+accuracy, and the standard deviations of mIoU across seeds are about one point for every model. Test mIoU was
 {{X.M1.val_minus_test|pct1}}, {{X.M2.val_minus_test|pct1}}, and {{X.M3.val_minus_test|pct1}} points below the best
 validation mIoU for M1, M2, and M3, respectively, with the same model ranking on both splits. The training curves in
-Fig. {fig:curves} show that all runs reached a plateau: in no run did the best validation mIoU rise by more than
-{{E.convergence.max_gain|pct1}} points over the last {{E.convergence.window|int}} epochs; early stopping ended {{T0.M1.early_stopped|int}},
+Fig. {fig:curves} show that all runs reached a plateau: in every run, the best validation mIoU rose by at most
+{{E.convergence.max_gain|pct2}} points over the last {{E.convergence.window|int}} epochs; early stopping ended {{T0.M1.early_stopped|int}},
 {{T0.M2.early_stopped|int}}, and {{T0.M3.early_stopped|int}} of the three runs of M1, M2, and M3.
 
 @table main: Test results on FloodNet ({{T6.n_images.pixel_fraction_test|int}} images, {{C.classes.num_classes|int}}
@@ -334,12 +337,13 @@ images. M2 improved on M1 by
 mIoU on {{T3.M2-M1.wins_b|int}} of the {{T6.n_images.pixel_fraction_test|int}} test images, against
 {{T3.M2-M1.wins_a|int}} where M1 was better (Holm-adjusted p {{T3.M2-M1.p_holm|p}}, r = {{T3.M2-M1.rank_biserial|f2}}).
 H1, which predicted that DeepLabV3+ with ResNet-50 would match or exceed U-Net with ResNet-34, is therefore supported.
-When seed-to-seed variation is resampled as well (Section 4.3), the CI of M2 − M1 widens to
+When seed-to-seed variation is resampled as well (post hoc, Section 4.3), the CI of M2 − M1 widens to
 {{E.hierarchical.M2-M1.ci_low|spct2}} to {{E.hierarchical.M2-M1.ci_high|spct2}} points but still excludes zero.
 
 @table stats: Paired comparisons on the test images. Δ mIoU and its CI (95% paired bootstrap) refer to the pooled mIoU
 of Table {tab:main}; wins/losses/ties, p (Wilcoxon signed-rank test, Holm correction over three comparisons), and r
-refer to per-image mIoU averaged over seeds; pp = percentage points.
+refer to per-image mIoU averaged over seeds; pp = percentage points. Differences are computed from unrounded values
+and may differ by 0.01 from differences of the rounded entries in Table {tab:main}.
 
 ## 4.2 Per-Class Performance and Confusion
 
@@ -347,8 +351,8 @@ Table {tab:perclass} and Fig. {fig:classiou} break the result down by class. The
 Background ({{T2.Background.M2_minus_M1_diff|spct1}} points), followed by Road Flooded
 ({{T2.Road Flooded.M2_minus_M1_diff|spct1}}) and Water ({{T2.Water.M2_minus_M1_diff|spct1}}). Vehicle improved slightly
 ({{T2.Vehicle.M2_minus_M1_diff|spct1}}), whereas U-Net was slightly better on Pool
-({{T2.Pool.M2_minus_M1_diff|spct1}}). For the large and well-defined classes, Building Flooded, Building Non-Flooded,
-Road Non-Flooded, Tree, and Grass, the three models are within about one point of each other. H3, which expected U-Net
+({{T2.Pool.M2_minus_M1_diff|spct1}}). For the remaining well-defined classes, Building Flooded, Building Non-Flooded,
+Road Non-Flooded, Tree, and Grass, the three models are within two points of each other. H3, which expected U-Net
 to be better on small objects because of its multi-scale skip connections, is therefore only partly supported: the
 advantage appears for Pool but not for Vehicle, and both differences are small. With the encoder held constant
 (M3 − M1), Pool again favours U-Net ({{T2.Pool.M3_minus_M1_diff|spct1}} points, 95% CI
@@ -376,7 +380,7 @@ hardest classes, H4 is partly supported: Building Flooded was not among the hard
 @fig confusion G4 full: Row-normalised test confusion matrices for M1, M2, and M3 (pixel counts summed over the three
 seeds).
 
-## 4.3 Decoder Versus Encoder
+## 4.3 DeepLabV3+ Head Versus Encoder Depth
 
 The control model separates the two components of the main gap (Table {tab:stats}). Replacing the U-Net decoder with
 the DeepLabV3+ head while keeping ResNet-34 (M3 − M1) raised mIoU by {{T3.M3-M1.miou_diff|spct2}} points (95% CI
@@ -384,8 +388,9 @@ the DeepLabV3+ head while keeping ResNet-34 (M3 − M1) raised mIoU by {{T3.M3-M
 ResNet-50 under the same DeepLabV3+ head (M2 − M3) added {{T3.M2-M3.miou_diff|spct2}} points (95% CI
 {{T3.M2-M3.ci_low|spct2}} to {{T3.M2-M3.ci_high|spct2}}; r = {{T3.M2-M3.rank_biserial|f2}}). Over test images both
 effects are significant after Holm correction; along this path the head accounts for about {{X.decoder_share|pct0}}%
-of the total gap (image bootstrap 95% CI {{E.hierarchical.decoder_share_image_only.ci_low|pct0}}% to
-{{E.hierarchical.decoder_share_image_only.ci_high|pct0}}%) and the encoder for about {{X.encoder_share|pct0}}%. H2,
+of the total gap (95% CI {{E.hierarchical.decoder_share_image_only.ci_low|pct0}}% to
+{{E.hierarchical.decoder_share_image_only.ci_high|pct0}}% over test images; {{E.hierarchical.decoder_share.ci_low|pct0}}% to
+{{E.hierarchical.decoder_share.ci_high|pct0}}% when seeds are also resampled) and the encoder for about {{X.encoder_share|pct0}}%. H2,
 which stated that the decoder difference would be smaller than the full M1–M2 difference, is supported under its
 pre-specified rule; because the head effect is positive, however, H2 is equivalent to a positive encoder effect and
 adds no information beyond the M2 − M3 comparison.
@@ -396,7 +401,7 @@ clearly positive (95% CI {{E.hierarchical.M3-M1.ci_low|spct2}} to {{E.hierarchic
 the encoder effect does not ({{E.hierarchical.M2-M3.ci_low|spct2}} to {{E.hierarchical.M2-M3.ci_high|spct2}}), so with
 three seeds the encoder gain cannot be separated from training variability. Second, the per-image head advantage
 depends on the per-image class rule. When per-image mIoU is restricted to the classes present in the ground truth,
-M2 − M1 and M2 − M3 remain significant (Holm-adjusted p {{E.gt_only.tests.M2-M1.p_holm|p}} or lower), but M3 − M1 does not (p {{E.gt_only.tests.M3-M1.p_holm|p}}). M1 predicted at least
+M2 − M1 and M2 − M3 remain significant (both Holm-adjusted p {{E.gt_only.tests.M2-M1.p_holm|p}}), but M3 − M1 does not (p {{E.gt_only.tests.M3-M1.p_holm|p}}). M1 predicted at least
 one class absent from the image in {{E.gt_only.images_with_spurious_class.M1|f0}} test images on average, against
 {{E.gt_only.images_with_spurious_class.M3|f0}} for M3, so on a typical image the head helps mainly by avoiding such
 spurious classes.
@@ -406,7 +411,7 @@ Third, removing the noisy Background class leaves nine classes. Over the remaini
 {{X.diff9.M2-M1|pct2}} points (95% CI {{E.no_bg.pooled.M2-M1.ci_low|spct2}} to {{E.no_bg.pooled.M2-M1.ci_high|spct2}})
 and the head effect from {{T3.M3-M1.miou_diff|pct2}} to {{X.diff9.M3-M1|pct2}} points (CI
 {{E.no_bg.pooled.M3-M1.ci_low|spct2}} to {{E.no_bg.pooled.M3-M1.ci_high|spct2}}). All three per-image comparisons
-remain significant without Background (Holm-adjusted p {{E.no_bg.tests.M2-M3.p_holm|p}} or lower). DeepLabV3+
+remain significant without Background (all Holm-adjusted p {{E.no_bg.tests.M2-M3.p_holm|p}}). DeepLabV3+
 therefore remains better without Background, mainly through Water (head effect {{T2.Water.M3_minus_M1_diff|spct1}}
 points, 95% CI {{T2.Water.M3_minus_M1_ci_low|spct1}} to {{T2.Water.M3_minus_M1_ci_high|spct1}}) and, less certainly,
 Road Flooded ({{T2.Road Flooded.M3_minus_M1_diff|spct1}}, CI {{T2.Road Flooded.M3_minus_M1_ci_low|spct1}} to
@@ -438,11 +443,11 @@ Fastest model highlighted.
 
 ## 4.5 Exploratory Sensitivity Analyses
 
-Three further checks, also performed after the test results were seen and selecting nothing, address the data and
+Three further checks, also performed after the test results were seen and not used to select any model or setting, address the data and
 the configuration. Near-duplicates: excluding the {{E.leakage.thresholds.t1.n_removed|int}}
 ({{E.leakage.thresholds.t2.n_removed|int}}) test images with a training near-duplicate kept M2 − M1 at
 {{E.leakage.thresholds.t1.pooled.M2-M1.diff|spct2}} ({{E.leakage.thresholds.t2.pooled.M2-M1.diff|spct2}}) points with
-r = {{E.leakage.thresholds.t1.tests.M2-M1.rank_biserial|f2}}, and all three Holm-corrected comparisons remained
+r = {{E.leakage.thresholds.t1.tests.M2-M1.rank_biserial|f2}} ({{E.leakage.thresholds.t2.tests.M2-M1.rank_biserial|f2}}), and all three Holm-corrected comparisons remained
 significant. Test images with a frame-adjacent training image did not score higher: their mean per-image mIoU was
 lower than that of the other images for every model (M2: {{E.leakage.mean_image_miou_adjacent.M2|pct1}}% versus
 {{E.leakage.mean_image_miou_not_adjacent.M2|pct1}}%). On the {{E.leakage.not_adjacent.n_kept|int}} test images without
@@ -462,7 +467,8 @@ Inactive ASPP branch: setting the untrained off-centre taps of the largest-rate 
 in training, raised validation mIoU by {{E.aspp_zeroed_val.M2.gain_min|pct2}} to {{E.aspp_zeroed_val.M2.gain_max|pct2}}
 points for M2 and by {{E.aspp_zeroed_val.M3.gain_min|pct2}} to {{E.aspp_zeroed_val.M3.gain_max|pct2}} points for M3. The
 configuration therefore slightly penalises DeepLabV3+, which makes the head effect conservative, and penalises M3 a
-little more than M2, which may inflate the encoder effect by a few tenths of a point.
+little more than M2, which may inflate the encoder effect by about {{E.aspp_zeroed_val.encoder_bias|pct1}} points (estimated on
+validation data).
 
 ## 4.6 Qualitative Results and Failure Cases
 
@@ -476,22 +482,25 @@ and one image labelled almost entirely as Water although part of it is lawn, whe
 also predicted as Background. Several of these errors are annotation problems rather than model errors, in line with
 reports that pixel-level remote-sensing labels are inevitably noisy at class boundaries [@noisyann2025].
 
-@fig examples G6 full: Example test predictions (seed 42) of M1, M2, and M3 with the per-image mIoU.
+@fig examples G6 full: Example test predictions (seed 42) of M1, M2, and M3 with the per-image mIoU. Images and labels
+from FloodNet [@rahnemoonfar].
 
-@fig failures G8_M2 full: The five test images with the lowest mIoU for M2 (seed 42), with the per-image mIoU and its
+@fig failures G8_M2 full: The five test images (from FloodNet [@rahnemoonfar]) with the lowest mIoU for M2 (seed 42),
+with the per-image mIoU and its
 mean over seeds.
 
 ## 4.7 Discussion and Comparison with the Literature
 
 Table {tab:literature} places the results next to published FloodNet numbers. Direct comparison is not possible: the
 studies use nine or ten classes, their own or the official split, validation or test images, and input sizes from
-224 × 224 to 713 × 713 pixels, and all report a single run. Our ten-class scores on the official test set at
+224 × 224 to 713 × 713 pixels, and none of those whose full text we read reports more than one run. Our ten-class scores on the official test set at
 {{C.base.preprocess.cache_width|f0}} × {{C.base.preprocess.cache_height|f0}} pixels are lower than several reported
-validation scores, but they are measured on the harder, held-out set with the noisy Background class included. Our
-U-Net and DeepLabV3+ results differ by far less than in the single-run comparisons, in which the U-Net baselines were
-lower by about eight [@khan] or thirty [@ic2sda2025] points, which suggests that part of the large gaps in earlier
-studies comes from protocol differences and run-to-run variation rather than from the architectures themselves
-[@akesson].
+validation scores, but they are measured on the harder, held-out set with the noisy Background class included. On
+matched class sets, our gaps ({{X.diff9.M2-M1|pct2}} points for the nine classes of [@khan] and
+{{T3.M2-M1.miou_diff|pct2}} points for the ten classes of [@ic2sda2025]) are much smaller than the U-Net deficits of
+about eight and thirty points in those single-run comparisons. With a seed-to-seed standard deviation of about one
+point, run-to-run variation can explain only a small part of such gaps [@akesson]; differences in input size, split,
+class set, and training protocol are more plausible explanations, but they were not tested here.
 
 @table literature: Published FloodNet segmentation results and this study. Numbers are not directly comparable because
 classes, splits, evaluation sets, and input sizes differ; the nine-class rows of this study exclude Background
@@ -503,8 +512,8 @@ seeds, and Wilcoxon tests, but the present study tests {{T6.n_images.pixel_fract
 rather than a small set of tiles, and post-flood scenes contain large water bodies with ambiguous boundaries, where the
 DeepLabV3+ head (ASPP with image-level pooling and the low-level skip) appears to help; because the largest atrous
 branch was inactive during training, the gain cannot be attributed to the full multi-scale pyramid. The per-class results support this interpretation, because the gains
-concentrate on Water, Road Flooded, and the water-like part of Background, whereas small objects did not benefit from
-either architecture. The findings agree with reports that DeepLabV3+ performs well on water segmentation with a fixed
+concentrate on Water, Road Flooded, and Background, whereas the differences on small objects were small and went in
+opposite directions (Vehicle favoured DeepLabV3+ ResNet-50 and Pool favoured U-Net). The findings agree with reports that DeepLabV3+ performs well on water segmentation with a fixed
 encoder [@mahmoudnia] and that a ResNet-50 backbone is a strong choice for UAS flood delineation [@nhres2025], while the
 small encoder effect matches the modest differences reported between architectures in inundation mapping [@kaushik].
 
@@ -518,7 +527,8 @@ spread. The official labels contain noise, especially in Background, and were ne
 official split is frame-level, so test images are not spatially independent of the training images, and absolute
 mIoU values should be read as within-event estimates. Models were trained and evaluated at
 {{C.base.preprocess.cache_width|f0}} × {{C.base.preprocess.cache_height|f0}} pixels, latency was measured on a single
-laptop GPU, and the analysis without Background and the sensitivity checks are post hoc. Finally, the results cover a single flood event, and cross-domain generalisation remains an
+laptop GPU, and the analysis without Background and the sensitivity checks are post hoc; on the test images without a
+frame-adjacent training image, the pooled M2 − M1 gap was smaller and its CI included zero. Finally, the results cover a single flood event, and cross-domain generalisation remains an
 open problem [@aifloodsense2026].
 
 # 5. CONCLUSION
@@ -529,19 +539,23 @@ model, a single use of the test set, and paired per-image statistics. DeepLabV3+
 {{T1.M2.miou_mean|pct2}}% test mIoU against {{T1.M1.miou_mean|pct2}}% for U-Net, a significant gain of
 {{T3.M2-M1.miou_diff|pct2}} points. Along the path through a DeepLabV3+ ResNet-34 control, about {{X.decoder_share|pct0}}%
 of the gain came from the DeepLabV3+ head and about {{X.encoder_share|pct0}}% from the deeper encoder, an encoder effect
-that three seeds could not separate from training variability, and more than half of the headline gain is tied to
-the noisily labelled Background class.
+that, in a post hoc analysis, three seeds could not separate from training variability; post hoc analyses also showed
+that more than half of the headline gain is tied to the noisily labelled Background class.
 
-For practitioners, the DeepLabV3+ head is the more valuable choice, and the ResNet-34 variant gives almost the same
+For practitioners working with FloodNet-like imagery, the DeepLabV3+ head is the more valuable choice under this
+protocol, and the ResNet-34 variant gives almost the same
 accuracy as ResNet-50 at the lowest GPU latency of the three models. Vehicles and pools remained difficult for every
 model, which points to small-object handling and cleaner labels as the main levers for further improvement. Future
 work should complete the 2 × 2 design with more seeds, test more architectures and losses under the same protocol,
-evaluate on other flood events, and measure latency on embedded UAV hardware, as done for lightweight models on Jetson
-devices [@edgebench2026].
+evaluate on other flood events, and measure latency on embedded UAV hardware, as done for lightweight crop-and-weed segmentation
+models on an NVIDIA Jetson Orin Nano [@edgebench2026].
 
 #! ACKNOWLEDGMENT
 
-The authors thank the creators of the FloodNet dataset for making the images and annotations publicly available.
+The authors thank the creators of the FloodNet dataset for making the images and annotations publicly available. This
+research received no external funding. The authors used Claude Code (Anthropic), a generative AI coding assistant, to
+write and debug the training and analysis code, to draft and edit the manuscript, and to check reference metadata. The
+authors reviewed and verified all code, results, and text and take full responsibility for the content.
 
 #! CONFLICTS OF INTEREST
 
@@ -549,9 +563,10 @@ The authors declare no conflicts of interest.
 
 #! DATA AVAILABILITY STATEMENT
 
-The FloodNet-Supervised v1.0 dataset is available from its original providers. The code, configuration files,
-per-run results, and the scripts that generate every table and figure in this paper will be made publicly available
-on GitHub upon publication; the repository history also documents when the hypotheses (commit 585d596) and the
-decision rules (commit e3c0fd1) were fixed.
+The FloodNet-Supervised v1.0 dataset [@rahnemoonfar] is available at
+https://github.com/BinaLab/FloodNet-Supervised_v1.0. The code, configuration files, per-run results, and the scripts
+that generate every table and figure in this paper are available from the corresponding author on request during
+review and will be made publicly available on GitHub upon publication. The repository history, including the commits
+that fixed the hypotheses (585d596) and the decision rules (e3c0fd1), can be shared with reviewers on request.
 
 #! REFERENCES

@@ -4,10 +4,10 @@
 
 | Aturan | Nilai | Lulus |
 |---|---|---|
-| Jumlah entri ≥ 50 | 72 | ya |
-| Artikel jurnal ≥ 70% | 60/72 = 83% | ya |
-| Jurnal 2023–2026 ≥ 70% (dari semua entri) | 53/72 = 74% | ya |
-| Sitasi diri ≤ 15% | 0/72 = 0% (daftar nama penulis kosong) | ya |
+| Jumlah entri ≥ 50 | 73 | ya |
+| Artikel jurnal ≥ 70% | 61/73 = 84% | ya |
+| Jurnal 2023–2026 ≥ 70% (dari semua entri) | 53/73 = 73% | ya |
+| Sitasi diri ≤ 15% | 0/73 = 0% (daftar nama penulis kosong) | ya |
 
 ## Masalah
 
@@ -58,7 +58,7 @@
 | 39 | toma | journal-article | 2024 | 2.1 | ML dan DL (U-Net, DeepLabV3, Mask R-CNN) untuk deteksi banjir Sentinel-1 di lima lokasi | abstrak |
 | 40 | azad2024 | journal-article | 2024 | 2.2 | Tinjauan varian U-Net; U-Net arsitektur segmentasi paling luas dipakai berkat desain modular | abstrak |
 | 41 | chen2017deeplab | journal-article | 2018 | 2.2 | Konvolusi atrous dan ASPP untuk menangkap objek dan konteks multi-skala | abstrak |
-| 42 | chen2018 | book-chapter | 2018 | 2.2 | DeepLabV3+: ASPP + decoder ringan dengan konvolusi separable | metadata (karya metode baku; isi metode diketahui umum) |
+| 42 | chen2018 | proceedings-article (manual) | 2018 | 2.2 | DeepLabV3+: ASPP + decoder ringan dengan konvolusi separable | metadata (karya metode baku; isi metode diketahui umum) |
 | 43 | chenm | journal-article | 2025 | 2.2 | Transfer learning hierarkis dengan transformer vs CNN untuk segmentasi tutupan lahan | abstrak |
 | 44 | glia2025 | journal-article | 2025 | 2.2 | UNet-ResNet18 dengan attention global-lokal untuk segmentasi UAV real-time (72,4 fps) | abstrak |
 | 45 | he2016 | proceedings-article | 2016 | 2.2 | ResNet: pembelajaran residual memudahkan pelatihan jaringan dalam (encoder ResNet-34/50) | abstrak |
@@ -67,7 +67,7 @@
 | 48 | mambauav2024 | journal-article | 2024 | 2.2 | Ketimpangan kelas, objek kecil, dan batas rumit menyulitkan segmentasi UAV; Mamba-UAV-SegNet real-time | abstrak |
 | 49 | ovssuav2025 | journal-article | 2025 | 2.2 | Segmentasi UAV resolusi tinggi: downsampling/cropping mengorbankan detail atau konteks global | abstrak |
 | 50 | ricecomp2023 | journal-article | 2023 | 2.2 | Perbandingan jaringan segmentasi CNN vs Vision Transformer untuk identifikasi padi Sentinel-2 | abstrak |
-| 51 | ronneberger | book-chapter | 2015 | 2.2 | Arsitektur U-Net: encoder-decoder dengan skip connection | metadata (karya metode baku; isi metode diketahui umum) |
+| 51 | ronneberger | proceedings-article (manual) | 2015 | 2.2 | Arsitektur U-Net: encoder-decoder dengan skip connection | metadata (karya metode baku; isi metode diketahui umum) |
 | 52 | uavseg2025 | journal-article | 2025 | 2.2 | Objek di citra UAV punya skala beragam; penggabungan fitur rendah-tinggi tanpa olahan menurunkan presisi | abstrak |
 | 53 | unetensemble2024 | journal-article | 2024 | 2.2 | Ensemble U-Net dengan tiga backbone berbeda untuk segmentasi penginderaan jauh termasuk data UAV | abstrak |
 | 54 | wangyan | journal-article | 2024 | 2.2 | MST-DeepLabv3+: DeepLabv3+ dengan backbone ringan dan attention untuk citra penginderaan jauh resolusi tinggi | abstrak |
@@ -85,10 +85,11 @@
 | 66 | loshchilov | proceedings-article (manual) | 2019 | 3 | Optimizer AdamW (weight decay terpisah) | metadata (karya metode baku; isi metode diketahui umum) |
 | 67 | paszke | proceedings-article (manual) | 2019 | 3 | PyTorch | metadata (karya metode baku; isi metode diketahui umum) |
 | 68 | smp | software (manual) | 2019 | 3 | Pustaka segmentation_models_pytorch (implementasi U-Net/DeepLabV3+) | metadata (karya metode baku; isi metode diketahui umum) |
-| 69 | wilcoxon | journal-article | 1945 | 3 | Uji peringkat bertanda Wilcoxon untuk perbandingan berpasangan | metadata (karya metode baku; isi metode diketahui umum) |
-| 70 | edgebench2026 | journal-article | 2026 | 4 | Benchmark segmentasi ringan di Jetson dengan 3 seed dan latensi FP32/FP16; contoh pelaporan akurasi-efisiensi | abstrak |
-| 71 | noisyann2025 | journal-article | 2025 | 4 | Anotasi piksel penginderaan jauh mahal dan pasti mengandung derau, terutama di batas antarkelas | abstrak |
-| 72 | controlled2026 | journal-article | 2026 | 2.2 | Perbandingan terkendali U-Net, DeepLabV3, DeepLabV3+ dengan encoder ResNet-34 yang sama, split tetap, 3 seed, uji Wilcoxon pada 372 tile UAV RGB pertanian Vietnam (6 kelas); di CE ketiganya setara (mIoU 0,706/0,708/0,712, semua p > 0,23); galat utama kelas minoritas terserap ke Vegetation (kelas mayoritas 55%); pembobotan kelas & focal loss menaikkan recall tetapi tidak mIoU; U-Net paling tidak stabil antar-seed saat rebalancing | abstrak (disalin penulis; teks lengkap tertutup) |
+| 69 | kerby | journal-article | 2014 | 3 | Rumus korelasi rank-biserial berpasangan r = (W+ − W−) / (W+ + W−) dari jumlah peringkat Wilcoxon | metadata (karya metode baku; rumus diketahui umum) |
+| 70 | wilcoxon | journal-article (manual) | 1945 | 3 | Uji peringkat bertanda Wilcoxon untuk perbandingan berpasangan | metadata (karya metode baku; isi metode diketahui umum) |
+| 71 | edgebench2026 | journal-article | 2026 | 4 | Benchmark segmentasi ringan di Jetson dengan 3 seed dan latensi FP32/FP16; contoh pelaporan akurasi-efisiensi | abstrak |
+| 72 | noisyann2025 | journal-article | 2025 | 4 | Anotasi piksel penginderaan jauh mahal dan pasti mengandung derau, terutama di batas antarkelas | abstrak |
+| 73 | controlled2026 | journal-article | 2026 | 2.2 | Perbandingan terkendali U-Net, DeepLabV3, DeepLabV3+ dengan encoder ResNet-34 yang sama, split tetap, 3 seed, uji Wilcoxon pada 372 tile UAV RGB pertanian Vietnam (6 kelas); di CE ketiganya setara (mIoU 0,706/0,708/0,712, semua p > 0,23); galat utama kelas minoritas terserap ke Vegetation (kelas mayoritas 55%); pembobotan kelas & focal loss menaikkan recall tetapi tidak mIoU; U-Net paling tidak stabil antar-seed saat rebalancing | abstrak (disalin penulis; teks lengkap tertutup) |
 
 ## Format IEEE (urutan daftar, bukan urutan sitasi)
 
@@ -133,7 +134,7 @@
 [39] A. Toma, I. Șandric, and B.-A. Mihai, “Flooded area detection and mapping from Sentinel-1 imagery. Complementary approaches and comparative performance evaluation,” _European Journal of Remote Sensing_, vol. 57, no. 1, art. no. 2414004, Dec. 2024, doi: 10.1080/22797254.2024.2414004.  
 [40] R. Azad et al., “Medical Image Segmentation Review: The Success of U-Net,” _IEEE Transactions on Pattern Analysis and Machine Intelligence_, vol. 46, no. 12, pp. 10076–10095, Dec. 2024, doi: 10.1109/tpami.2024.3435571.  
 [41] L.-C. Chen, G. Papandreou, I. Kokkinos, K. Murphy, and A. L. Yuille, “DeepLab: Semantic Image Segmentation with Deep Convolutional Nets, Atrous Convolution, and Fully Connected CRFs,” _IEEE Transactions on Pattern Analysis and Machine Intelligence_, vol. 40, no. 4, pp. 834–848, Apr. 2018, doi: 10.1109/tpami.2017.2699184.  
-[42] L.-C. Chen, Y. Zhu, G. Papandreou, F. Schroff, and H. Adam, “Encoder-Decoder with Atrous Separable Convolution for Semantic Image Segmentation,” _Lecture Notes in Computer Science_, 2018, pp. 833–851, doi: 10.1007/978-3-030-01234-2_49.  
+[42] L.-C. Chen, Y. Zhu, G. Papandreou, F. Schroff, and H. Adam, “Encoder-decoder with atrous separable convolution for semantic image segmentation,” in _Proc. European Conference on Computer Vision (ECCV)_, Munich, Germany, 2018, pp. 833–851, doi: 10.1007/978-3-030-01234-2_49.  
 [43] M. Chen and L. Li, “Hierarchical Transfer Learning with Transformers to Improve Semantic Segmentation in Remote Sensing Land Use,” _Remote Sensing_, vol. 17, no. 2, art. no. 290, Jan. 2025, doi: 10.3390/rs17020290.  
 [44] Z. Zhang and G. Li, “UAV Imagery Real-Time Semantic Segmentation with Global–Local Information Attention,” _Sensors_, vol. 25, no. 6, art. no. 1786, Mar. 2025, doi: 10.3390/s25061786.  
 [45] K. He, X. Zhang, S. Ren, and J. Sun, “Deep Residual Learning for Image Recognition,” in _Proc. 2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)_, 2016, pp. 770–778, doi: 10.1109/cvpr.2016.90.  
@@ -142,7 +143,7 @@
 [48] L. Huang, J. Tan, and Z. Chen, “Mamba-UAV-SegNet: A Multi-Scale Adaptive Feature Fusion Network for Real-Time Semantic Segmentation of UAV Aerial Imagery,” _Drones_, vol. 8, no. 11, art. no. 671, Nov. 2024, doi: 10.3390/drones8110671.  
 [49] Z. Chen, Y. Xie, and Y. Wei, “Toward High-Resolution UAV Imagery Open-Vocabulary Semantic Segmentation,” _Drones_, vol. 9, no. 7, art. no. 470, Jul. 2025, doi: 10.3390/drones9070470.  
 [50] H. Xu, J. Song, and Y. Zhu, “Evaluation and Comparison of Semantic Segmentation Networks for Rice Identification Based on Sentinel-2 Imagery,” _Remote Sensing_, vol. 15, no. 6, art. no. 1499, Mar. 2023, doi: 10.3390/rs15061499.  
-[51] O. Ronneberger, P. Fischer, and T. Brox, “U-Net: Convolutional Networks for Biomedical Image Segmentation,” _Lecture Notes in Computer Science_, 2015, pp. 234–241, doi: 10.1007/978-3-319-24574-4_28.  
+[51] O. Ronneberger, P. Fischer, and T. Brox, “U-Net: Convolutional networks for biomedical image segmentation,” in _Proc. Medical Image Computing and Computer-Assisted Intervention (MICCAI)_, Munich, Germany, 2015, pp. 234–241, doi: 10.1007/978-3-319-24574-4_28.  
 [52] Z. Wang, Z.-H. You, N. Xu, C. Zhang, and D.-S. Huang, “UAVSeg: Dual-Encoder Cross-Scale Attention Network for UAV Images’ Semantic Segmentation,” _IEEE Transactions on Geoscience and Remote Sensing_, vol. 63, pp. 1–17, 2025, doi: 10.1109/tgrs.2024.3502401.  
 [53] I. Dimitrovski, V. Spasev, S. Loshkovska, and I. Kitanovski, “U-Net Ensemble for Enhanced Semantic Segmentation in Remote Sensing Imagery,” _Remote Sensing_, vol. 16, no. 12, art. no. 2077, Jun. 2024, doi: 10.3390/rs16122077.  
 [54] Y. Wang, L. Yang, X. Liu, and P. Yan, “An improved semantic segmentation algorithm for high-resolution remote sensing images based on DeepLabv3+,” _Scientific Reports_, vol. 14, no. 1, art. no. 9716, Apr. 2024, doi: 10.1038/s41598-024-60375-1.  
@@ -159,8 +160,9 @@
 [65] S. Holm, “A simple sequentially rejective multiple test procedure,” _Scandinavian Journal of Statistics_, vol. 6, no. 2, pp. 65–70, 1979. [Online]. Available: https://www.jstor.org/stable/4615733.  
 [66] I. Loshchilov and F. Hutter, “Decoupled weight decay regularization,” in _Proc. International Conference on Learning Representations (ICLR)_, New Orleans, LA, USA, 2019, doi: 10.48550/arXiv.1711.05101.  
 [67] A. Paszke et al., “PyTorch: An imperative style, high-performance deep learning library,” in _Proc. Advances in Neural Information Processing Systems (NeurIPS)_, vol. 32, Vancouver, Canada, 2019, pp. 8024–8035, doi: 10.48550/arXiv.1912.01703.  
-[68] P. Iakubovskii, _Segmentation Models Pytorch_. GitHub. [Online]. Available: https://github.com/qubvel-org/segmentation_models.pytorch (accessed Dec. 10, 2026).  
-[69] F. Wilcoxon, “Individual Comparisons by Ranking Methods,” _Biometrics Bulletin_, vol. 1, no. 6, art. no. 80, Dec. 1945, doi: 10.2307/3001968.  
-[70] V. Spasev, I. Dimitrovski, I. Kitanovski, and P. Lameski, “Benchmarking Lightweight Semantic Segmentation for Crop and Weed Perception in Real Time on Embedded Edge Hardware,” _AgriEngineering_, vol. 8, no. 12, art. no. 538, Dec. 2026, doi: 10.3390/agriengineering8120538.  
-[71] Y. Sun, D. Liang, S.-Y. Li, S. Chen, and S.-J. Huang, “Handling Noisy Annotation for Remote Sensing Semantic Segmentation via Boundary-Aware Knowledge Distillation,” _IEEE Transactions on Geoscience and Remote Sensing_, vol. 63, pp. 1–20, 2025, doi: 10.1109/tgrs.2025.3562073.  
-[72] M. H. Tieu, S. Kumar, A. Kumar, and K. Kothari, “A controlled comparison of U-Net, DeepLabV3 and DeepLabV3 + for multi-class semantic segmentation of high-resolution UAV RGB imagery,” _Applied Geomatics_, vol. 18, no. 4, art. no. 175, Dec. 2026, doi: 10.1007/s12518-026-00828-6.  
+[68] P. Iakubovskii, _Segmentation Models PyTorch_, version 0.6.0. GitHub. [Online]. Available: https://github.com/qubvel-org/segmentation_models.pytorch (accessed Dec. 10, 2026).  
+[69] D. S. Kerby, “The Simple Difference Formula: An Approach to Teaching Nonparametric Correlation,” _Comprehensive Psychology_, vol. 3, art. no. 11.IT.3.1, Jan. 2014, doi: 10.2466/11.it.3.1.  
+[70] F. Wilcoxon, “Individual comparisons by ranking methods,” _Biometrics Bulletin_, vol. 1, no. 6, pp. 80–83, Dec. 1945, doi: 10.2307/3001968.  
+[71] V. Spasev, I. Dimitrovski, I. Kitanovski, and P. Lameski, “Benchmarking Lightweight Semantic Segmentation for Crop and Weed Perception in Real Time on Embedded Edge Hardware,” _AgriEngineering_, vol. 8, no. 12, art. no. 538, Dec. 2026, doi: 10.3390/agriengineering8120538.  
+[72] Y. Sun, D. Liang, S.-Y. Li, S. Chen, and S.-J. Huang, “Handling Noisy Annotation for Remote Sensing Semantic Segmentation via Boundary-Aware Knowledge Distillation,” _IEEE Transactions on Geoscience and Remote Sensing_, vol. 63, pp. 1–20, 2025, doi: 10.1109/tgrs.2025.3562073.  
+[73] M. H. Tieu, S. Kumar, A. Kumar, and K. Kothari, “A controlled comparison of U-Net, DeepLabV3 and DeepLabV3 + for multi-class semantic segmentation of high-resolution UAV RGB imagery,” _Applied Geomatics_, vol. 18, no. 4, art. no. 175, Dec. 2026, doi: 10.1007/s12518-026-00828-6.  

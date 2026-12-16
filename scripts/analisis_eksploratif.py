@@ -48,6 +48,10 @@ def derive(out: dict[str, Any]) -> None:
     corrs = [v for k, v in asp.items() if k.endswith(".corr_min")]
     if corrs:
         asp["corr_min_all"] = min(corrs)
+    ids = sorted({k.split(".")[0] for k in asp if k.endswith(".gain_mean")})
+    if ids == ["M2", "M3"]:
+        # M3 lebih dirugikan daripada M2 -> efek encoder (M2 - M3) bisa terlalu besar sebesar selisih ini
+        asp["encoder_bias"] = asp["M3.gain_mean"] - asp["M2.gain_mean"]
 
 
 def main() -> int:

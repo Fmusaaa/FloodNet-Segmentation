@@ -73,3 +73,23 @@ def test_exploratory_output_is_json_serialisable_when_present() -> None:
         pytest.skip("analisis eksploratif belum dijalankan")
     out = json.loads(path.read_text(encoding="utf-8"))
     assert {"hierarchical", "gt_only", "no_bg", "leakage", "aspp_taps", "data", "convergence"} <= set(out)
+
+
+def test_fmt_uses_typographic_minus() -> None:
+    from floodnet_seg.paper.facts import fmt
+    assert fmt(-0.0056, "spct2", "en") == "−0.56"
+    assert fmt(-0.0056, "spct2", "id") == "−0,56"
+    assert fmt(0.0463, "spct2", "en") == "+4.63"
+    assert fmt(-1.5, "f1", "en") == "−1.5"
+
+
+def test_clean_cpu_name() -> None:
+    from floodnet_seg.paper.tables import _clean_cpu
+    assert _clean_cpu("13th Gen Intel(R) Core(TM) i7-13650HX") == "Intel Core i7-13650HX"
+    assert _clean_cpu("AMD Ryzen 7 5800H") == "AMD Ryzen 7 5800H"
+
+
+def test_paper_figure_limits_in_config() -> None:
+    rules = yaml.safe_load((DEFAULT_CONFIG_DIR / "paper.yaml").read_text(encoding="utf-8"))["manuscript"]
+    assert rules["figure_render_dpi"] >= rules["figure_dpi"]
+    assert 0 < rules["figure_max_height_mm"] < 257          # bidang teks A4 dengan margin 20 mm

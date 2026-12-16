@@ -95,7 +95,7 @@ def write_docx(ms: Manuscript, tables: dict, figures: dict[str, Path], records: 
             d.paragraph("EquationNumber-AICT", f"({b.number})")
         elif b.kind == "figure":
             width = rules["figure_width_mm"] if b.width == "full" else rules["figure_half_width_mm"]
-            d.figure(figures[b.source], width)
+            d.figure(figures[b.source], width, rules["figure_max_height_mm"])
             d.caption("FigureCaption-AICT", f"{lab['fig']} {b.number}. ", b.runs)
         elif b.kind == "table":
             d.caption("TableCaption-AICT", f"{lab['tab']} {b.number}. ", b.runs)
@@ -126,14 +126,14 @@ def main() -> int:
     local_authors = load_local_authors(ROOT / rules["authors_local"])
 
     fig_dir = out_dir / "figures"
-    pcfg = with_dpi(cfg, rules["figure_dpi"])
+    pcfg = with_dpi(cfg, rules["figure_render_dpi"])
     results = collect_results(pcfg)
     ta = analyze_test(pcfg, results)
     add_analysis_facts(facts, ta)
     figures = existing_figures(fig_dir) if args.reuse_figures else {}
     if not figures.get("G1"):
         print("Membuat gambar paper (bahasa Inggris)...")
-        figures = build_paper_figures(pcfg, fig_dir, rules["figure_dpi"], results, ta)
+        figures = build_paper_figures(pcfg, fig_dir, rules["figure_render_dpi"], results, ta)
 
     report_md = ["# Cek Naskah (dibangun otomatis oleh `scripts/build_paper.py`, jangan diedit manual)", ""]
     all_ok = True

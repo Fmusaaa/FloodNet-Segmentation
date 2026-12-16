@@ -154,6 +154,11 @@ def _decimal(text: str, lang: str) -> str:
     return text.replace(",", "\u0000").replace(".", ",").replace("\u0000", ".")
 
 
+def _minus(text: str) -> str:
+    """Tanda minus tipografis (U+2212) untuk bilangan negatif, sama dengan "M2 − M1" di teks."""
+    return "\u2212" + text[1:] if text.startswith("-") else text
+
+
 def fmt(value: Any, spec: str, lang: str) -> str:
     """Format satu nilai. ``spec``: f0–f4, pct0–pct2 (×100), spct1/spct2 (bertanda), x2 (rasio "1.09×"),
     int (pemisah ribuan), p (nilai p), sci (1.2 × 10^-5), str, list ("a, b, c")."""
@@ -165,15 +170,15 @@ def fmt(value: Any, spec: str, lang: str) -> str:
     if math.isnan(x):
         return "–"
     if spec == "int":
-        return _decimal(f"{int(round(x)):,}", lang)
+        return _minus(_decimal(f"{int(round(x)):,}", lang))
     if spec.startswith("pct"):
-        return _decimal(f"{100 * x:.{int(spec[3:])}f}", lang)
+        return _minus(_decimal(f"{100 * x:.{int(spec[3:])}f}", lang))
     if spec.startswith("spct"):
-        return _decimal(f"{100 * x:+.{int(spec[4:])}f}", lang)
+        return _minus(_decimal(f"{100 * x:+.{int(spec[4:])}f}", lang))
     if spec.startswith("sf"):
-        return _decimal(f"{x:+.{int(spec[2:])}f}", lang)
+        return _minus(_decimal(f"{x:+.{int(spec[2:])}f}", lang))
     if spec.startswith("f"):
-        return _decimal(f"{x:.{int(spec[1:])}f}", lang)
+        return _minus(_decimal(f"{x:.{int(spec[1:])}f}", lang))
     if spec == "x2":
         return _decimal(f"{x:.2f}", lang) + "×"
     if spec == "p":

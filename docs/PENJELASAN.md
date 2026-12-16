@@ -579,7 +579,7 @@ Tiga catatan penting (semuanya eksploratif, dibuat setelah test dilihat dan sete
    hanya lewat satu jalur karena U-Net + ResNet-50 tidak dilatih; interaksi decoder × encoder tidak terukur.
 2. **Tiga seed belum cukup untuk efek encoder.** Bootstrap hierarkis (foto + seed): head
    +1,25 s.d. +5,93 poin (jelas positif), encoder
-   -0,56 s.d. +3,20 poin (memuat nol).
+   −0,56 s.d. +3,20 poin (memuat nol).
 3. **Aturan kelas per foto berpengaruh.** mIoU per foto = rerata IoU atas kelas yang ada di label **atau** prediksi
    (kelas "palsu" yang diprediksi tapi tidak ada = IoU 0). Bila dihitung hanya atas kelas di label, M3 − M1 tidak lagi
    signifikan (p = 0,885): pada foto biasa, keunggulan head terutama karena lebih jarang
@@ -616,7 +616,7 @@ Kesalahan yang paling sering:
   2,0% (M3) piksel tergenang ditebak tidak tergenang.
 
 **H3 sebagian:** dugaan bahwa U-Net lebih baik di objek kecil hanya benar untuk Pool
-(-1,2 poin untuk M2 − M1), tidak untuk Vehicle (+2,3).
+(−1,2 poin untuk M2 − M1), tidak untuk Vehicle (+2,3).
 **H4 sebagian:** Road Flooded, Vehicle, dan Pool memang termasuk tersulit, tetapi Building Flooded tidak.
 
 Kasus gagal (G8/T5) menunjukkan pola berulang: semak rapat dilabel Grass tetapi ditebak Tree (FloodNet tidak punya kelas

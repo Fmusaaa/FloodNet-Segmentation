@@ -265,8 +265,12 @@ chen2017deeplab:
   claim: Konvolusi atrous dan ASPP untuk menangkap objek dan konteks multi-skala
   checked: abstrak
 chen2018:
-  doi: 10.1007/978-3-030-01234-2_49
-  title: Encoder-Decoder with Atrous Separable Convolution for Semantic Image Segmentation
+  # DOI 10.1007/978-3-030-01234-2_49 terverifikasi Crossref (F7); ditulis manual agar formatnya prosiding ECCV
+  manual: 'L.-C. Chen, Y. Zhu, G. Papandreou, F. Schroff, and H. Adam, “Encoder-decoder with atrous separable convolution
+    for semantic image segmentation,” in _Proc. European Conference on Computer Vision (ECCV)_, Munich, Germany, 2018,
+    pp. 833–851, doi: 10.1007/978-3-030-01234-2_49.'
+  kind: conference
+  year: 2018
   section: '2.2'
   claim: 'DeepLabV3+: ASPP + decoder ringan dengan konvolusi separable'
   checked: metadata (karya metode baku; isi metode diketahui umum)
@@ -320,8 +324,12 @@ ricecomp2023:
   claim: Perbandingan jaringan segmentasi CNN vs Vision Transformer untuk identifikasi padi Sentinel-2
   checked: abstrak
 ronneberger:
-  doi: 10.1007/978-3-319-24574-4_28
-  title: 'U-Net: Convolutional Networks for Biomedical Image Segmentation'
+  # DOI 10.1007/978-3-319-24574-4_28 terverifikasi Crossref (F7); ditulis manual agar formatnya prosiding MICCAI
+  manual: 'O. Ronneberger, P. Fischer, and T. Brox, “U-Net: Convolutional networks for biomedical image segmentation,” in
+    _Proc. Medical Image Computing and Computer-Assisted Intervention (MICCAI)_, Munich, Germany, 2015, pp. 234–241, doi:
+    10.1007/978-3-319-24574-4_28.'
+  kind: conference
+  year: 2015
   section: '2.2'
   claim: 'Arsitektur U-Net: encoder-decoder dengan skip connection'
   checked: metadata (karya metode baku; isi metode diketahui umum)
@@ -433,16 +441,25 @@ paszke:
   claim: PyTorch
   checked: metadata (karya metode baku; isi metode diketahui umum)
 smp:
-  manual: 'P. Iakubovskii, _Segmentation Models Pytorch_. GitHub. [Online]. Available: https://github.com/qubvel-org/segmentation_models.pytorch
+  manual: 'P. Iakubovskii, _Segmentation Models PyTorch_, version 0.6.0. GitHub. [Online]. Available: https://github.com/qubvel-org/segmentation_models.pytorch
     (accessed Dec. 10, 2026).'
   kind: software
   year: 2019
   section: '3'
   claim: Pustaka segmentation_models_pytorch (implementasi U-Net/DeepLabV3+)
   checked: metadata (karya metode baku; isi metode diketahui umum)
+kerby:
+  doi: 10.2466/11.IT.3.1
+  title: 'The Simple Difference Formula: An Approach to Teaching Nonparametric Correlation'
+  section: '3'
+  claim: Rumus korelasi rank-biserial berpasangan r = (W+ − W−) / (W+ + W−) dari jumlah peringkat Wilcoxon
+  checked: metadata (karya metode baku; rumus diketahui umum)
 wilcoxon:
-  doi: 10.2307/3001968
-  title: Individual Comparisons by Ranking Methods
+  # DOI 10.2307/3001968 terverifikasi Crossref (F7); Crossref hanya memberi halaman awal ("art. no. 80")
+  manual: 'F. Wilcoxon, “Individual comparisons by ranking methods,” _Biometrics Bulletin_, vol. 1, no. 6, pp. 80–83,
+    Dec. 1945, doi: 10.2307/3001968.'
+  kind: journal
+  year: 1945
   section: '3'
   claim: Uji peringkat bertanda Wilcoxon untuk perbandingan berpasangan
   checked: metadata (karya metode baku; isi metode diketahui umum)

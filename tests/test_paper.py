@@ -145,6 +145,24 @@ def test_docx_builder_on_template(tmp_path: Path) -> None:
     assert "My Title" in text and "Body with λCE & <tags>" in text
     assert "LAYOUT GUIDE" not in text and "First Author Name" not in text
     assert "Journal Name" in text and "10.1/a_b_c" in text  # DOI bergaris bawah tidak dimiringkan
+    with zipfile.ZipFile(out) as z:
+        core = z.read("docProps/core.xml").decode("utf-8")
+    assert "python-docx" not in core and "<dc:title>My Title</dc:title>" in core
+
+
+def test_docx_figure_height_cap(tmp_path: Path) -> None:
+    """Gambar tinggi diperkecil proporsional agar muat bersama keterangannya."""
+    png = tmp_path / "tall.png"
+    _png(png, 300)
+    data = bytearray(png.read_bytes())
+    data[16:24] = struct.pack(">II", 100, 300)      # lebar 100 px, tinggi 300 px (hanya header yang dibaca)
+    png.write_bytes(bytes(data))
+    d = DocxBuilder(TEMPLATE, "1A3A6B", "E8F0FB", "1A3A6B")
+    d.figure(png, 160, max_height_mm=150)
+    doc = "".join(d.parts)
+    import re
+    cx, cy = (int(v) for v in re.search(r'wp:extent cx="(\d+)" cy="(\d+)"', doc).groups())
+    assert abs(cy / 36000 - 150) < 0.1 and abs(cx / 36000 - 50) < 0.1
 
 
 def test_check_manuscript_flags_problems(tmp_path: Path) -> None:
