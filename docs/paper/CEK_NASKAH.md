@@ -5,7 +5,7 @@
 | Aturan | Nilai | Status |
 |---|---|---|
 | Judul ≤ 20 kata | 13 | lulus |
-| Abstrak 150–250 kata, satu paragraf | 228 | lulus |
+| Abstrak 150–250 kata, satu paragraf | 248 | lulus |
 | Kata kunci 5–10 | 7 | lulus |
 | Kata kunci urut abjad | deep learning, DeepLabV3+, flood mapping, FloodNet, semantic segmentation, U-Net, unmanned aerial vehicle | lulus |
 | ≥ 2 kata kunci muncul di judul/abstrak | 5 | lulus |
@@ -31,7 +31,7 @@ Salinan tabel hitam-putih (isi sama): `results\paper\paper_en_bw.docx`
 | Aturan | Nilai | Status |
 |---|---|---|
 | Judul ≤ 20 kata | 12 | lulus |
-| Abstrak 150–250 kata, satu paragraf | 211 | lulus |
+| Abstrak 150–250 kata, satu paragraf | 233 | lulus |
 | Kata kunci 5–10 | 7 | lulus |
 | Kata kunci urut abjad | DeepLabV3+, FloodNet, pembelajaran mendalam, pemetaan banjir, segmentasi semantik, U-Net, wahana udara nirawak | lulus |
 | ≥ 2 kata kunci muncul di judul/abstrak | 5 | lulus |

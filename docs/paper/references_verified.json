@@ -2806,7 +2806,7 @@
   "year": 2019,
   "month": null,
   "doi": null,
-  "manual": "A. Paszke et al., “PyTorch: An imperative style, high-performance deep learning library,” in _Proc. Advances in Neural Information Processing Systems (NeurIPS)_, vol. 32, Vancouver, Canada, 2019, pp. 8024–8035."
+  "manual": "A. Paszke et al., “PyTorch: An imperative style, high-performance deep learning library,” in _Proc. Advances in Neural Information Processing Systems (NeurIPS)_, vol. 32, Vancouver, Canada, 2019, pp. 8024–8035, doi: 10.48550/arXiv.1912.01703."
  },
  {
   "key": "smp",

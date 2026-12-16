@@ -64,8 +64,11 @@ class Facts:
         return self.values[key]
 
 
-def load_facts(cfg: ProjectConfig, report_dir: Path) -> Facts:
-    """Baca CSV laporan (wajib lengkap: jalankan `floodnet report` sesudah `floodnet evaluate`)."""
+def load_facts(cfg: ProjectConfig, report_dir: Path, exploratory: Path | None = None) -> Facts:
+    """Baca CSV laporan (wajib lengkap: jalankan `floodnet report` sesudah `floodnet evaluate`).
+
+    ``exploratory``: JSON `scripts/analisis_eksploratif.py` (PRD §20 v2.0); kuncinya menjadi ``E.<jalur>``.
+    """
     tdir = report_dir / "tables"
     v: dict[str, Any] = {}
     for name, key_col in (("T1_utama", "model_id"), ("T4_efisiensi", "model_id")):
@@ -107,8 +110,20 @@ def load_facts(cfg: ProjectConfig, report_dir: Path) -> Facts:
         for k, val in {**info.get("system", {}), **info.get("settings", {})}.items():
             v[f"S.{k}"] = val
         v["S.cpu_threads"] = info.get("cpu_threads")
+    if exploratory is not None:
+        if not exploratory.is_file():
+            raise FactError(f"{exploratory} belum ada: jalankan `python scripts/analisis_eksploratif.py`")
+        v.update(_flatten(json.loads(exploratory.read_text(encoding="utf-8")), "E"))
     v.update(derived(v))
     return Facts(v, cfg)
+
+
+def _flatten(d: dict[str, Any], prefix: str) -> dict[str, Any]:
+    out: dict[str, Any] = {}
+    for k, val in d.items():
+        key = f"{prefix}.{k}"
+        out.update(_flatten(val, key) if isinstance(val, dict) else {key: val})
+    return out
 
 
 def derived(v: dict[str, Any]) -> dict[str, Any]:

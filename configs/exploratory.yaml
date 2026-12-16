@@ -1,0 +1,28 @@
+# Analisis eksploratif pasca-review (PRD §20 v2.0), dijalankan oleh `python scripts/analisis_eksploratif.py`.
+# Semua analisis ini dibuat SETELAH hasil test terlihat: hanya membaca keluaran yang sudah ada (atau menjalankan
+# inferensi ulang tanpa melatih), tidak memilih epoch/hiperparameter/ambang, dan tidak mengubah keputusan PRD §17
+# maupun status H1-H5. Di naskah selalu ditandai "exploratory / post hoc".
+
+output: results/exploratory/eksploratif.json  # di luar results/report (dibersihkan `floodnet report`); dibaca scripts/build_paper.py & build_penjelasan.py sebagai fakta E.*
+summary: results/exploratory/EKSPLORATIF.md   # ringkasan bacaan manusia
+
+# (1) Bootstrap hierarkis: seed DAN foto test diambil ulang (seed per model independen = skema konservatif).
+#     Jumlah ulangan, pengacak, dan alpha memakai stats.* di base.yaml (sama dengan analisis utama).
+
+# (2) Kebocoran: jarak Hamming pHash (dari integrity.csv `floodnet check`, 64 bit) tiap foto test ke foto latih
+#     terdekat. Ambang umum literatur pHash 8-10 bit; analisis diulang tanpa foto test di bawah tiap ambang.
+near_duplicate_hamming: [8, 10]
+frame_adjacency: 1                # nomor frame berselisih <= 1 = frame bertetangga dari penerbangan yang sama
+
+# (3) Resolusi asli: prediksi 1024x768 tersimpan di-upsample nearest ke ukuran asli mask lalu dinilai ulang.
+native_workers: 6
+small_classes: [Vehicle, Pool]    # kelas kecil yang dilaporkan khusus (kesesuaian GT asli vs GT diperkecil)
+
+# (4) ASPP: cabang dengan laju dilasi terbesar; tap di luar pusat dinolkan lalu val dinilai ulang (inferensi saja).
+aspp_models: [m2_deeplab_r50, m3_deeplab_r34]
+
+# (5) Profil latensi encoder vs model penuh (bobot acak, batch 1, AMP seperti efficiency.*).
+profile_repeats: 7                # pengulangan berselang-seling per model; median diambil
+
+# (6) Background
+background_class: Background

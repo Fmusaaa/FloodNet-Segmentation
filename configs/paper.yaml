@@ -26,6 +26,7 @@ manuscript:
   report_dir: results/report       # sumber angka: CSV `floodnet report`
   output_dir: results/paper        # docx + gambar + laporan cek (dibangun ulang, tidak di-commit)
   check_report: docs/paper/CEK_NASKAH.md
+  authors_local: docs/paper/penulis.local.yaml   # isian nama/afiliasi/e-mail asli; TIDAK di-commit (.gitignore)
   figure_dpi: 300                  # template AICT: minimal 300 DPI
   figure_width_mm: 160             # template AICT: lebar penuh ≈ 160 mm
   figure_half_width_mm: 75         # template AICT: setengah lebar ≈ 75 mm

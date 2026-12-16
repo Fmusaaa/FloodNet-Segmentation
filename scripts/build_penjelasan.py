@@ -33,7 +33,8 @@ def main() -> int:
     paper = yaml.safe_load((ROOT / "configs" / "paper.yaml").read_text(encoding="utf-8"))
     rules, spec = paper["manuscript"], paper["explainer"]
     cfg = load_config()
-    facts = load_facts(cfg, ROOT / rules["report_dir"])
+    exploratory = yaml.safe_load((ROOT / "configs" / "exploratory.yaml").read_text(encoding="utf-8"))
+    facts = load_facts(cfg, ROOT / rules["report_dir"], ROOT / exploratory["output"])
     add_analysis_facts(facts, analyze_test(cfg, collect_results(cfg)))
     source = (ROOT / spec["source"]).read_text(encoding="utf-8")
     try:

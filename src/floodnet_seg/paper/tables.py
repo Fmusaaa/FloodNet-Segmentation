@@ -22,7 +22,7 @@ H: dict[str, dict[str, str]] = {
     "en": {
         "item": "Item", "value": "Value", "model": "Model", "miou": "mIoU (%)", "ci": "95% CI (%)",
         "mdice": "mDice (%)", "pacc": "Pixel acc. (%)", "macc": "Mean class acc. (%)", "class": "Class",
-        "share": "Test pixels (%)", "iou": "IoU {m} (%)", "diff": "Δ M2−M1 (pp)", "comparison": "Comparison",
+        "share": "Test pixels (%)", "iou": "IoU {m} (%)", "diff": "Δ M2−M1 (pp)", "diff3": "Δ M3−M1 (pp)", "comparison": "Comparison",
         "factor": "Factor", "dmiou": "Δ mIoU (pp)", "wlt": "Wins / losses / ties", "pholm": "p (Holm)",
         "r": "r (rank-biserial)", "params": "Params (M)", "gflops": "GFLOPs", "gpu": "GPU latency (ms)",
         "cpu": "CPU latency (ms)", "train": "Training time (h)", "study": "Study", "classes": "Classes",
@@ -33,7 +33,7 @@ H: dict[str, dict[str, str]] = {
     "id": {
         "item": "Butir", "value": "Nilai", "model": "Model", "miou": "mIoU (%)", "ci": "CI 95% (%)",
         "mdice": "mDice (%)", "pacc": "Akurasi piksel (%)", "macc": "Rerata akurasi kelas (%)", "class": "Kelas",
-        "share": "Piksel test (%)", "iou": "IoU {m} (%)", "diff": "Δ M2−M1 (poin)", "comparison": "Perbandingan",
+        "share": "Piksel test (%)", "iou": "IoU {m} (%)", "diff": "Δ M2−M1 (poin)", "diff3": "Δ M3−M1 (poin)", "comparison": "Perbandingan",
         "factor": "Faktor", "dmiou": "Δ mIoU (poin)", "wlt": "Menang / kalah / seri", "pholm": "p (Holm)",
         "r": "r (rank-biserial)", "params": "Parameter (juta)", "gflops": "GFLOPs", "gpu": "Latensi GPU (ms)",
         "cpu": "Latensi CPU (ms)", "train": "Waktu latih (jam)", "study": "Studi", "classes": "Kelas",
@@ -99,10 +99,11 @@ def build_tables(cfg: ProjectConfig, facts: Facts, lang: str, cite: Callable[[st
         top = max(ious)
         cells = [f"**{fmt(v, 'pct1', lang)}**" if v == top else fmt(v, "pct1", lang) for v in ious]
         rows.append([name, f(f"T6.{name}.pixel_fraction_test", "pct2"), *cells,
-                     f"{f(f'T2.{name}.M2_minus_M1_diff', 'spct1')} "
-                     f"[{f(f'T2.{name}.M2_minus_M1_ci_low', 'spct1')}, {f(f'T2.{name}.M2_minus_M1_ci_high', 'spct1')}]"])
-    tables["perclass"] = TableSpec([h["class"], h["share"], *[h["iou"].format(m=m) for m in MODELS], h["diff"]], rows,
-                                   [1.9, 1.1, 1.0, 1.0, 1.0, 1.9])
+                     *[f"{f(f'T2.{name}.{c}_diff', 'spct1')} "
+                       f"[{f(f'T2.{name}.{c}_ci_low', 'spct1')}, {f(f'T2.{name}.{c}_ci_high', 'spct1')}]"
+                       for c in ("M2_minus_M1", "M3_minus_M1")]])
+    tables["perclass"] = TableSpec([h["class"], h["share"], *[h["iou"].format(m=m) for m in MODELS], h["diff"],
+                                    h["diff3"]], rows, [1.7, 0.9, 0.85, 0.85, 0.85, 1.7, 1.7])
 
     rows = []
     for c in COMPARISONS:

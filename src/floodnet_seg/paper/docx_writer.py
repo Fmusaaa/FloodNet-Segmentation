@@ -7,13 +7,14 @@ isi contoh dibuang; badan dokumen diisi ulang dengan paragraf bergaya ``*-AICT``
 
 from __future__ import annotations
 
+import html
 import re
 import struct
 import zipfile
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
-from xml.sax.saxutils import escape, unescape
+from xml.sax.saxutils import escape
 
 from floodnet_seg.paper.manuscript import Run
 
@@ -277,4 +278,4 @@ def docx_text(path: Path) -> str:
     with zipfile.ZipFile(path) as z:
         doc = z.read("word/document.xml").decode("utf-8")
     paras = re.findall(r"<w:p[ >].*?</w:p>", doc, re.S)
-    return "\n".join(unescape("".join(re.findall(r"<w:t[^>]*>([^<]*)</w:t>", p))) for p in paras)
+    return "\n".join(html.unescape("".join(re.findall(r"<w:t[^>]*>([^<]*)</w:t>", p))) for p in paras)

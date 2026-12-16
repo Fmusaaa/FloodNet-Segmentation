@@ -29,3 +29,6 @@ desktop.ini
 .vscode/
 .idea/
 ~$*.docx
+
+# --- Isian penulis asli (nama, e-mail): lokal saja ---
+docs/paper/penulis.local.yaml

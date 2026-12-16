@@ -414,6 +414,7 @@ holm:
   section: '3'
   claim: Koreksi Holm untuk perbandingan berganda
   checked: metadata (karya metode baku; isi metode diketahui umum)
+  # 10.2307/4615733 BUKAN DOI terdaftar (doi.org & Crossref 404, dicek 16 Des 2026): tetap pakai URL JSTOR
 loshchilov:
   manual: 'I. Loshchilov and F. Hutter, “Decoupled weight decay regularization,” in _Proc. International Conference on Learning
     Representations (ICLR)_, New Orleans, LA, USA, 2019, doi: 10.48550/arXiv.1711.05101.'
@@ -424,7 +425,8 @@ loshchilov:
   checked: metadata (karya metode baku; isi metode diketahui umum)
 paszke:
   manual: 'A. Paszke et al., “PyTorch: An imperative style, high-performance deep learning library,” in _Proc. Advances in
-    Neural Information Processing Systems (NeurIPS)_, vol. 32, Vancouver, Canada, 2019, pp. 8024–8035.'
+    Neural Information Processing Systems (NeurIPS)_, vol. 32, Vancouver, Canada, 2019, pp. 8024–8035, doi:
+    10.48550/arXiv.1912.01703.'
   kind: conference
   year: 2019
   section: '3'

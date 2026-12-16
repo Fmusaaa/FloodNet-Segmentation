@@ -222,9 +222,9 @@ Semua model memakai **kocokan yang sama** (berpasangan), sehingga selisih antar-
 |---|---|---|---|
 | F0 | Rencana: PRD, keputusan, hipotesis H1–H5 dikunci | `docs/PRD.md` | Hipotesis ditulis sebelum hasil terlihat agar tidak "menyesuaikan cerita" |
 | F1 | Kerangka kode, konfigurasi | `configs/*.yaml`, `floodnet config` | Semua angka di satu tempat; kode tidak berisi angka ajaib |
-| F2 | Penulis mengunduh FloodNet ke `data/raw/`; cek data; cache | `floodnet check`, `floodnet cache` | Memastikan jumlah foto, ID kelas, rotasi EXIF; foto 4000×3000 diperkecil sekali ke 1024×768 |
+| F2 | Penulis mengunduh FloodNet ke `data/raw/`; cek data; cache | `floodnet check`, `floodnet cache` | Memastikan jumlah foto, ID kelas, rotasi EXIF; foto 4000×3000 (dan sebagian 4592×3072) diperkecil sekali ke 1024×768 |
 | F3 | Loss, loop latih, evaluasi, uji cepat | `floodnet train`, `floodnet all --smoke` | Jalur lengkap diuji di data sintetis dulu |
-| F4 | Statistik, efisiensi, laporan | `floodnet efficiency`, `floodnet report` | Aturan statistik ditetapkan sebelum test dilihat |
+| F4 | Statistik, efisiensi, laporan | `floodnet efficiency`, `floodnet report` | Rencana statistik ditulis sebelum training; aturan jawaban H1–H5 ditulis setelah training, sebelum test dilihat |
 | F5 | Training 9 run di GPU (latar, bisa dilanjutkan) | `scripts\train_windows.ps1 start` | Total ±18 jam GPU |
 | F6 | Evaluasi test **sekali**, laporan, analisis kasus gagal | `floodnet evaluate`, `floodnet report` | Hasil akhir yang jujur |
 | F7 | Kajian pustaka, verifikasi referensi | `scripts\verify_references.py` | Rujukan dicek via Crossref; klaim dicocokkan dengan isi paper |
@@ -235,7 +235,7 @@ Semua model memakai **kocokan yang sama** (berpasangan), sehingga selisih antar-
 Aliran datanya:
 
 ```
-data/raw (foto 4000×3000 + mask)
+data/raw (foto 4000×3000 / 4592×3072 + mask)
    └─ floodnet check ──> daftar split resmi + statistik kelas
    └─ floodnet cache ──> cache 1024×768 (PNG)
           └─ floodnet train (×9: 3 model × 3 seed) ──> results/runs/<model>/seed<n>/best.pt
@@ -513,7 +513,7 @@ Semua ada di `results/report/` (dibangun ulang oleh `floodnet report`; tidak di-
 | G1 (paper) | Alur penelitian + desain M1/M3/M2 | Panah "decoder effect" = M1 → M3; "encoder effect" = M3 → M2 |
 | G2 `G2_distribusi_kelas.png` | Porsi piksel per kelas (skala log) | Skala log: setiap garis bantu = 10× lipat. Vehicle dan Pool jauh lebih sedikit dari Grass |
 | G3 `G3_iou_per_kelas.png` | IoU per kelas tiga model, garis = ± sd | Batang lebih panjang = lebih baik; garis ± pendek = stabil antar-seed |
-| G4 `G4_confusion.png` | Confusion matrix per model (% per baris, seed 42) | Diagonal gelap = bagus. Kotak gelap di luar diagonal = kelas tertukar |
+| G4 `G4_confusion.png` | Confusion matrix per model (% per baris, jumlah piksel 3 seed) | Diagonal gelap = bagus. Kotak gelap di luar diagonal = kelas tertukar |
 | G5 `G5_kurva_latih.png` | Loss latih/val dan mIoU val per epoch, tiap seed | Loss turun dan mIoU naik lalu mendatar = konvergen. Penanda = epoch terpilih |
 | G6 `G6_contoh_prediksi.png` | Foto, label, prediksi tiga model untuk 4 foto | Foto dipilih **otomatis** merata menurut peringkat mIoU (bukan dipilih yang bagus saja) |
 | G7 `G7_akurasi_latensi.png` | mIoU vs latensi (GPU & CPU) | Pojok **kiri atas** = ideal (akurat dan cepat) |
@@ -555,24 +555,42 @@ terbaik, dengan urutan model yang sama, artinya pemilihan checkpoint dari val ti
 test, M1 lebih baik pada 111 foto, dan 7 seri. p Holm < 0,001,
 ukuran efek r = 0,60 (besar). **H1 didukung.**
 
+Catatan: uji ini menggeneralisasi atas **foto test** (jaringan dianggap tetap). Bila 3 seed tiap model juga diambil ulang
+(bootstrap hierarkis, eksploratif), CI M2 − M1 melebar menjadi +2,34 s.d.
++7,12 poin, tetapi tetap tidak memuat nol.
+
 ### RQ3: Berapa bagian dari decoder dan berapa dari encoder?
 
 | Perbandingan | Arti | Δ mIoU (poin) | CI 95% | r | p Holm |
 |---|---|---|---|---|---|
-| M3 − M1 | efek **decoder** (encoder sama ResNet-34) | +3,48 | +1,76 s.d. +5,27 | 0,49 | < 0,001 |
-| M2 − M3 | efek **encoder** (decoder sama DeepLabV3+) | +1,15 | +0,49 s.d. +1,82 | 0,23 | < 0,001 |
+| M3 − M1 | efek **head DeepLabV3+** (bobot encoder sama ResNet-34) | +3,48 | +1,76 s.d. +5,27 | 0,49 | < 0,001 |
+| M2 − M3 | efek **encoder** (head sama DeepLabV3+) | +1,15 | +0,49 s.d. +1,82 | 0,23 | < 0,001 |
 | M2 − M1 | total | +4,63 | +2,78 s.d. +6,50 | 0,60 | < 0,001 |
 
-**Jawaban:** sekitar **75%** keunggulan M2 berasal dari **decoder** dan sekitar
-**25%** dari **encoder**. Keduanya signifikan, tetapi efek encoder kecil (r =
-0,23). **H2 didukung** secara formal (efek decoder < selisih total); yang lebih penting adalah
-uraiannya.
+**Jawaban:** pada jalur M1 → M3 → M2, sekitar **75%** keunggulan M2 berasal dari **head
+DeepLabV3+** dan sekitar **25%** dari **encoder**. Atas foto test keduanya signifikan, tetapi efek
+encoder kecil (r = 0,23). **H2 didukung** menurut aturannya, tetapi karena efek head positif,
+H2 sama saja dengan "efek encoder positif", jadi yang informatif adalah uraiannya.
 
-**Catatan jujur (analisis eksploratif, dibuat setelah hasil test terlihat):** kelas Background labelnya bising (sebagian
-sebenarnya air banjir). Tanpa Background, mIoU 9 kelas = M1 72,45%, M2 74,50%, M3
+Tiga catatan penting (semuanya eksploratif, dibuat setelah test dilihat dan setelah review):
+
+1. **"Head", bukan hanya "decoder".** Supaya output stride 16, tahap terakhir ResNet di DeepLabV3+ memakai konvolusi
+   berdilatasi, jadi M3 − M1 mengganti seluruh paket DeepLabV3+ (output stride, ASPP, satu skip). Penguraian juga
+   hanya lewat satu jalur karena U-Net + ResNet-50 tidak dilatih; interaksi decoder × encoder tidak terukur.
+2. **Tiga seed belum cukup untuk efek encoder.** Bootstrap hierarkis (foto + seed): head
+   +1,25 s.d. +5,93 poin (jelas positif), encoder
+   -0,56 s.d. +3,20 poin (memuat nol).
+3. **Aturan kelas per foto berpengaruh.** mIoU per foto = rerata IoU atas kelas yang ada di label **atau** prediksi
+   (kelas "palsu" yang diprediksi tapi tidak ada = IoU 0). Bila dihitung hanya atas kelas di label, M3 − M1 tidak lagi
+   signifikan (p = 0,885): pada foto biasa, keunggulan head terutama karena lebih jarang
+   menebak kelas yang tidak ada (M1 rata-rata 287 foto, M3
+   230 foto).
+
+**Catatan jujur (analisis eksploratif, dibuat setelah hasil test terlihat):** kelas Background labelnya bising (saat
+cek data, sebagian wilayah berlabel Background tampak seperti air banjir; belum diaudit sistematis). Tanpa Background, mIoU 9 kelas = M1 72,45%, M2 74,50%, M3
 73,83%, sehingga selisih M2 − M1 turun dari 4,63 menjadi 2,06 poin.
-Jadi sekitar separuh keunggulan M2 bergantung pada kelas yang labelnya tidak andal; sisanya terutama dari Road Flooded
-dan Water.
+Jadi **lebih dari separuh** (56%) keunggulan M2 terkait dengan kelas yang labelnya tidak andal;
+sisanya terutama dari Water dan Road Flooded. Ketiga uji per foto tetap signifikan tanpa Background.
 
 ### RQ4: Kelas mana yang paling sulit dan kesalahan apa yang paling sering?
 
@@ -650,8 +668,10 @@ Hasil deep learning berubah kalau pengacakannya berbeda. Dengan satu run, selisi
 menunjukkan simpangan baku sekitar 1 poin, jauh lebih kecil dari selisih M2 − M1 (4,63 poin).
 
 **5. Apakah data test pernah dipakai untuk memilih sesuatu?**
-Tidak. Epoch terbaik dan early stopping memakai data validation. Test dievaluasi **sekali** setelah 9 run selesai, dan
-aturan statistik ditetapkan sebelumnya (dicatat di PRD §20).
+Tidak. Epoch terbaik dan early stopping memakai data validation. Test dievaluasi **sekali** setelah 9 run selesai.
+Hipotesis dan rencana statistik ditulis sebelum training (commit 585d596); aturan jawaban H1–H5 ditulis setelah
+training tetapi **sebelum** test dilihat (commit e3c0fd1). Karena tidak didaftarkan ke registri luar, kami tidak
+menyebutnya "pre-registered".
 
 **6. mIoU terbaik 70% kelihatannya lebih rendah dari paper lain yang sampai 80%-an. Kenapa?**
 Protokolnya berbeda: banyak paper memakai 9 kelas (tanpa Background), pembagian data sendiri, ukuran input lain, dan
@@ -659,9 +679,10 @@ melaporkan skor **validasi** dari satu run. Kami memakai 10 kelas, **test resmi*
 menjadi 74,50%. Tabel T7 menuliskan perbedaan protokolnya per baris.
 
 **7. Kenapa IoU Background M1 sangat rendah (4,7%)?**
-Sebagian piksel Background di label resmi sebenarnya air banjir. M1 menebaknya Water
-(49%), yang secara visual masuk akal, tetapi dihitung salah. Kami **tidak** mengubah label
-resmi agar sebanding dengan literatur, dan hal ini dibahas sebagai keterbatasan.
+Sebagian wilayah berlabel Background tampak seperti air banjir, dan M1 sering menebaknya Water
+(49%). Tetapi M1 juga menebaknya Grass (36%), yang tidak bisa
+dijelaskan oleh derau label. Karena label belum diaudit, kami **tidak tahu** berapa bagian rendahnya IoU ini yang
+karena derau label. Label resmi tidak diubah agar sebanding dengan literatur.
 
 **8. Kalau Background bermasalah, apakah kesimpulannya masih berlaku?**
 Masih, tetapi lebih lemah: tanpa Background, M2 tetap lebih baik dari M1 sebesar 2,06 poin (bukan
@@ -680,17 +701,23 @@ CE stabil dan menilai setiap piksel, tetapi didominasi kelas besar. Dice memberi
 kelas kecil seperti Vehicle dan Pool tidak diabaikan. Gabungan keduanya umum dipakai untuk data timpang.
 
 **12. Kenapa fotonya diperkecil ke 1024×768?**
-Foto asli 4000×3000 terlalu besar untuk GPU 6 GB dan lambat dibaca. Ukuran ini menjaga rasio 4:3 dan detail yang cukup.
-Evaluasi juga pada ukuran ini terhadap mask yang diperkecil dengan *nearest*; ini kami sebut jelas sebagai keterbatasan.
+Foto asli 4000 × 3000 (1.991 foto) dan 4592 × 3072 (352
+foto) terlalu besar untuk GPU 6 GB dan lambat dibaca. Evaluasi utama pada ukuran ini terhadap mask yang diperkecil
+dengan *nearest*. Pengecekan eksploratif: prediksi tersimpan dinilai ulang pada mask asli, mIoU berubah paling banyak
+0,23 poin dan selisih antarmodel nyaris sama (M2 − M1
++4,56 poin).
 
 **13. Model mana yang Anda sarankan untuk dipakai di lapangan?**
 M3 (DeepLabV3+ ResNet-34): akurasinya hampir sama dengan M2 dan paling cepat di GPU (64 citra/detik).
 Kalau waktu tidak penting, M2 paling akurat.
 
 **14. Apa keterbatasan terbesar penelitian ini?**
-(1) Label resmi bising, terutama Background; (2) hanya satu kejadian banjir (Badai Harvey), jadi belum tentu berlaku di
-tempat lain; (3) hanya dua decoder, dua encoder, satu loss, dan hiperparameter tidak disetel per model; (4) latensi
-diukur di satu laptop.
+(1) Label resmi bising, terutama Background, dan belum diaudit; (2) hanya satu kejadian banjir (Badai Harvey), dan
+pembagian resmi per frame sehingga frame tetangga satu penerbangan bisa ada di train dan test; (3) hanya dua decoder
+dan dua encoder (tanpa U-Net + ResNet-50), satu loss, hiperparameter tidak disetel per model, batch 4 untuk BatchNorm;
+(4) laju ASPP bawaan (12/24/36) membuat cabang laju 36 tidak aktif saat training dengan potongan
+512; (5) tiga seed belum cukup untuk memisahkan efek encoder dari variasi training;
+(6) latensi diukur di satu laptop.
 
 **15. Bagaimana orang lain bisa mengulang hasil ini?**
 Semua angka ada di `configs/`, seed tetap, augmentasi ditentukan oleh (seed, epoch, indeks foto), dan setiap run
@@ -701,11 +728,36 @@ dari hasil mentah. Kode akan dibuka publik saat paper dikirim (F10).
 Sejauh penelusuran kami, ini studi FloodNet pertama yang menggabungkan: banyak seed + uji berpasangan per foto di test
 resmi, penguraian efek decoder vs encoder lewat model kontrol, dan analisis efisiensi. Studi terkendali yang paling
 mirip (Applied Geomatics 2026) memakai data pertanian dan tidak menemukan perbedaan; kami menemukan perbedaan pada citra
-banjir, dan bagian 4.6 paper membahas kenapa.
+banjir, dan bagian 4.7 paper membahas kenapa.
 
 **17. Kenapa M3 lebih cepat dari M1 padahal GFLOPs-nya hampir sama?**
-GFLOPs hanya menghitung jumlah operasi, bukan berapa banyak data yang dipindah di memori. Decoder U-Net mengolah peta
-fitur beresolusi tinggi di beberapa tahap, yang membebani memori GPU. Ini dugaan kami dan **belum diuji** secara khusus.
+Kesamaan GFLOPs itu kebetulan. Profil eksploratif memisahkan encoder dan decoder: encoder berdilatasi M3 justru lebih
+berat (175 vs 115 GFLOPs), tetapi head DeepLabV3+ jauh lebih
+ringan (14 vs 75 GFLOPs). Decoder U-Net memakan
+61% waktu M1 padahal hanya 39% GFLOPs-nya, karena
+tahap akhirnya menjalankan konvolusi sempit di resolusi tinggi (dibatasi memori, bukan hitungan).
+
+**18. Seorang reviewer bilang laju ASPP 12/24/36 salah untuk potongan 512. Benar?**
+Benar, dan efeknya kami ukur. Dengan potongan 512 dan output stride 16, peta fitur saat training
+hanya 32×32, jadi semua tap luar-pusat cabang laju
+36 jatuh di padding nol dan bobotnya tidak pernah terlatih. Menolkan bobot itu menaikkan mIoU
+val M2 0,05–0,14 poin dan M3
+0,23–0,29 poin. Artinya konfigurasi ini sedikit
+merugikan DeepLabV3+, jadi efek head kami justru konservatif; tidak ada run ulang karena keputusan §17 dikunci.
+
+**19. Apakah frame tetangga di train dan test membuat hasilnya bocor?**
+349 dari 448 foto test punya frame tetangga di train.
+Tetapi foto-foto itu justru skornya **lebih rendah** (M2 66,0% vs
+68,8%). Membuang 13 foto yang hampir
+duplikat (hash persepsi) tidak mengubah kesimpulan. Yang jujur: angka mIoU absolut berlaku untuk satu kejadian banjir.
+
+**20. Kenapa p-value ditulis "< 0,001", bukan angka persisnya?**
+Itu konvensi pelaporan APA. p sekecil 10⁻²⁷ dari pendekatan normal tidak bermakna presisinya; ukuran efek (r) dan CI
+lebih informatif dan keduanya dilaporkan lengkap.
+
+**21. Kenapa batch hanya 4? Bukankah BatchNorm butuh batch besar?**
+GPU 6 GB tidak muat lebih. BatchNorm dengan batch kecil memang bisa bising, dan ini disebut sebagai keterbatasan.
+Ketiga model memakai batch yang sama, jadi perbandingannya tetap setara.
 
 ---
 

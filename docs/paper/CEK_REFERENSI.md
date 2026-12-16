@@ -158,7 +158,7 @@
 [64] J. Deng, W. Dong, R. Socher, L.-J. Li, Kai Li, and Li Fei-Fei, “ImageNet: A large-scale hierarchical image database,” in _Proc. 2009 IEEE Conference on Computer Vision and Pattern Recognition_, 2009, pp. 248–255, doi: 10.1109/cvpr.2009.5206848.  
 [65] S. Holm, “A simple sequentially rejective multiple test procedure,” _Scandinavian Journal of Statistics_, vol. 6, no. 2, pp. 65–70, 1979. [Online]. Available: https://www.jstor.org/stable/4615733.  
 [66] I. Loshchilov and F. Hutter, “Decoupled weight decay regularization,” in _Proc. International Conference on Learning Representations (ICLR)_, New Orleans, LA, USA, 2019, doi: 10.48550/arXiv.1711.05101.  
-[67] A. Paszke et al., “PyTorch: An imperative style, high-performance deep learning library,” in _Proc. Advances in Neural Information Processing Systems (NeurIPS)_, vol. 32, Vancouver, Canada, 2019, pp. 8024–8035.  
+[67] A. Paszke et al., “PyTorch: An imperative style, high-performance deep learning library,” in _Proc. Advances in Neural Information Processing Systems (NeurIPS)_, vol. 32, Vancouver, Canada, 2019, pp. 8024–8035, doi: 10.48550/arXiv.1912.01703.  
 [68] P. Iakubovskii, _Segmentation Models Pytorch_. GitHub. [Online]. Available: https://github.com/qubvel-org/segmentation_models.pytorch (accessed Dec. 10, 2026).  
 [69] F. Wilcoxon, “Individual Comparisons by Ranking Methods,” _Biometrics Bulletin_, vol. 1, no. 6, art. no. 80, Dec. 1945, doi: 10.2307/3001968.  
 [70] V. Spasev, I. Dimitrovski, I. Kitanovski, and P. Lameski, “Benchmarking Lightweight Semantic Segmentation for Crop and Weed Perception in Real Time on Embedded Edge Hardware,” _AgriEngineering_, vol. 8, no. 12, art. no. 538, Dec. 2026, doi: 10.3390/agriengineering8120538.  

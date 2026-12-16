@@ -57,7 +57,7 @@ doi: 10.1109/ACCESS.2021.3090981.
 |---|---|---|
 | `floodnet config` | Muat & validasi `configs/`, tampilkan ringkasan dan hash | F1 ✅ |
 | `floodnet check` | Integritas data, verifikasi ID kelas dari mask, statistik kelas, daftar split | F2 ✅ |
-| `floodnet cache` | Perkecil 4000×3000 → 1024×768 (sekali) | F2 ✅ |
+| `floodnet cache` | Perkecil 4000×3000 / 4592×3072 → 1024×768 (sekali) | F2 ✅ |
 | `floodnet train --model m1_unet_r34 --seed 42` | Latih satu run (`--all` = 9 run); otomatis melanjutkan run yang terputus | F3 ✅ |
 | `floodnet status` | Run mana yang sudah selesai | F3 ✅ |
 | `floodnet evaluate` | Metrik test dari checkpoint terbaik (val), sekali per run, setelah semua run selesai (`--partial` untuk pengecualian) | F3 ✅ |
@@ -94,6 +94,8 @@ Daftar kurasi di `docs/paper/referensi.yaml`, aturan template di `configs/paper.
 ## Naskah paper (F8)
 
 ```powershell
+python scripts\analisis_eksploratif.py         # analisis eksploratif pasca-review (sekali, ±GPU) -> results/exploratory/eksploratif.json
+python scripts\analisis_eksploratif.py --no-gpu   # ulang bagian CPU saja, bagian GPU dipakai dari hasil lama
 python scripts\build_paper.py                   # docx Inggris + Indonesia (gaya AICT + salinan tabel hitam-putih *_bw) -> results/paper/
 python scripts\build_paper.py --lang en --reuse-figures   # cepat: pakai gambar yang sudah ada
 ```
@@ -101,8 +103,11 @@ python scripts\build_paper.py --lang en --reuse-figures   # cepat: pakai gambar 
 Teks sumber ada di `docs/paper/naskah_en.md` dan `naskah_id.md`. Angkanya berupa placeholder `{{KUNCI|format}}`
 yang diisi dari tabel `floodnet report`, sitasinya `[@kunci]` dinomori otomatis (IEEE), dan gambar/tabel dibuat
 ulang dari hasil. Docx disusun di atas template AICT tanpa pustaka tambahan, lalu dicek terhadap aturan template;
-hasil ceknya ada di [`docs/paper/CEK_NASKAH.md`](docs/paper/CEK_NASKAH.md). Nama penulis, afiliasi, dan e-mail diisi
-penulis langsung di front matter naskah.
+hasil ceknya ada di [`docs/paper/CEK_NASKAH.md`](docs/paper/CEK_NASKAH.md). Nama penulis, afiliasi, dan e-mail diisi di
+`docs/paper/penulis.local.yaml` (kunci `authors`, `affiliations`, `contact`); berkas ini **tidak di-commit** dan
+menimpa placeholder di front matter. Angka analisis eksploratif pasca-review (bootstrap hierarkis, aturan kelas per
+foto, tanpa Background, hampir-duplikat, resolusi asli, cabang ASPP, profil latensi; PRD §20 v2.0) masuk sebagai
+fakta `E.*` dari `results/exploratory/eksploratif.json` (ringkasan: `results/exploratory/EKSPLORATIF.md`).
 
 ## Bahan belajar & presentasi (F9)
 

@@ -46,6 +46,17 @@ def load_records(path: Path) -> dict[str, Record]:
     return out
 
 
+AUTHOR_KEYS = ("authors", "affiliations", "contact", "dateline")
+
+
+def load_local_authors(path: Path) -> dict:
+    """Isian penulis asli dari berkas lokal (tidak di-commit); kosong bila berkas tidak ada."""
+    if not path.exists():
+        return {}
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    return {k: data[k] for k in AUTHOR_KEYS if k in data}
+
+
 def write_docx(ms: Manuscript, tables: dict, figures: dict[str, Path], records: dict[str, Record], rules: dict,
                max_authors: int, out: Path, bw: dict | None = None) -> Path:
     lab = LABELS[ms.lang]
@@ -109,8 +120,10 @@ def main() -> int:
     ref_cfg = load_paper_config(ROOT / "configs", ROOT)
     rules = yaml.safe_load((ROOT / "configs" / "paper.yaml").read_text(encoding="utf-8"))["manuscript"]
     out_dir = ROOT / rules["output_dir"]
-    facts = load_facts(cfg, ROOT / rules["report_dir"])
+    exploratory = yaml.safe_load((ROOT / "configs" / "exploratory.yaml").read_text(encoding="utf-8"))
+    facts = load_facts(cfg, ROOT / rules["report_dir"], ROOT / exploratory["output"])
     records = load_records(ref_cfg.verified_path)
+    local_authors = load_local_authors(ROOT / rules["authors_local"])
 
     fig_dir = out_dir / "figures"
     pcfg = with_dpi(cfg, rules["figure_dpi"])
@@ -130,6 +143,7 @@ def main() -> int:
         except ManuscriptError as exc:
             print(f"[{lang}] GAGAL: {exc}")
             return 1
+        ms.meta.update(local_authors)
 
         def cite(key: str, ms: Manuscript = ms) -> str:
             if key not in ms.citation_order:
