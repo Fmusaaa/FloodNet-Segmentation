@@ -22,7 +22,7 @@
 | Referensi yang disitasi: Sitasi diri ≤ 15% | 0/72 = 0% (daftar nama penulis kosong) | lulus |
 | Urutan daftar pustaka = urutan sitasi pertama | 72 rujukan | lulus |
 | Isian nama/afiliasi/e-mail penulis | terisi | lulus |
-| Penulis korespondensi ditandai (*) dan punya e-mail | belum | peringatan (isian penulis) |
+| Penulis korespondensi ditandai (*) dan punya e-mail | ya | lulus |
 | Kontribusi penulis | belum diisi | peringatan (isian penulis) |
 | Abstrak bahasa kedua 150–250 kata | 232 | lulus |
 | Tidak ada sisa teks contoh template | - | lulus |
@@ -51,7 +51,7 @@ Salinan tabel hitam-putih (isi sama): `results\paper\paper_en_bw.docx`
 | Referensi yang disitasi: Sitasi diri ≤ 15% | 0/72 = 0% (daftar nama penulis kosong) | lulus |
 | Urutan daftar pustaka = urutan sitasi pertama | 72 rujukan | lulus |
 | Isian nama/afiliasi/e-mail penulis | terisi | lulus |
-| Penulis korespondensi ditandai (*) dan punya e-mail | belum | peringatan (isian penulis) |
+| Penulis korespondensi ditandai (*) dan punya e-mail | ya | lulus |
 | Kontribusi penulis | belum diisi | peringatan (isian penulis) |
 | Abstrak bahasa kedua 150–250 kata | 248 | lulus |
 | Tidak ada sisa teks contoh template | - | lulus |
