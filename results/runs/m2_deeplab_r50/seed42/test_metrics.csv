@@ -1,0 +1,8 @@
+metric,value
+miou,0.712152
+mdice,0.825020
+pixel_acc,0.903696
+mean_class_acc,0.844376
+flooded_miou,0.683162
+n_images,448
+best_epoch,80

@@ -1,0 +1,87 @@
+{
+  "started": "2026-12-14T23:59:30+07:00",
+  "model": "m3_deeplab_r34",
+  "model_id": "M3",
+  "seed": 42,
+  "status": "trained",
+  "pretrained": true,
+  "config_hash": "445517570d1f2eb7535480548a211a479229a8af3c5a9b69aaa786774460b2c7",
+  "fingerprint": {
+    "sha256": "dd1985b9d5481188887ad3e8815bdacda55601a37ec2b11deaefe73d49f870f4",
+    "split_list_sha256": {
+      "train": "61c0b5430a2e0af28cc7467c467071310a8b08198e2df3d2902e44861681de91",
+      "val": "08461160167b03d9b4d91ab55397016e4dc0340db1b9495f3c2a9cdf53dd3bd6",
+      "test": "8a87108c25a915cc3cd259cbb76f32487cab94d5a282882a58af3f694c121faf"
+    }
+  },
+  "git": {
+    "commit": "dc458b8ec89ebb27b2e5092537c6fd70ffdb8a9c",
+    "dirty": false
+  },
+  "system": {
+    "device": "cuda",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
+    "cpu_count": 20,
+    "python": "3.13.7",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "cudnn": 92400,
+    "segmentation_models_pytorch": "0.6.0",
+    "numpy": "2.5.4",
+    "opencv": "5.1.0",
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "gpu_vram_gb": 6.0
+  },
+  "amp": true,
+  "n_parameters": 22439770,
+  "steps_per_epoch": 361,
+  "batch_size": 4,
+  "max_epochs": 100,
+  "resumed_at": null,
+  "train_settings": {
+    "crop_size": 512,
+    "batch_size": 4,
+    "max_epochs": 100,
+    "amp": true,
+    "cudnn_benchmark": true,
+    "keep_last_checkpoint": false,
+    "optimizer": {
+      "name": "adamw",
+      "lr": 0.0003,
+      "weight_decay": 0.0001
+    },
+    "scheduler": {
+      "name": "cosine",
+      "warmup_epochs": 3
+    },
+    "early_stopping": {
+      "monitor": "val_miou",
+      "patience": 20
+    },
+    "loss": {
+      "ce_weight": 1.0,
+      "dice_weight": 1.0,
+      "ce_class_weights": false,
+      "dice_smooth": 1.0
+    }
+  },
+  "epochs_done": 100,
+  "best_epoch": 83,
+  "best_val_miou": 0.7240513775983158,
+  "train_seconds": 7154.9,
+  "updated": "2026-12-15T01:59:22+07:00",
+  "stop_reason": "max_epochs",
+  "stop_epoch": 100,
+  "finished": "2026-12-15T01:59:22+07:00",
+  "test": {
+    "miou": 0.6980467997571623,
+    "mdice": 0.8108153796813411,
+    "pixel_acc": 0.894672555582864,
+    "mean_class_acc": 0.844042722864631,
+    "flooded_miou": 0.674162981286484,
+    "n_images": 448,
+    "best_epoch": 83,
+    "evaluated": "2026-12-15T15:57:43+07:00"
+  }
+}

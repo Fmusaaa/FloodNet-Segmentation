@@ -1,0 +1,23 @@
+ref,model,classes,split,input,eval_split,miou_percent,source,note
+rahnemoonfar,ENet,9,70% latih / 30% val+test (pembagian paper),resize 713×713,test,42.61,Tabel 4 (arXiv 2012.02951v1),9 kelas tanpa Background; epoch & loss tidak disebut; versi IEEE Access tidak terbaca
+rahnemoonfar,DeepLabV3+,9,70% latih / 30% val+test (pembagian paper),resize 713×713,test,61.53,Tabel 4 (arXiv 2012.02951v1),"backbone tidak disebut; LR awal 0,01 poly"
+rahnemoonfar,PSPNet (ResNet-101),9,70% latih / 30% val+test (pembagian paper),resize 713×713,test,79.69,Tabel 4 (arXiv 2012.02951v1),terbaik di semua kelas menurut paper; kendaraan & kolam paling sulit
+khan,U-Net,9,70/30 (strategi paper FloodNet),crop 512×512,val,50.84,"Tabel 3 + bagian Experiment Results, teks lengkap MDPI (dicek 16 Des 2026); 70% latih, 30% validasi, tanpa set uji terpisah",baseline pralatih di-fine-tune; 200 sampel per kelas + augmentasi
+khan,DeepLabv3+,9,70/30 (strategi paper FloodNet),crop 512×512,val,58.61,"Tabel 3 + bagian Experiment Results, teks lengkap MDPI (dicek 16 Des 2026); 70% latih, 30% validasi, tanpa set uji terpisah",idem
+khan,PSPNet,9,70/30 (strategi paper FloodNet),crop 512×512,val,80.35,"Tabel 3 + bagian Experiment Results, teks lengkap MDPI (dicek 16 Des 2026); 70% latih, 30% validasi, tanpa set uji terpisah",idem
+khan,Res-inception U-shape (usulan),9,70/30 (strategi paper FloodNet),crop 512×512,val,84.72,"Tabel 3 + bagian Experiment Results, teks lengkap MDPI (dicek 16 Des 2026); 70% latih, 30% validasi, tanpa set uji terpisah","100 epoch, SGD, loss CE + Dice"
+icrai2023,SegFormer,tidak disebut,tidak disebut,tidak disebut,tidak disebut,82.22,abstrak,"juga membandingkan UNet, SegNet, PSPNet, DeepLabv3+ (angka di teks lengkap, belum terbaca)"
+shaheen,SwinSegFormer,tidak disebut,tidak disebut,tidak disebut,val,75.1,abstrak,teks lengkap IEEE tidak terbaca
+preetha,Swin Transformer + decoder ringan,10,tidak disebut,224×224,val,84.1,"teks lengkap (Scientific Reports, dicek 31 Des 2026)",dengan DenseCRF dan TTA; praproses CLAHE + filter bilateral
+floodlens2026,"UNet++ (EfficientNet-B4), semi-supervised",10,tidak disebut,tidak disebut,val,77.0,abstrak,"memakai >1000 foto tak berlabel (pseudo-label); abstrak memberi 0,77"
+ic2sda2025,U-Net (ResNet-50),10,resmi 1445/450/448 (teks juga menyebut hanya 398 foto latih berlabel; tidak konsisten),256×256,val,37.7,Tabel III (PDF),"satu run, CE, AdamW, batch 32, ±60 epoch; teks grafik menyebut val mIoU U-Net berosilasi 0,50–0,54, tidak cocok dengan tabel"
+ic2sda2025,DeepLabV3+ (ResNet-50),10,resmi 1445/450/448 (teks juga menyebut hanya 398 foto latih berlabel; tidak konsisten),256×256,val,67.8,Tabel III (PDF),"satu run; tanpa angka test, seed ganda, atau uji statistik; recall Vehicle 37,6% (U-Net 3%)"
+aydin2026,U-Net (ResNet-34),10,acak 70/15/15 (bukan resmi),resize 512×512,tidak disebut,54.99,"Tabel 2 (PDF), rerata IoU per kelas dihitung ulang dan cocok","batch 2, Adam lr 1e-4, CE; himpunan evaluasi tabel tidak disebut tegas; U-Net IoU 0 pada Vehicle dan Pool"
+aydin2026,DeepLabV3+ (ResNet-34),10,acak 70/15/15 (bukan resmi),resize 512×512,tidak disebut,68.87,"Tabel 2 (PDF), rerata IoU per kelas dihitung ulang dan cocok","batch 2, Adam lr 1e-4, CE; himpunan evaluasi tabel tidak disebut tegas; U-Net IoU 0 pada Vehicle dan Pool"
+aydin2026,DeepLabV3+ (ResNet-50),10,acak 70/15/15 (bukan resmi),resize 512×512,tidak disebut,64.46,"Tabel 2 (PDF), rerata IoU per kelas dihitung ulang dan cocok","batch 2, Adam lr 1e-4, CE; himpunan evaluasi tabel tidak disebut tegas; U-Net IoU 0 pada Vehicle dan Pool"
+ini,U-Net + ResNet-34,10,resmi 1445 / 450 / 448,crop 512 dari 1024×768; uji 1024×768,test,65.674451343576,T1/T2,rerata ± sd 3 seed
+ini,U-Net + ResNet-34,9,resmi 1445 / 450 / 448,crop 512 dari 1024×768; uji 1024×768,test,72.44831997680956,T1/T2,"tanpa Background, eksploratif (post-hoc)"
+ini,DeepLabV3+ + ResNet-50,10,resmi 1445 / 450 / 448,crop 512 dari 1024×768; uji 1024×768,test,70.30757434367524,T1/T2,rerata ± sd 3 seed
+ini,DeepLabV3+ + ResNet-50,9,resmi 1445 / 450 / 448,crop 512 dari 1024×768; uji 1024×768,test,74.50436167562594,T1/T2,"tanpa Background, eksploratif (post-hoc)"
+ini,DeepLabV3+ + ResNet-34,10,resmi 1445 / 450 / 448,crop 512 dari 1024×768; uji 1024×768,test,69.15428527576182,T1/T2,rerata ± sd 3 seed
+ini,DeepLabV3+ + ResNet-34,9,resmi 1445 / 450 / 448,crop 512 dari 1024×768; uji 1024×768,test,73.82688729649982,T1/T2,"tanpa Background, eksploratif (post-hoc)"

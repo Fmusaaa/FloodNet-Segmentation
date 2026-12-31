@@ -51,6 +51,17 @@ M. Rahnemoonfar, T. Chowdhury, A. Sarkar, D. Varshney, M. Yari, R. R. Murphy, "F
 Aerial Imagery Dataset for Post Flood Scene Understanding," *IEEE Access*, vol. 9, pp. 89644–89654, 2021,
 doi: 10.1109/ACCESS.2021.3090981.
 
+## Hasil yang disertakan
+
+| Folder | Isi |
+|---|---|
+| `results/splits/`, `results/data/` | Daftar pembagian data dan ringkasan pemeriksaan dataset |
+| `results/runs/<model>/seed<n>/` | Per run: `run_info.json` (pengaturan, versi, perangkat), `history.csv` (per epoch), metrik dan confusion matrix test |
+| `results/efficiency/`, `results/exploratory/` | Ukuran model, latensi, dan analisis tambahan |
+| `results/report/` | Tabel T0–T7, grafik G2–G8, `RINGKASAN.md` |
+
+Tidak disertakan karena besar: dataset, cache, checkpoint (`best.pt`, ±884 MB untuk 9 run), dan gambar prediksi.
+
 ## Perintah
 
 | Perintah | Fungsi | Tersedia |

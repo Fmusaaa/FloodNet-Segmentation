@@ -1,10 +1,16 @@
 # --- Data & hasil besar (aturan keras #5: jangan commit dataset, checkpoint, hasil mentah besar) ---
 # Awalan "/" = hanya folder di akar proyek (bukan src/floodnet_seg/data/).
 /data/
-# Hasil: hanya ringkasan kecil yang di-commit (ringkasan data & daftar split).
+# Hasil: hanya berkas kecil yang di-commit (ringkasan data, daftar split, metrik per run, laporan).
 /results/*
 !/results/data/
 !/results/splits/
+!/results/efficiency/
+!/results/exploratory/
+!/results/report/
+# Hasil per run: hanya berkas kecil (riwayat latih, metrik, confusion matrix); prediksi PNG & checkpoint tidak.
+!/results/runs/
+/results/runs/**/predictions/
 /results_smoke/
 *.pt
 *.pth

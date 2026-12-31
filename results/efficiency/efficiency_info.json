@@ -1,0 +1,26 @@
+{
+  "measured": "2026-12-15T15:56:15+07:00",
+  "config_hash": "824a11e02771d02d5fde095e65d90014b36b5d5f5066a4664493bcc59b2c8317",
+  "settings": {
+    "warmup_iters": 5,
+    "timed_iters": 30,
+    "batch_size": 1
+  },
+  "cpu_threads": 14,
+  "flop_convention": "1 MAC = 2 FLOP (torch.utils.flop_counter)",
+  "system": {
+    "device": "cuda",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
+    "cpu_count": 20,
+    "python": "3.13.7",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "cudnn": 92400,
+    "segmentation_models_pytorch": "0.6.0",
+    "numpy": "2.5.4",
+    "opencv": "5.1.0",
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "gpu_vram_gb": 6.0
+  }
+}
