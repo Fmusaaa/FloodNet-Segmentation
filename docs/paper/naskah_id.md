@@ -6,9 +6,9 @@ affiliations:
   - "¹ [Nama Departemen, Nama Universitas, Kota, Kode Pos, Negara]"
 contact: "E-mail: [penulis.pertama@universitas.ac.id]  |  *[penulis.korespondensi@universitas.ac.id]"
 dateline: "Tanggal naskah: 31 Desember 2026"
-keywords: [DeepLabV3+, FloodNet, segmentasi semantik, U-Net, wahana udara nirawak]
+keywords: [DeepLabV3+, drone, FloodNet, segmentasi semantik, U-Net]
 abstract: >-
-  Citra udara yang diambil dengan wahana udara nirawak (unmanned aerial vehicle, UAV) setelah banjir membantu
+  Citra udara yang diambil dengan drone (unmanned aerial vehicle, UAV) setelah banjir membantu
   penilaian kerusakan secara cepat, tetapi
   perbandingan arsitektur segmentasi pada data ini umumnya hanya memakai satu kali pelatihan dan protokol yang tidak
   setara. Penelitian ini bertujuan menentukan apakah DeepLabV3+ mengungguli U-Net untuk segmentasi semantik
@@ -38,7 +38,7 @@ resolusi spasialnya terlalu kasar untuk membedakan jalan tergenang dari jalan ya
 alternatif pembelajaran mesin bagi model hidrodinamika yang mahal komputasinya mulai banyak dikaji untuk pemetaan
 genangan [@silwal].
 
-Wahana udara nirawak (unmanned aerial vehicle, UAV), atau drone, menutup celah ini karena dapat mengambil citra
+Drone (unmanned aerial vehicle, UAV) menutup celah ini karena dapat mengambil citra
 beresolusi sentimeter tidak lama setelah bencana [@munawar]. Jaringan saraf konvolusional (CNN) untuk segmentasi semantik merupakan cara paling praktis untuk
 mengubah citra tersebut menjadi peta air, bangunan rusak, dan jalan terputus [@adikari], dan kondisi lapangan mendukung
 model yang dapat berjalan dekat sensor karena infrastruktur cloud mungkin tidak tersedia [@hernandez]. FloodNet, dataset
