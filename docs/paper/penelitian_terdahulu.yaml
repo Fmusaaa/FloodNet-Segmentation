@@ -1,0 +1,61 @@
+# Tabel penelitian terdahulu di Bagian 2.4 naskah (panduan penulisan: penulis, metode, data, hasil, keterbatasan).
+# Hanya memuat hal yang benar-benar dibaca: kolom `checked` mengikuti docs/paper/referensi.yaml. Untuk studi yang
+# hanya dibaca abstraknya, keterbatasan ditulis sebatas yang tampak dari abstrak. Angka hasil sama dengan
+# literatur_floodnet.yaml / referensi.yaml. Penulis & tahun diambil dari references_verified.json.
+# Desimal ditulis dengan titik; versi Indonesia diubah menjadi koma oleh kode.
+
+- ref: rahnemoonfar
+  checked: teks lengkap (arXiv)
+  method: {en: "ENet, DeepLabV3+, PSPNet", id: "ENet, DeepLabV3+, PSPNet"}
+  data: {en: "FloodNet, 9 classes, 713 × 713 px", id: "FloodNet, 9 kelas, 713 × 713 piksel"}
+  result: {en: "Test mIoU 42.61%, 61.53%, and 79.69%", id: "mIoU uji 42.61%, 61.53%, dan 79.69%"}
+  limit: {en: "DeepLabV3+ encoder not stated; no repeated runs or statistical test", id: "Encoder DeepLabV3+ tidak disebut; tanpa pelatihan berulang atau uji statistik"}
+- ref: khan
+  checked: teks lengkap
+  method: {en: "Multi-scale U-shaped network versus U-Net, DeepLabV3+, and PSPNet", id: "Jaringan berbentuk U multi-skala dibanding U-Net, DeepLabV3+, dan PSPNet"}
+  data: {en: "FloodNet, 9 classes, 512 × 512 px crops, 70/30 split", id: "FloodNet, 9 kelas, potongan 512 × 512 piksel, pembagian 70/30"}
+  result: {en: "Validation mIoU 84.72% (proposed), 50.84% (U-Net), 58.61% (DeepLabV3+)", id: "mIoU validasi 84.72% (usulan), 50.84% (U-Net), 58.61% (DeepLabV3+)"}
+  limit: {en: "No separate test set; single run; no statistical test", id: "Tanpa data uji terpisah; satu kali pelatihan; tanpa uji statistik"}
+- ref: icrai2023
+  checked: abstrak
+  method: {en: "SegFormer versus UNet, SegNet, PSPNet, and DeepLabV3+", id: "SegFormer dibanding UNet, SegNet, PSPNet, dan DeepLabV3+"}
+  data: {en: "FloodNet and RescueNet", id: "FloodNet dan RescueNet"}
+  result: {en: "SegFormer best, mIoU 82.22% on FloodNet", id: "SegFormer terbaik, mIoU 82.22% pada FloodNet"}
+  limit: {en: "Evaluation split and number of runs not stated in the abstract", id: "Himpunan evaluasi dan jumlah pelatihan tidak disebut di abstrak"}
+- ref: shaheen
+  checked: abstrak
+  method: {en: "SwinSegFormer", id: "SwinSegFormer"}
+  data: {en: "FloodNet", id: "FloodNet"}
+  result: {en: "Validation mIoU 75.1%", id: "mIoU validasi 75.1%"}
+  limit: {en: "Only a validation score in the abstract", id: "Hanya skor validasi di abstrak"}
+- ref: preetha
+  checked: abstrak
+  method: {en: "Swin Transformer with a lightweight decoder, DenseCRF, and test-time augmentation", id: "Swin Transformer dengan decoder ringan, DenseCRF, dan augmentasi saat uji"}
+  data: {en: "FloodNet, 10 classes, 224 × 224 px", id: "FloodNet, 10 kelas, 224 × 224 piksel"}
+  result: {en: "Validation mIoU 84.1%", id: "mIoU validasi 84.1%"}
+  limit: {en: "Small input size; only a validation score in the abstract", id: "Ukuran input kecil; hanya skor validasi di abstrak"}
+- ref: floodlens2026
+  authors: {en: "Manaswini and Raghesh Krishnan K", id: "Manaswini dan Raghesh Krishnan K"}
+  checked: abstrak
+  method: {en: "Semi-supervised UNet++ (ResNet-34, EfficientNet-B4)", id: "UNet++ semi-supervised (ResNet-34, EfficientNet-B4)"}
+  data: {en: "FloodNet, 10 classes, plus unlabelled images", id: "FloodNet, 10 kelas, ditambah citra tanpa label"}
+  result: {en: "Validation mIoU about 77%", id: "mIoU validasi sekitar 77%"}
+  limit: {en: "Only a validation score in the abstract", id: "Hanya skor validasi di abstrak"}
+- ref: ic2sda2025
+  checked: teks lengkap
+  method: {en: "U-Net versus DeepLabV3+, both with ResNet-50", id: "U-Net dibanding DeepLabV3+, keduanya dengan ResNet-50"}
+  data: {en: "FloodNet, 10 classes, 256 × 256 px", id: "FloodNet, 10 kelas, 256 × 256 piksel"}
+  result: {en: "Validation mIoU 37.7% (U-Net) and 67.8% (DeepLabV3+)", id: "mIoU validasi 37.7% (U-Net) dan 67.8% (DeepLabV3+)"}
+  limit: {en: "Single run; no test score; no statistical test", id: "Satu kali pelatihan; tanpa skor uji; tanpa uji statistik"}
+- ref: mahmoudnia
+  checked: abstrak
+  method: {en: "U-Net, U-Net++, DeepLabV3+, and FPN, all with ResNet-34", id: "U-Net, U-Net++, DeepLabV3+, dan FPN, semuanya dengan ResNet-34"}
+  data: {en: "Earth Surface Water Dataset (satellite)", id: "Earth Surface Water Dataset (satelit)"}
+  result: {en: "DeepLabV3+ best, IoU 95.5%; U-Net 93.52%", id: "DeepLabV3+ terbaik, IoU 95.5%; U-Net 93.52%"}
+  limit: {en: "Water bodies only; no post-flood UAV scenes", id: "Hanya badan air; tanpa citra UAV pascabanjir"}
+- ref: controlled2026
+  checked: abstrak
+  method: {en: "U-Net, DeepLabV3, and DeepLabV3+, all with ResNet-34; three seeds; Wilcoxon tests", id: "U-Net, DeepLabV3, dan DeepLabV3+, semuanya dengan ResNet-34; tiga seed; uji Wilcoxon"}
+  data: {en: "372 agricultural UAV tiles, 6 classes", id: "372 tile UAV pertanian, 6 kelas"}
+  result: {en: "mIoU 70.6%, 70.8%, and 71.2%; no significant difference", id: "mIoU 70.6%, 70.8%, dan 71.2%; tidak berbeda signifikan"}
+  limit: {en: "No flood imagery; one encoder only", id: "Bukan citra banjir; hanya satu encoder"}

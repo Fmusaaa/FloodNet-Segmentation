@@ -11,7 +11,8 @@ from typing import Any
 from floodnet_seg.paper.manuscript import Manuscript
 from floodnet_seg.paper.references import Record, check_rules
 
-PLACEHOLDER_MARKS = ("TODO", "XX.X", "[ Figure", "Lastname", "Paper Title:", "Write the abstract", "Theme / Sub-topic")
+PLACEHOLDER_MARKS = ("TODO", "XX.X", "[ Figure", "Lastname", "Paper Title:", "Write the abstract", "Theme / Sub-topic",
+                     "DD Month", "[X]", "[Year]", "XXXX-XXXX", "10.xxxxx", "@university.edu", "@universitas.ac.id")
 
 
 @dataclass
@@ -111,8 +112,18 @@ def check_manuscript(ms: Manuscript, rules: dict[str, Any], refs: list[Record], 
     r.add("Urutan daftar pustaka = urutan sitasi pertama", f"{len(ms.citation_order)} rujukan", True)
 
     left = sorted({m for m in PLACEHOLDER_MARKS if re.search(rf"(?<!\w){re.escape(m)}(?!\w)", full_text)})
-    author_fields = " ".join(str(meta.get(k, "")) for k in ("authors", "affiliations", "contact", "dateline"))
+    author_fields = " ".join([*(str(meta.get(k, "")) for k in ("authors", "contact", "dateline")),
+                              *map(str, meta.get("affiliations", []))])
     r.add("Isian nama/afiliasi/e-mail penulis", "belum diisi" if "[" in author_fields else "terisi",
           "[" not in author_fields, blocking=False)
+    marked = re.search(r"\^[^^]*\*[^^]*\^", str(meta.get("authors", ""))) and "*" in str(meta.get("contact", ""))
+    r.add("Penulis korespondensi ditandai (*) dan punya e-mail", "ya" if marked else "belum", bool(marked), blocking=False)
+    r.add("Kontribusi penulis", "terisi" if meta.get("contributions") else "belum diisi", bool(meta.get("contributions")),
+          blocking=False)
+    other = meta.get("other_abstract")
+    if other is not None:
+        n_other = words(str(other))
+        r.add(f"Abstrak bahasa kedua {rules['abstract_min_words']}–{rules['abstract_max_words']} kata", n_other,
+              rules["abstract_min_words"] <= n_other <= rules["abstract_max_words"])
     r.add("Tidak ada sisa teks contoh template", ", ".join(left) or "-", not left)
     return r

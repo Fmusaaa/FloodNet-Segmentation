@@ -26,6 +26,7 @@ manuscript:
   report_dir: results/report       # sumber angka: CSV `floodnet report`
   output_dir: results/paper        # docx + gambar + laporan cek (dibangun ulang, tidak di-commit)
   check_report: docs/paper/CEK_NASKAH.md
+  prior_work: docs/paper/penelitian_terdahulu.yaml   # isi tabel penelitian terdahulu (Bagian 2.4)
   authors_local: docs/paper/penulis.local.yaml   # isian nama/afiliasi/e-mail asli; TIDAK di-commit (.gitignore)
   figure_dpi: 300                  # template AICT: minimal 300 DPI
   figure_render_dpi: 330           # DPI saat menggambar: gambar terlebar (G1) tetap >= 300 DPI efektif pada 160 mm
@@ -36,7 +37,8 @@ manuscript:
   abstract_min_words: 150
   abstract_max_words: 250
   keywords_min: 5
-  keywords_max: 10
+  keywords_max: 5                  # irisan template AICT (5-10) dan panduan penulisan mata kuliah (3-5)
+  system_ram_gb: 16                # RAM laptop uji (tidak tercatat di run_info.json; dicek dari Windows, 31 Des 2026)
   intro_min_paragraphs: 4
   intro_max_paragraphs: 6
   related_min_subsections: 2
@@ -51,6 +53,18 @@ manuscript:
     color: "000000"                # garis, teks judul kolom, dan keterangan tabel
     outer_rule_size: 12            # garis atas & bawah tabel, 1/8 pt (12 = 1,5 pt)
     header_rule_size: 6            # garis di bawah baris judul kolom (0,75 pt)
+
+  # Panduan penulisan: "istilah asing dicetak miring". Hanya naskah Indonesia; nama diri (U-Net, Dice, nama kelas) tidak.
+  # Istilah lebih panjang didahulukan; huruf besar/kecil diabaikan; "encoder-nya" -> hanya "encoder" yang miring.
+  italic_terms_id: [atrous spatial pyramid pooling, mean intersection over union, attention, augmentation, backbone,
+    baseline, batch, blur, bootstrap, cache, checkpoint, cloud, commit, confusion matrix, cosine annealing, cross-entropy,
+    crop, dataset, decoder, downsampling, drone, early stopping, embedded, encoder, ensemble, epoch, fine-tuned, flip,
+    forward pass, frame, ground truth, head, k-fold, hue, loss, mask, multi-loss, multiply–accumulate, one-hot, optimizer, output stride, overfitting, padding,
+    patience, pooling, post hoc, prompt, rank-biserial, real-time, recall, residual, run, seed, semi-supervised, separable,
+    skip connection, skip, soft, softmax, stride, tap, thread, tile, transformer, upsampling, version control, warmup,
+    weight decay, atrous]
+  proper_names_id: [Swin Transformer, Mask R-CNN, Earth Surface Water Dataset, Attention U-Net]   # nama diri: tidak dimiringkan
+  table_keep_together_max_rows: 12  # tabel sampai sekian baris tidak boleh terpotong antarhalaman
 
 explainer:                         # docs/PENJELASAN.md (F9, PRD §15): angka diisi dari laporan seperti naskah
   source: docs/penjelasan_sumber.md

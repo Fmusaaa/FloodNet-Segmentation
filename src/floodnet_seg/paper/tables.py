@@ -1,13 +1,14 @@
 """Tabel paper (F8) dibangun dari angka laporan (``facts``); judul kolom dalam bahasa naskah.
 
 Label tabel (dipakai ``@table LABEL`` di naskah): ``setup``, ``main``, ``perclass``, ``stats``, ``efficiency``,
-``literature``.
+``literature``, ``prior`` (penelitian terdahulu), ``prf`` (presisi/recall/F1 per kelas).
 """
 
 from __future__ import annotations
 
 import re
 from collections.abc import Callable
+from typing import Any
 
 from floodnet_seg.config import ProjectConfig
 from floodnet_seg.paper.docx_writer import TableSpec
@@ -21,7 +22,7 @@ COMPARISONS = ("M2-M1", "M3-M1", "M2-M3")
 H: dict[str, dict[str, str]] = {
     "en": {
         "item": "Item", "value": "Value", "model": "Model", "miou": "mIoU (%)", "ci": "95% CI (%)",
-        "mdice": "mDice (%)", "pacc": "Pixel acc. (%)", "macc": "Mean class acc. (%)", "class": "Class",
+        "mdice": "F1 = mDice (%)", "pacc": "Pixel acc. (%)", "prec": "Precision (%)", "rec": "Recall (%)", "class": "Class",
         "share": "Test pixels (%)", "iou": "IoU {m} (%)", "diff": "Δ M2−M1 (pp)", "diff3": "Δ M3−M1 (pp)", "comparison": "Comparison",
         "factor": "Factor", "dmiou": "Δ mIoU (pp)", "wlt": "Wins / losses / ties", "pholm": "p (Holm)",
         "r": "r (rank-biserial)", "params": "Params (M)", "gflops": "GFLOPs", "gpu": "GPU latency (ms)",
@@ -29,10 +30,12 @@ H: dict[str, dict[str, str]] = {
         "eval": "Evaluated on", "input": "Input (px)", "main": "total (main)", "decoder": "decoder",
         "encoder": "encoder depth", "this": "This study", "val": "val", "test": "test", "unknown": "n/r",
         "single": "single run", "seeds": "mean of {n} seeds", "head": "DeepLabV3+ head",
+        "fps_gpu": "GPU FPS", "fps_cpu": "CPU FPS", "method": "Method", "data": "Data", "result": "Main result",
+        "limit": "Limitation", "p": "P", "rc": "R",
     },
     "id": {
         "item": "Butir", "value": "Nilai", "model": "Model", "miou": "mIoU (%)", "ci": "CI 95% (%)",
-        "mdice": "mDice (%)", "pacc": "Akurasi piksel (%)", "macc": "Rerata akurasi kelas (%)", "class": "Kelas",
+        "mdice": "F1 = mDice (%)", "pacc": "Akurasi piksel (%)", "prec": "Presisi (%)", "rec": "Recall (%)", "class": "Kelas",
         "share": "Piksel uji (%)", "iou": "IoU {m} (%)", "diff": "Δ M2−M1 (poin)", "diff3": "Δ M3−M1 (poin)", "comparison": "Perbandingan",
         "factor": "Faktor", "dmiou": "Δ mIoU (poin)", "wlt": "Menang / kalah / seri", "pholm": "p (Holm)",
         "r": "r (rank-biserial)", "params": "Parameter (juta)", "gflops": "GFLOPs", "gpu": "Latensi GPU (ms)",
@@ -40,6 +43,8 @@ H: dict[str, dict[str, str]] = {
         "eval": "Dievaluasi di", "input": "Input (px)", "main": "total (utama)", "decoder": "decoder",
         "encoder": "kedalaman encoder", "this": "Penelitian ini", "val": "val", "test": "uji", "unknown": "t/d",
         "single": "satu kali pelatihan", "seeds": "rerata {n} seed", "head": "head DeepLabV3+",
+        "fps_gpu": "FPS GPU", "fps_cpu": "FPS CPU", "method": "Metode", "data": "Data", "result": "Hasil utama",
+        "limit": "Keterbatasan", "p": "P", "rc": "R",
     },
 }
 
@@ -51,7 +56,35 @@ def _clean_cpu(name: str) -> str:
     return re.sub(r"\s+", " ", name).strip()
 
 
-def build_tables(cfg: ProjectConfig, facts: Facts, lang: str, cite: Callable[[str], str]) -> dict[str, TableSpec]:
+def _prior_study(record: Any, lang: str, number: str) -> str:
+    """"Khan dan Basalamah (2023) [14]" / "Rahnemoonfar et al. (2021) [10]" dari metadata terverifikasi."""
+    names = [family for _, family in record.authors]
+    joiner = " and " if lang == "en" else " dan "
+    et_al = " et al." if lang == "en" else " dkk."
+    who = names[0] if len(names) == 1 else joiner.join(names) if len(names) == 2 else names[0] + et_al
+    return f"{who} ({record.year}) {number}"
+
+
+def build_prior_table(prior: list[dict[str, Any]], records: dict[str, Any], lang: str,
+                      cite: Callable[[str], str]) -> TableSpec:
+    """Tabel penelitian terdahulu: penulis, metode, data, hasil, keterbatasan (``penelitian_terdahulu.yaml``)."""
+    h = H[lang]
+    rows = []
+    for r in prior:
+        result = str(r["result"][lang])
+        if lang == "id":
+            result = re.sub(r"(\d)\.(\d)", r"\1,\2", result)
+        who = r.get("authors", {}).get(lang)      # nama yang tidak wajar di metadata Crossref ditulis manual
+        study = (f"{who} ({records[r['ref']].year}) {cite(r['ref'])}" if who
+                 else _prior_study(records[r["ref"]], lang, cite(r["ref"])))
+        rows.append([study, r["method"][lang], r["data"][lang], result,
+                     r["limit"][lang]])
+    return TableSpec([h["study"], h["method"], h["data"], h["result"], h["limit"]], rows, [1.35, 1.7, 1.45, 1.6, 1.6],
+                     left_cols=(0, 1, 2, 3, 4))
+
+
+def build_tables(cfg: ProjectConfig, facts: Facts, lang: str, cite: Callable[[str], str],
+                 ram_gb: int) -> dict[str, TableSpec]:
     """``cite(kunci)`` -> nomor sitasi "[n]" sesuai urutan naskah."""
     h = H[lang]
     f = lambda key, spec: fmt(facts.raw(key), spec, lang)  # noqa: E731
@@ -62,7 +95,7 @@ def build_tables(cfg: ProjectConfig, facts: Facts, lang: str, cite: Callable[[st
     b = cfg.base
     tr, aug = b.train, b.augment
     rows_setup = [
-        ["Hardware" if lang == "en" else "Perangkat keras", f"{facts.raw('S.gpu')} ({f('S.gpu_vram_gb', 'f0')} GB), {_clean_cpu(str(facts.raw('S.cpu')))}"],
+        ["Hardware" if lang == "en" else "Perangkat keras", f"{facts.raw('S.gpu')} ({f('S.gpu_vram_gb', 'f0')} GB), {_clean_cpu(str(facts.raw('S.cpu')))}, {ram_gb} GB RAM"],
         ["Software" if lang == "en" else "Perangkat lunak",
          f"Python {facts.raw('S.python')}, PyTorch {facts.raw('S.torch')}, CUDA {facts.raw('S.cuda')}, "
          f"segmentation-models-pytorch {facts.raw('S.segmentation_models_pytorch')}"],
@@ -99,9 +132,15 @@ def build_tables(cfg: ProjectConfig, facts: Facts, lang: str, cite: Callable[[st
     for m in MODELS:
         rows.append([f"{m} {facts.raw(f'M.{m}.display')}", pm(m, "miou"),
                      f"{f(f'T1.{m}.miou_ci_low', 'pct2')}–{f(f'T1.{m}.miou_ci_high', 'pct2')}",
-                     pm(m, "mdice"), pm(m, "pixel_acc"), pm(m, "mean_class_acc")])
-    tables["main"] = TableSpec([h["model"], h["miou"], h["ci"], h["mdice"], h["pacc"], h["macc"]], rows,
-                               [2.4, 1.4, 1.3, 1.4, 1.4, 1.5], best_rows=(best,))
+                     *[f"{f(f'P.{m}.{k}_mean', 'pct2')} ± {f(f'P.{m}.{k}_sd', 'pct2')}"
+                       for k in ("precision", "recall", "f1")], pm(m, "pixel_acc")])
+    tables["main"] = TableSpec([h["model"], h["miou"], h["ci"], h["prec"], h["rec"], h["mdice"], h["pacc"]], rows,
+                               [1.9, 1.35, 1.35, 1.35, 1.35, 1.4, 1.35], best_rows=(best,))
+
+    rows = [[name, *[f(f"P.{m}.{name}.{k}", "pct1") for m in MODELS for k in ("precision", "recall", "f1")]]
+            for name in cfg.classes.names]
+    tables["prf"] = TableSpec([h["class"], *[f"{m} {k}" for m in MODELS for k in (h["p"], h["rc"], "F1")]], rows,
+                              [2.0, *[0.9] * 9])
 
     rows = []
     for name in cfg.classes.names:
@@ -129,11 +168,12 @@ def build_tables(cfg: ProjectConfig, facts: Facts, lang: str, cite: Callable[[st
     rows = []
     for m in MODELS:
         rows.append([f"{m} {facts.raw(f'M.{m}.display')}", f(f"T4.{m}.parameters_million", "f2"),
-                     f(f"T4.{m}.gflops", "f1"), f(f"T4.{m}.accel_ms_median", "f1"), f(f"T4.{m}.cpu_ms_median", "f0"),
+                     f(f"T4.{m}.gflops", "f1"), f(f"T4.{m}.accel_ms_median", "f1"), f(f"X.{m}.fps_accel", "f1"),
+                     f(f"T4.{m}.cpu_ms_median", "f0"), f(f"X.{m}.fps_cpu", "f1"),
                      f"{f(f'T4.{m}.train_hours_mean', 'f2')} ± {f(f'T4.{m}.train_hours_sd', 'f2')}"])
     fastest = min(range(len(MODELS)), key=lambda i: facts.raw(f"T4.{MODELS[i]}.accel_ms_median"))
-    tables["efficiency"] = TableSpec([h["model"], h["params"], h["gflops"], h["gpu"], h["cpu"], h["train"]], rows,
-                                     [2.4, 1.1, 1.0, 1.3, 1.3, 1.4], best_rows=(fastest,))
+    tables["efficiency"] = TableSpec([h["model"], h["params"], h["gflops"], h["gpu"], h["fps_gpu"], h["cpu"], h["fps_cpu"], h["train"]], rows,
+                                     [2.0, 1.1, 0.95, 1.1, 0.7, 1.1, 0.7, 1.35], best_rows=(fastest,))
 
     lit = read_csv(cfg.base.paths.results_root / "report" / "tables" / "T7_literatur.csv")
     rows = []

@@ -35,7 +35,8 @@ def main() -> int:
     cfg = load_config()
     exploratory = yaml.safe_load((ROOT / "configs" / "exploratory.yaml").read_text(encoding="utf-8"))
     facts = load_facts(cfg, ROOT / rules["report_dir"], ROOT / exploratory["output"])
-    add_analysis_facts(facts, analyze_test(cfg, collect_results(cfg)))
+    results = collect_results(cfg)
+    add_analysis_facts(facts, analyze_test(cfg, results), results)
     source = (ROOT / spec["source"]).read_text(encoding="utf-8")
     try:
         text = PLACEHOLDER.sub(lambda m: fmt(facts.raw(m.group(1).strip()), m.group(2).strip(), LANG), source)

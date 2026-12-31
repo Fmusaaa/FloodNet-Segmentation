@@ -13,6 +13,7 @@ Kunci mentah:
 - ``M.<M>.display``: nama model.
 - ``L.<M>.{f2n,n2f}``: kebocoran piksel tergenang -> tidak tergenang dan sebaliknya (dari analisis test,
   lihat :func:`add_analysis_facts`).
+- ``P.<M>...``: presisi, recall, F1 (makro dan per kelas) dari confusion matrix test, lihat :func:`add_analysis_facts`.
 - ``S.<kunci>``: sistem & pengaturan pengukuran efisiensi (``results/efficiency/efficiency_info.json``).
 """
 
@@ -141,6 +142,7 @@ def derived(v: dict[str, Any]) -> dict[str, Any]:
     for mid in ("M1", "M2", "M3"):
         out[f"X.{mid}.val_minus_test"] = v[f"T0.{mid}.best_val_miou_mean"] - v[f"T1.{mid}.miou_mean"]
         out[f"X.{mid}.fps_accel"] = 1000.0 / v[f"T4.{mid}.accel_ms_median"]
+        out[f"X.{mid}.fps_cpu"] = 1000.0 / v[f"T4.{mid}.cpu_ms_median"]
     out["X.bg_share_of_gain"] = 1 - out["X.diff9.M2-M1"] / total
     return out
 
@@ -189,9 +191,35 @@ def fmt(value: Any, spec: str, lang: str) -> str:
     raise FactError(f"Format tidak dikenal: {spec}")
 
 
-def add_analysis_facts(facts: Facts, ta: Any) -> None:
-    """Tambah angka yang hanya ada di analisis test (``TestAnalysis``), bukan di CSV laporan."""
+def add_analysis_facts(facts: Facts, ta: Any, results: Any = None) -> None:
+    """Tambah angka yang hanya ada di analisis test (``TestAnalysis``), bukan di CSV laporan.
+
+    Bila ``results`` (``ExperimentResults``) diberikan, tambah juga presisi/recall/F1 (PRD §20 v2.2):
+    ``P.<M>.{precision,recall,f1}_{mean,sd}`` = rerata makro per run, lalu rerata & sd atas seed;
+    ``P.<M>.<kelas>.{precision,recall,f1}`` = rerata seed. Dihitung dari confusion matrix test yang sudah tersimpan.
+    """
+    if results is not None:
+        _add_precision_recall(facts, ta, results)
     for model, leak in ta.flood_leak.items():
         mid = ta.models[model].model_id
         facts.values[f"L.{mid}.f2n"] = leak["flooded_to_non_flooded"]
         facts.values[f"L.{mid}.n2f"] = leak["non_flooded_to_flooded"]
+
+
+def _add_precision_recall(facts: Facts, ta: Any, results: Any) -> None:
+    import numpy as np
+
+    from floodnet_seg.evaluation.metrics import metrics_from_confusion
+
+    assert facts.cfg is not None
+    names = facts.cfg.classes.names
+    for model in results.models:
+        mid = ta.models[model].model_id
+        runs = [metrics_from_confusion(results.run(model, s).test.confusion) for s in results.seeds]
+        for key, attr in (("precision", "precision"), ("recall", "recall"), ("f1", "dice")):
+            per_class = np.stack([getattr(m, attr) for m in runs])      # S x C
+            macro = np.nanmean(per_class, axis=1)
+            facts.values[f"P.{mid}.{key}_mean"] = float(macro.mean())
+            facts.values[f"P.{mid}.{key}_sd"] = float(macro.std(ddof=1))
+            for name, value in zip(names, per_class.mean(axis=0), strict=True):
+                facts.values[f"P.{mid}.{name}.{key}"] = float(value)

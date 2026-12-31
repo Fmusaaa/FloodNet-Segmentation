@@ -86,15 +86,15 @@ def pipeline_diagram(cfg: ProjectConfig, split_counts: dict[str, int], path: Pat
             dec = "U-Net decoder\n(skip connections, 4 scales)"
         else:
             rates = "/".join(map(str, m.arch_params.get("decoder_atrous_rates", [])))
-            dec = f"DeepLabV3+ decoder\n(ASPP {rates}, OS {m.arch_params.get('encoder_output_stride', '')})"
+            dec = f"DeepLabV3+ head\n(ASPP {rates}, OS {m.arch_params.get('encoder_output_stride', '')})"
         enc = m.encoder_name.replace("resnet", "ResNet-")
         _box(ax, x, my, mw, mh, f"{mid}\n{m.display_name}", f"{dec}\n{enc} encoder ({m.encoder_weights})",
              edge=colors[mid], fill="white")
-    _arrow(ax, (mx["M1"] + mw, my + mh * 0.55), (mx["M3"], my + mh * 0.55), "decoder\neffect")
+    _arrow(ax, (mx["M1"] + mw, my + mh * 0.55), (mx["M3"], my + mh * 0.55), "head\neffect")
     _arrow(ax, (mx["M3"] + mw, my + mh * 0.55), (mx["M2"], my + mh * 0.55), "encoder\neffect")
     ax.annotate("", xy=(mx["M2"] + mw / 2, my - 0.005), xytext=(mx["M1"] + mw / 2, my - 0.005),
                 arrowprops=dict(arrowstyle="-|>", color=rf.TEXT_SECONDARY, lw=0.9, connectionstyle="arc3,rad=0.12"))
-    ax.text(0.5, 0.0, "main comparison M1 vs M2 = decoder effect + encoder effect", ha="center", va="bottom",
+    ax.text(0.5, 0.0, "main comparison M1 vs M2 = head effect + encoder effect", ha="center", va="bottom",
             fontsize=5.8, color=rf.TEXT_SECONDARY, style="italic")
     ax.set_ylim(-0.03, 1.0)
     path.parent.mkdir(parents=True, exist_ok=True)

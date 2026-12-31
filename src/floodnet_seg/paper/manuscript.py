@@ -207,6 +207,40 @@ def inline_runs(text: str) -> list[Run]:
     return runs
 
 
+def italicise(runs: list[Run], pattern: re.Pattern[str] | None) -> list[Run]:
+    """Miringkan istilah asing (naskah Indonesia) tanpa mengubah teks maupun tebal/miring yang sudah ada."""
+    if pattern is None:
+        return runs
+    out: list[Run] = []
+    for text, bold, italic in runs:
+        if italic:
+            out.append((text, bold, italic))
+            continue
+        pos = 0
+        for m in pattern.finditer(text):
+            if m.start() > pos:
+                out.append((text[pos:m.start()], bold, False))
+            out.append((m.group(0), bold, True))
+            pos = m.end()
+        if pos < len(text):
+            out.append((text[pos:], bold, False))
+    return out
+
+
+def term_pattern(terms: list[str], keep: list[str] | None = None) -> re.Pattern[str] | None:
+    """Pola kata utuh; istilah terpanjang didahulukan. "nnU-Net", nama berkas, dan URL tidak ikut.
+
+    ``keep``: nama diri yang memuat istilah (mis. "Swin Transformer") sehingga tidak dimiringkan; peka huruf besar.
+    """
+    if not terms:
+        return None
+    body = "|".join(re.escape(t) for t in sorted(terms, key=len, reverse=True))
+    guards = "".join(rf"(?<!{re.escape(k[:k.lower().index(t.lower())])})" if k.lower().index(t.lower())
+                     else rf"(?!{re.escape(k)})"
+                     for k in keep or [] for t in [next(t for t in terms if t.lower() in k.lower())])
+    return re.compile(rf"(?<![\w/.@])(?:(?<=antar-)|(?<!-)){guards}(?i:{body})(?![\w/])")
+
+
 def load_manuscript(path: Path, facts: Facts, known_refs: set[str], lang: str) -> Manuscript:
     meta, blocks = parse(path.read_text(encoding="utf-8"))
     return resolve(meta, blocks, facts, known_refs, lang)

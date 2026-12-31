@@ -5,28 +5,26 @@ authors: "[Nama Penulis Pertama]^1^, [Nama Penulis Kedua]^1,*^"
 affiliations:
   - "¹ [Nama Departemen, Nama Universitas, Kota, Kode Pos, Negara]"
 contact: "E-mail: [penulis.pertama@universitas.ac.id]  |  *[penulis.korespondensi@universitas.ac.id]"
-dateline: "Received: DD Month YYYY | Revised: DD Month YYYY | Accepted: DD Month YYYY | Published: DD Month YYYY"
-keywords: [DeepLabV3+, FloodNet, pembelajaran mendalam, pemetaan banjir, segmentasi semantik, U-Net, wahana udara nirawak]
+dateline: "Tanggal naskah: 31 Desember 2026"
+keywords: [DeepLabV3+, FloodNet, segmentasi semantik, U-Net, wahana udara nirawak]
 abstract: >-
-  Citra wahana udara nirawak (UAV) yang diambil setelah banjir membantu penilaian kerusakan secara cepat, tetapi studi
-  yang membandingkan arsitektur segmentasi pada data ini umumnya hanya memakai satu kali pelatihan dan protokol yang
-  tidak setara, sehingga selisih yang dilaporkan bisa sebagian merupakan kebetulan. Penelitian ini membandingkan U-Net
-  dengan encoder ResNet-34 dan DeepLabV3+ dengan encoder ResNet-50 untuk segmentasi semantik
-  {{C.classes.num_classes|int}} kelas pada FloodNet, serta memisahkan kontribusi head DeepLabV3+ dari kontribusi
-  encoder melalui model kontrol DeepLabV3+ ResNet-34. Semua model dilatih dengan satu protokol (loss cross-entropy
-  ditambah Dice, AdamW, pembagian resmi
-  {{T6.n_images.pixel_fraction_train|int}}/{{T6.n_images.pixel_fraction_val|int}}/{{T6.n_images.pixel_fraction_test|int}},
-  tiga seed per model), dengan checkpoint dipilih hanya dari data validasi. Selisih diuji per citra dengan uji peringkat
-  bertanda Wilcoxon, koreksi Holm, dan selang kepercayaan (CI) bootstrap berpasangan. DeepLabV3+ ResNet-50 mencapai
-  mean intersection over union (mIoU) uji {{T1.M2.miou_mean|pct2}}% dibanding {{T1.M1.miou_mean|pct2}}% untuk U-Net
-  ({{T3.M2-M1.miou_diff|spct2}} poin, CI 95% {{T3.M2-M1.ci_low|pct2}} hingga {{T3.M2-M1.ci_high|pct2}}; lebih baik pada
-  {{T3.M2-M1.wins_b|int}} dari {{T6.n_images.pixel_fraction_test|int}} citra; p Holm {{T3.M2-M1.p_holm|p}}). Pada jalur
-  melalui model kontrol, head menyumbang sekitar {{X.decoder_share|pct0}}% dari selisih ini dan encoder yang lebih dalam
-  {{X.encoder_share|pct0}}%. Dalam analisis post hoc, efek encoder belum dapat dipisahkan dari variasi antar-seed, dan
-  tanpa kelas Background yang labelnya bising selisih turun menjadi {{X.diff9.M2-M1|pct2}} poin; kendaraan dan kolam
-  tetap sulit bagi semua model. DeepLabV3+ ResNet-50 {{X.ratio_M2_M1.accel_ms_median|x2}} lebih lambat daripada U-Net
-  pada unit pemrosesan grafis, sedangkan kontrol ResNet-34 paling cepat. Dalam protokol terkendali, head DeepLabV3+,
-  bukan kedalaman encoder, adalah komponen yang manfaatnya kokoh.
+  Citra wahana udara nirawak (UAV) yang diambil setelah banjir membantu penilaian kerusakan secara cepat, tetapi
+  perbandingan arsitektur segmentasi pada data ini umumnya hanya memakai satu kali pelatihan dan protokol yang tidak
+  setara. Penelitian ini bertujuan menentukan apakah DeepLabV3+ mengungguli U-Net untuk segmentasi semantik
+  {{C.classes.num_classes|int}} kelas pada citra pascabanjir dan seberapa besar selisihnya berasal dari head, bukan dari
+  encoder. U-Net ResNet-34, DeepLabV3+ ResNet-50, dan kontrol DeepLabV3+ ResNet-34 dilatih dengan satu protokol dan tiga
+  seed per model pada FloodNet ({{E.data.n_total|int}} citra; pembagian resmi {{T6.n_images.pixel_fraction_train|int}}
+  citra latih, {{T6.n_images.pixel_fraction_val|int}} validasi, dan {{T6.n_images.pixel_fraction_test|int}} uji).
+  Selisih diuji per citra dengan uji peringkat bertanda Wilcoxon, koreksi Holm, dan selang kepercayaan (CI) bootstrap.
+  DeepLabV3+ ResNet-50 mencapai mean intersection over union (mIoU) uji {{T1.M2.miou_mean|pct2}}% dibanding
+  {{T1.M1.miou_mean|pct2}}% untuk U-Net ({{T3.M2-M1.miou_diff|spct2}} poin, CI 95% {{T3.M2-M1.ci_low|pct2}} hingga
+  {{T3.M2-M1.ci_high|pct2}}; p Holm {{T3.M2-M1.p_holm|p}}). Pada jalur melalui model kontrol, head menyumbang sekitar
+  {{X.decoder_share|pct0}}% dari selisih ini. Dalam analisis post hoc, efek encoder belum dapat dipisahkan dari variasi
+  antar-seed, dan tanpa kelas Background yang labelnya bising selisih turun menjadi {{X.diff9.M2-M1|pct2}} poin. Median
+  waktu inferensi per citra pada unit pemrosesan grafis laptop adalah {{T4.M1.accel_ms_median|f1}} ms untuk U-Net,
+  {{T4.M2.accel_ms_median|f1}} ms untuk DeepLabV3+ ResNet-50, dan {{T4.M3.accel_ms_median|f1}} ms untuk kontrol. Pada
+  dataset ini, head DeepLabV3+, bukan kedalaman encoder, memberikan manfaat yang kokoh. Hasil terbatas pada satu kejadian
+  banjir dan satu pembagian data resmi, sehingga generalisasi ke banjir lain belum diuji.
 ---
 
 # 1. PENDAHULUAN
@@ -58,24 +56,28 @@ selama pelatihan saja dapat mengubah urutan model segmentasi [@akesson].
 Penelitian yang paling dekat memperlihatkan kedua masalah tersebut. Sebuah studi konferensi membandingkan U-Net dan
 DeepLabV3+ pada FloodNet dengan encoder ResNet-50 yang sama, tetapi hanya melaporkan satu kali pelatihan dan skor
 validasi [@ic2sda2025]. Perbandingan terkendali terbaru dengan encoder yang sama, tiga seed, dan uji Wilcoxon tidak
-menemukan perbedaan signifikan antara U-Net dan DeepLabV3+ pada tile UAV pertanian [@controlled2026]. Hal ini
-memunculkan pertanyaan apakah selisih besar yang dilaporkan pada FloodNet tetap bertahan di bawah protokol terkendali
-pada citra pascabanjir. Penelitian ini menjawab pertanyaan tersebut dengan perbandingan yang direncanakan sebelum
-pelatihan dalam protokol bertanggal yang dicatat dengan version control (git), pada pembagian resmi FloodNet: semua model memakai alur data, loss, optimizer, jadwal laju belajar, dan aturan
-checkpoint yang sama, dan data uji dipakai satu kali. Lima hipotesis ditetapkan sebelum pelatihan dan dijawab di
-Bagian 4:
+menemukan perbedaan signifikan antara U-Net dan DeepLabV3+ pada tile UAV pertanian [@controlled2026]. Karena itu, celah
+penelitiannya spesifik: kami tidak menemukan perbandingan pada FloodNet yang menggabungkan pelatihan berulang, uji
+statistik berpasangan pada data uji resmi, dan model kontrol yang memisahkan head segmentasi dari encoder. Tujuan
+penelitian ini adalah menutup celah tersebut dengan mengukur apakah, dan melalui komponen mana, DeepLabV3+ mengungguli
+U-Net pada citra UAV pascabanjir ketika semua model memakai alur data, loss, optimizer, jadwal laju belajar, dan aturan
+checkpoint yang sama, dan data uji dipakai satu kali. Lima rumusan masalah (RQ1–RQ5) dan lima hipotesis (H1–H5) ditulis
+sebelum pelatihan dalam protokol bertanggal yang dicatat dengan version control (git), dan dijawab di Bagian 4:
 
-- **H1.** DeepLabV3+ dengan ResNet-50 mencapai mIoU setidaknya setara U-Net dengan ResNet-34, berkat konteks
-  multi-skala ASPP dan encoder yang lebih besar (M2 dibanding M1).
-- **H2.** Dengan encoder ResNet-34 yang sama, selisih akibat decoder (M3 dibanding M1) lebih kecil daripada selisih
-  penuh antara M2 dan M1.
-- **H3.** U-Net lebih baik pada objek kecil atau tipis, yaitu kendaraan dan kolam, berkat skip connection
-  multi-skala; tepi jalan, yang juga disebut saat hipotesis ditulis, tidak memiliki metrik khusus sehingga tidak dinilai.
-- **H4.** Kelas tersulit adalah kendaraan, kolam, dan kelas tergenang yang harus dibedakan dari pasangan tidak
-  tergenangnya (Building Flooded dan Road Flooded).
-- **H5.** DeepLabV3+ dengan ResNet-50 lebih berat dan lebih lambat daripada U-Net dengan ResNet-34.
+- **RQ1.** Seberapa akurat U-Net dengan ResNet-34 (M1) dan DeepLabV3+ dengan ResNet-50 (M2) menyegmentasi
+  {{C.classes.num_classes|int}} kelas FloodNet? Rumusan masalah ini deskriptif dan tidak memiliki hipotesis.
+- **RQ2.** Apakah perbedaan kedua model signifikan secara statistik? **H1:** M2 mencapai mIoU setidaknya setara M1, berkat
+  konteks multi-skala dari atrous spatial pyramid pooling (ASPP) dan encoder yang lebih besar.
+- **RQ3.** Seberapa besar perbedaan itu berasal dari head DeepLabV3+ dan seberapa besar dari encoder? **H2:** dengan encoder
+  ResNet-34 yang sama, selisih akibat head (model kontrol M3 dibanding M1) lebih kecil daripada selisih penuh antara M2
+  dan M1.
+- **RQ4.** Kelas mana yang paling sulit, dan kesalahan apa yang paling sering terjadi? **H3:** U-Net lebih baik pada objek
+  kecil atau tipis, yaitu kendaraan dan kolam, berkat skip connection multi-skala (tepi jalan, yang juga disebut saat
+  hipotesis ditulis, tidak memiliki metrik khusus sehingga tidak dinilai). **H4:** kelas tersulit adalah kendaraan, kolam,
+  dan kelas tergenang yang harus dibedakan dari pasangan tidak tergenangnya (Building Flooded dan Road Flooded).
+- **RQ5.** Bagaimana kompromi antara akurasi dan kecepatan? **H5:** M2 lebih berat dan lebih lambat daripada M1.
 
-Pengujian hipotesis tersebut dengan protokol terkendali menghasilkan kontribusi berikut.
+Jawaban atas rumusan masalah tersebut menghasilkan kontribusi berikut.
 
 - Perbandingan terkendali dengan banyak seed antara U-Net dengan ResNet-34 dan DeepLabV3+ dengan ResNet-50 untuk
   segmentasi {{C.classes.num_classes|int}} kelas pada data uji resmi FloodNet, dengan uji Wilcoxon berpasangan per
@@ -85,9 +87,11 @@ Pengujian hipotesis tersebut dengan protokol terkendali menghasilkan kontribusi 
 - Analisis per kelas dan analisis galat yang menelaah seberapa besar perbedaan model bergantung pada kelas yang labelnya
   bising, disertai perbandingan akurasi dan efisiensi (parameter, GFLOPs, serta latensi GPU dan CPU).
 
-Bagian selanjutnya disusun sebagai berikut. Bagian 2 mengulas penelitian terkait dan merumuskan celah penelitian.
-Bagian 3 menguraikan kerangka kerja, loss dan metrik, dataset, analisis statistik, dan pengaturan eksperimen. Bagian 4
-menyajikan dan membahas hasil, dan Bagian 5 berisi kesimpulan.
+Ruang lingkup penelitian ini sengaja dibatasi. Penelitian mencakup satu dataset dari satu kejadian banjir, dua decoder,
+dua encoder, dan citra RGB berukuran {{C.base.preprocess.cache_width|f0}} × {{C.base.preprocess.cache_height|f0}} piksel;
+penelitian ini tidak mengusulkan arsitektur baru dan tidak menguji banjir, sensor, atau perangkat keras tertanam lain.
+Bagian 2 mengulas penelitian terkait dan merumuskan celah penelitian, Bagian 3 menguraikan metode, Bagian 4 menyajikan
+dan membahas hasil, dan Bagian 5 berisi kesimpulan dan saran.
 
 # 2. PENELITIAN TERKAIT
 
@@ -121,8 +125,9 @@ dipakai di sini.
 
 U-Net adalah jaringan encoder–decoder yang skip connection-nya meneruskan fitur beresolusi tinggi ke decoder
 [@ronneberger], dan rancangannya yang modular menjadikannya arsitektur segmentasi yang paling luas dipakai
-[@azad2024]. DeepLab memperkenalkan konvolusi atrous dan atrous spatial pyramid pooling (ASPP) untuk menangkap konteks
-multi-skala [@chen2017deeplab], dan DeepLabV3+ menambahkan decoder ringan dengan konvolusi separable [@chen2018]. Pada
+[@azad2024]. DeepLab memperkenalkan konvolusi atrous, yang merenggangkan tap filter untuk memperluas bidang
+reseptif tanpa menurunkan resolusi, dan ASPP, yang menerapkan beberapa laju atrous secara paralel untuk menangkap konteks
+multi-skala [@chen2017deeplab]; DeepLabV3+ menambahkan decoder ringan dengan konvolusi separable [@chen2018]. Pada
 citra udara, DeepLabV3+ diuntungkan oleh ASPP tetapi kehilangan detail saat upsampling [@lgrsdlv3], sehingga muncul
 varian berbasis atensi [@wangyan]. Kedua keluarga biasanya memakai encoder residual [@he2016], dan ensemble U-Net dengan
 backbone berbeda telah diterapkan pada data penginderaan jauh termasuk citra UAV [@unetensemble2024]. Citra UAV
@@ -155,7 +160,7 @@ kelas berbeda-beda [@yeung2022]. Loss Dice diperkenalkan untuk mengatasi ketimpa
 [@terven2025]. Dalam penginderaan jauh, ketimpangan kelas dan anotasi yang tidak lengkap, ketika objek tak berlabel
 menjadi contoh negatif, merusak pelatihan [@imbalancers2026], dan anotasi tingkat piksel pasti mengandung derau,
 terutama di batas antarkelas [@noisyann2025]. Untuk evaluasi, rekomendasi konsensus mengutamakan IoU dan Dice untuk
-segmentasi semantik dan menganjurkan selang kepercayaan pada metrik [@maierhein2024], studi Delphi mengatalogkan jebakan
+segmentasi semantik dan menganjurkan selang kepercayaan pada metrik [@maierhein2024] (rumus metrik yang dipakai diberikan di Bagian 3.2), studi Delphi mengatalogkan jebakan
 dalam pemilihan metrik [@reinke2024], dan panduan lain menjelaskan cara memilih uji statistik saat membandingkan model
 [@rainio]. Keacakan pelatihan saja, yang dikaji pada 50 seed nnU-Net, membuat perbandingan dengan satu kali pelatihan
 tidak andal [@akesson], dan tolok ukur model segmentasi ringan mulai melaporkan beberapa seed bersama latensi
@@ -163,12 +168,22 @@ tidak andal [@akesson], dan tolok ukur model segmentasi ringan mulai melaporkan 
 
 ## 2.4 Celah Penelitian
 
-Ada tiga celah dari ulasan ini. Pertama, perbandingan U-Net dan DeepLabV3+ pada FloodNet memakai pembagian data,
+Tabel {tab:prior} merangkum studi yang paling dekat dengan penelitian ini: tujuh studi yang melaporkan hasil segmentasi
+pada FloodNet dan dua perbandingan terkendali dengan encoder yang sama pada jenis citra lain.
+
+@table prior: Penelitian terdahulu yang paling dekat: metode, data, hasil utama, dan keterbatasan. Untuk studi yang hanya
+dapat dibaca abstraknya, keterbatasan ditulis sebatas yang tampak dari abstrak. Skor tidak dapat dibandingkan langsung
+karena kelas, pembagian data, dan ukuran input berbeda.
+
+Ada tiga celah dari Tabel {tab:prior} dan ulasan di atas. Pertama, perbandingan U-Net dan DeepLabV3+ pada FloodNet memakai pembagian data,
 himpunan kelas, ukuran input, dan himpunan evaluasi yang berbeda, dan tidak ada yang melaporkan banyak seed atau uji
 statistik berpasangan pada data uji resmi. Kedua, sebagian besar perbandingan tersebut mengubah decoder dan encoder sekaligus,
 dan satu-satunya yang memakai encoder yang sama [@ic2sda2025] hanya melaporkan satu kali pelatihan pada data validasi,
 sehingga sumber selisih belum pernah diuji. Ketiga, akurasi jarang dilaporkan bersama biaya model, padahal penerapan dekat sensor
-merupakan tujuan yang dinyatakan. Sejauh penelusuran kami, ini adalah studi FloodNet pertama yang menggabungkan
+merupakan tujuan yang dinyatakan. Penelitian ini mengisi celah tersebut dengan membawa ke
+FloodNet hal yang sudah dilakukan dua studi terkendali pada citra lain, yaitu encoder yang sama dan protokol identik,
+ditambah pelatihan berulang, uji berpasangan pada data uji resmi, dan biaya model. Sejauh penelusuran kami, ini adalah
+studi FloodNet pertama yang menggabungkan
 perbandingan berpasangan banyak seed pada data uji resmi, penguraian efek head dan encoder, dan analisis efisiensi.
 
 # 3. METODOLOGI
@@ -230,22 +245,38 @@ dalam suku cross-entropy.
 
 @eq dice: L_{Dice} = 1 − (1/|Cₚ|) Σ_{c ∈ Cₚ} (2 Σ_{i} p_{i,c} g_{i,c} + s) / (Σ_{i} p_{i,c} + Σ_{i} g_{i,c} + s)
 
-Evaluasi mengikuti {eq:iou} dan {eq:miou}, dengan TP_{c}, FP_{c}, dan FN_{c} adalah jumlah piksel positif benar,
+Evaluasi mengikuti {eq:iou} hingga {eq:pa}, dengan TP_{c}, FP_{c}, dan FN_{c} adalah jumlah piksel positif benar,
 positif palsu, dan negatif palsu kelas c yang diakumulasi atas semua citra uji, dan C = {{C.classes.num_classes|int}}
-adalah jumlah kelas. Skor Dice per kelas adalah 2TP_{c} / (2TP_{c} + FP_{c} + FN_{c}), dan mDice adalah rata-ratanya atas
-kelas.
+adalah jumlah kelas. Metrik utama adalah rerata IoU pada {eq:miou}.
 
 @eq iou: IoU_{c} = TP_{c} / (TP_{c} + FP_{c} + FN_{c})
 
 @eq miou: mIoU = (1/C) Σ_{c=1}^{C} IoU_{c}
+
+Presisi pada {eq:prec} adalah porsi piksel yang diprediksi sebagai kelas c dan memang benar, recall pada {eq:rec} adalah
+porsi piksel kelas c yang berhasil ditemukan, dan skor F1 pada {eq:f1} adalah rerata harmonik keduanya.
+
+@eq prec: Presisi_{c} = TP_{c} / (TP_{c} + FP_{c})
+
+@eq rec: Recall_{c} = TP_{c} / (TP_{c} + FN_{c})
+
+@eq f1: F1_{c} = 2 Presisi_{c} Recall_{c} / (Presisi_{c} + Recall_{c}) = 2TP_{c} / (2TP_{c} + FP_{c} + FN_{c})
+
+Pada segmentasi, F1 identik dengan skor Dice, sehingga rerata makro F1 sama dengan mDice, dan rerata makro recall sama
+dengan rerata akurasi kelas. Semua rerata atas kelas tidak berbobot (makro). Akurasi piksel diberikan pada {eq:pa}, dengan
+N_{px} adalah jumlah piksel uji yang berlabel.
+
+@eq pa: PA = (Σ_{c=1}^{C} TP_{c}) / N_{px}
 
 ## 3.3 Dataset
 
 FloodNet-Supervised v1.0 [@rahnemoonfar] (https://github.com/BinaLab/FloodNet-Supervised_v1.0) berisi
 {{E.data.n_total|int}} citra UAV dengan {{C.classes.num_classes|int}} kelas,
 {{E.data.n_main|int}} berukuran {{E.data.main_size|str}} piksel dan {{E.data.n_other|int}} berukuran
-{{E.data.other_size|str}} piksel.
-Pembagian resmi, yang dipertahankan tanpa perubahan, terdiri atas {{T6.n_images.pixel_fraction_train|int}} citra latih,
+{{E.data.other_size|str}} piksel. Menurut artikel dataset tersebut, citra dikumpulkan oleh petugas tanggap darurat dengan
+quadcopter DJI Mavic Pro antara 30 Agustus dan 4 September 2017, setelah Badai Harvey, di Fort Bend County, Texas, dan
+wilayah terdampak lain, dan semua penerbangan dilakukan pada ketinggian 200 kaki (sekitar 61 m) di atas permukaan tanah
+[@rahnemoonfar]. Pembagian resmi, yang dipertahankan tanpa perubahan, terdiri atas {{T6.n_images.pixel_fraction_train|int}} citra latih,
 {{T6.n_images.pixel_fraction_val|int}} citra validasi, dan {{T6.n_images.pixel_fraction_test|int}} citra uji. ID kelas
 diverifikasi terhadap mask berwarna resmi, bukan diambil dari dokumentasi yang hanya mencantumkan daftar kelas tanpa
 kode angkanya. Data sangat timpang (Gambar {fig:classes}): Grass menempati {{T6.Grass.pixel_fraction_test|pct1}}% piksel
@@ -253,6 +284,17 @@ uji, sedangkan Vehicle dan Pool masing-masing hanya {{T6.Vehicle.pixel_fraction_
 {{T6.Pool.pixel_fraction_test|pct2}}%.
 
 @fig classes G2 full: Porsi piksel tiap kelas pada data latih, validasi, dan uji (skala logaritmik).
+
+Label acuan (ground truth) adalah mask yang dirilis bersama dataset; tidak ada label yang dibuat atau diubah dalam
+penelitian ini. Mask dianotasi pada platform V7 Darwin secara iteratif dengan pemeriksaan mutu dua tingkat untuk setiap
+kelas, yang memerlukan rata-rata sekitar satu jam per citra, dan sebuah bangunan dihitung tergenang bila setidaknya satu
+sisinya menyentuh air banjir [@rahnemoonfar]. Artikel tersebut tidak menyebut siapa anotatornya dan tidak melaporkan
+kesepakatan antar-anotator. Artikel itu menguraikan 3.200 citra dengan sembilan kelas, sedangkan rilis FloodNet-Supervised v1.0 yang dipakai di
+sini berisi {{E.data.n_total|int}} citra dan menambahkan Background sebagai label kesepuluh tanpa mendefinisikannya.
+
+Dataset ini dirilis untuk publik dengan Community Data License Agreement (Permissive). Penelitian ini tidak mengumpulkan
+citra baru dan tidak melibatkan partisipan manusia, sehingga persetujuan subjek tidak diperlukan, dan tidak ada upaya
+mengidentifikasi orang, kendaraan, atau properti di dalam citra.
 
 Ada tiga sifat data yang penting untuk penafsiran. Pertama, pemeriksaan visual saat pengecekan data menemukan
 wilayah berlabel Background yang tampak seperti air banjir. Label tidak diaudit secara sistematis dan tidak dikoreksi
@@ -275,8 +317,10 @@ asli diberikan di Bagian 4.5.
 ## 3.4 Metrik Evaluasi dan Analisis Statistik
 
 Metrik utama adalah mIoU uji, yang dihitung per run dari confusion matrix gabungan atas semua citra uji lalu
-dirata-rata atas tiga seed (dilaporkan sebagai rerata ± simpangan baku). Metrik pendukung adalah mDice, akurasi piksel,
-rerata akurasi kelas, dan IoU per kelas, sesuai rekomendasi terkini [@maierhein2024; @reinke2024]. Untuk setiap model,
+dirata-rata atas tiga seed (dilaporkan sebagai rerata ± simpangan baku). Metrik pendukung adalah rerata makro
+presisi, recall, dan F1 (mDice), akurasi piksel, serta IoU, presisi, recall, dan F1 per kelas, sesuai rekomendasi terkini [@maierhein2024; @reinke2024]. Presisi ditambahkan
+ke laporan setelah evaluasi uji, tanpa evaluasi kedua karena dihitung dari confusion matrix yang tersimpan; tidak ada
+hipotesis atau pemilihan model yang bergantung padanya. Untuk setiap model,
 selang kepercayaan (CI) 95% mIoU diperoleh dengan bootstrap persentil atas citra uji
 ({{C.base.stats.bootstrap_resamples|int}} resampel). Resampel yang sama dipakai untuk semua model sehingga CI selisih
 bersifat berpasangan. mIoU satu citra adalah rerata IoU atas kelas yang muncul pada label atau prediksi citra itu,
@@ -288,7 +332,9 @@ citra uji pada umumnya.
 Model dibandingkan per citra. Untuk setiap citra uji, mIoU citra dirata-rata atas seed, lalu selisih berpasangannya
 diuji dengan uji peringkat bertanda Wilcoxon dua sisi [@wilcoxon] dengan membuang selisih nol. Tiga perbandingan yang
 direncanakan (M2 − M1, M3 − M1, dan M2 − M3) dikoreksi dengan prosedur Holm [@holm] pada
-α = {{C.base.stats.alpha|f2}}. Ukuran efeknya adalah korelasi rank-biserial berpasangan pada {eq:rb}, dengan W^{+} dan
+α = {{C.base.stats.alpha|f2}}. Validasi silang k-fold tidak dipakai karena pembagian resmi bersifat tetap dan dipakai
+bersama oleh literatur; sebagai gantinya, ketidakpastian diperkirakan dengan mengulang pelatihan memakai tiga seed dan
+mengambil ulang citra uji. Ukuran efeknya adalah korelasi rank-biserial berpasangan pada {eq:rb}, dengan W^{+} dan
 W^{−} adalah jumlah peringkat selisih positif dan negatif [@kerby]. Karena skor dirata-rata atas seed sebelum diuji,
 uji Wilcoxon dan bootstrap citra memperlakukan jaringan yang telah dilatih sebagai tetap dan menggeneralisasi atas citra
 uji, bukan atas run pelatihan; variasi antar-seed diperiksa terpisah di Bagian 4.3.
@@ -298,7 +344,9 @@ uji, bukan atas run pelatihan; variasi antar-seed diperiksa terpisah di Bagian 4
 Efisiensi diukur sebagai jumlah parameter, GFLOPs (satu multiply–accumulate dihitung dua FLOP), dan latensi median
 untuk satu citra {{C.base.preprocess.cache_width|f0}} × {{C.base.preprocess.cache_height|f0}}
 ({{S.warmup_iters|int}} iterasi pemanasan dan {{S.timed_iters|int}} iterasi terukur) di GPU dengan presisi campuran dan
-di CPU dengan presisi tunggal memakai {{S.cpu_threads|int}} thread. Hipotesis H1–H5 pada Bagian 1 dan rencana
+di CPU dengan presisi tunggal memakai {{S.cpu_threads|int}} thread. Yang diukur hanya komputasi maju (forward pass):
+pemuatan model, pembacaan dan normalisasi citra, serta penyimpanan prediksi tidak ikut dihitung. Jumlah citra per detik
+(FPS) adalah 1.000 dibagi latensi median dalam milidetik. Rumusan masalah dan hipotesis pada Bagian 1 serta rencana
 statistik dicatat dalam protokol proyek sebelum pelatihan (commit repositori 585d596, 14 Desember 2026). Aturan
 operasional untuk menjawab tiap hipotesis ditulis setelah pelatihan, ketika skor validasi sudah diketahui, tetapi
 sebelum data uji pertama kali dievaluasi (commit e3c0fd1, 15 Desember 2026). Protokol ini tidak didaftarkan ke
@@ -308,13 +356,22 @@ registri eksternal.
 
 Tabel {tab:setup} memuat perangkat keras, perangkat lunak, dan hiperparameter, yang identik untuk semua model.
 Pelatihan memakai potongan acak {{C.base.train.crop_size|f0}} × {{C.base.train.crop_size|f0}} dari citra yang
-diskalakan ulang, dengan flip, rotasi 90°, perubahan warna, dan blur Gaussian. Optimizer yang dipakai adalah AdamW
+diskalakan ulang, dengan flip, rotasi 90°, perubahan warna, dan blur Gaussian; citra validasi dan uji tidak
+diaugmentasi, dan semua citra dinormalisasi dengan statistik kanal ImageNet dari encoder pralatih. Semua lapisan,
+termasuk encoder, disetel ulang (fine-tuned). Optimizer yang dipakai adalah AdamW
 [@loshchilov] dengan warmup linear lalu cosine annealing, dan pelatihan berhenti setelah
 {{C.base.train.max_epochs|int}} epoch atau bila mIoU validasi tidak membaik selama
 {{C.base.train.early_stopping.patience|int}} epoch. Seed {{C.base.experiment.seeds|list}} dipakai untuk setiap model,
 sehingga terdapat sembilan run dengan total waktu pelatihan {{T0.total_train_hours|f1}} jam. Karena keterbatasan
 memori GPU, setiap batch berisi {{C.base.train.batch_size|int}} potongan tanpa akumulasi gradien, dan semua lapisan
-BatchNorm dilatih dengan statistik batch kecil ini.
+BatchNorm dilatih dengan statistik batch kecil ini. Saat inferensi, setiap piksel diberi kelas dengan peluang softmax
+tertinggi, tanpa ambang keyakinan, augmentasi saat uji, atau pascapemrosesan.
+
+Model dibandingkan dalam lima skenario pengujian, masing-masing dengan citra, seed, dan pengaturan yang sama untuk semua
+model: (i) perbandingan utama pada {{T6.n_images.pixel_fraction_test|int}} citra uji (Bagian 4.1); (ii) perbandingan per
+kelas dan analisis kekeliruan (Bagian 4.2); (iii) perbandingan kontrol yang memisahkan head dan encoder (Bagian 4.3); (iv)
+efisiensi komputasi di GPU dan CPU (Bagian 4.4); dan (v) pemeriksaan eksploratif terhadap citra hampir-duplikat, resolusi
+citra, dan konfigurasi ASPP (Bagian 4.5).
 
 @table setup: Perangkat keras, perangkat lunak, dan konfigurasi pelatihan (identik untuk M1, M2, dan M3).
 
@@ -324,16 +381,20 @@ BatchNorm dilatih dengan statistik batch kecil ini.
 
 Tabel {tab:main} menyajikan hasil uji. M2 mencapai mIoU tertinggi, {{T1.M2.miou_mean|pct2}} ± {{T1.M2.miou_sd|pct2}}%,
 diikuti kontrol M3 dengan {{T1.M3.miou_mean|pct2}} ± {{T1.M3.miou_sd|pct2}}% dan M1 dengan
-{{T1.M1.miou_mean|pct2}} ± {{T1.M1.miou_sd|pct2}}%. Urutan yang sama berlaku untuk mDice, akurasi piksel, dan rerata
-akurasi kelas, dan simpangan baku mIoU antar-seed sekitar satu poin untuk setiap model. mIoU uji lebih rendah
+{{T1.M1.miou_mean|pct2}} ± {{T1.M1.miou_sd|pct2}}%. Urutan yang sama berlaku untuk presisi, recall, F1 (mDice), dan
+akurasi piksel, dan simpangan baku mIoU antar-seed sekitar satu poin untuk setiap model. mIoU uji lebih rendah
 {{X.M1.val_minus_test|pct1}}, {{X.M2.val_minus_test|pct1}}, dan {{X.M3.val_minus_test|pct1}} poin daripada mIoU validasi
-terbaik untuk M1, M2, dan M3, dengan urutan model yang sama pada kedua himpunan. Kurva pelatihan pada Gambar
+terbaik untuk M1, M2, dan M3, dengan urutan model yang sama pada kedua himpunan. Kenaikan M2 lebih besar pada recall
+({{P.M1.recall_mean|pct2}}% menjadi {{P.M2.recall_mean|pct2}}%) daripada pada presisi ({{P.M1.precision_mean|pct2}}%
+menjadi {{P.M2.precision_mean|pct2}}%), sehingga keunggulannya terutama karena lebih sedikit piksel tiap kelas yang
+terlewat. Kurva pelatihan pada Gambar
 {fig:curves} menunjukkan bahwa semua run telah mendatar: pada setiap run, mIoU validasi terbaik naik paling banyak
 {{E.convergence.max_gain|pct2}} poin selama {{E.convergence.window|int}} epoch terakhir; early stopping menghentikan {{T0.M1.early_stopped|int}},
 {{T0.M2.early_stopped|int}}, dan {{T0.M3.early_stopped|int}} dari tiga run M1, M2, dan M3.
 
 @table main: Hasil uji pada FloodNet ({{T6.n_images.pixel_fraction_test|int}} citra, {{C.classes.num_classes|int}}
-kelas; rerata ± sd atas tiga seed; CI = bootstrap berpasangan 95%). Model terbaik disorot.
+kelas; rerata ± sd atas tiga seed; CI = bootstrap berpasangan 95%; presisi, recall, dan F1 adalah rerata makro). Model
+terbaik disorot.
 
 @fig curves G5 full: Loss latih, loss validasi, dan mIoU validasi per epoch untuk setiap run; penanda menunjukkan
 epoch terpilih (mIoU validasi terbaik).
@@ -372,6 +433,16 @@ U-Net ({{T2.Pool.M3_minus_M1_diff|spct1}} poin, CI 95% {{T2.Pool.M3_minus_M1_ci_
 bootstrap berpasangan 95% (deskriptif, tanpa koreksi perbandingan berganda). Model terbaik per kelas dicetak tebal.
 
 @fig classiou G3 full: IoU uji per kelas untuk ketiga model (rerata tiga seed ± sd).
+
+Tabel {tab:prf} memisahkan kedua jenis galat. Pada Road Flooded, keunggulan M2 berasal dari recall
+({{P.M1.Road Flooded.recall|pct1}}% menjadi {{P.M2.Road Flooded.recall|pct1}}%), sedangkan presisinya hampir tidak berubah
+({{P.M1.Road Flooded.precision|pct1}}% dibanding {{P.M2.Road Flooded.precision|pct1}}%): M1 melewatkan piksel jalan tergenang
+yang ditemukan kedua model DeepLabV3+. Vehicle memperlihatkan pola sebaliknya pada setiap model, dengan recall sekitar
+{{P.M3.Vehicle.recall|pct0}}% tetapi presisi hanya {{P.M1.Vehicle.precision|pct0}}–{{P.M2.Vehicle.precision|pct0}}%, sehingga
+model menemukan sebagian besar piksel kendaraan tetapi juga melabeli piksel lain sebagai kendaraan. Background rendah pada
+kedua ukuran untuk semua model, dan M1 hanya menemukan {{P.M1.Background.recall|pct1}}% pikselnya.
+
+@table prf: Presisi (P), recall (R), dan F1 uji per kelas dalam persen untuk ketiga model (rerata tiga seed).
 
 Confusion matrix pada Gambar {fig:confusion} memperlihatkan asal selisih pada Background. M1 memprediksi
 {{T2b.M1.Background.Water|pct0}}% piksel Background sebagai Water dan {{T2b.M1.Background.Grass|pct0}}% sebagai Grass,
@@ -430,7 +501,8 @@ mengeluarkan kelas ini memperkecil selisih M2 − M1 sebesar {{X.bg_share_of_gai
 Tabel {tab:efficiency} dan Gambar {fig:latency} membandingkan biaya model. Dibanding M1, M2 memiliki
 {{X.ratio_M2_M1.parameters_million|x2}} parameter dan {{X.ratio_M2_M1.gflops|x2}} GFLOPs, serta
 {{X.ratio_M2_M1.accel_ms_median|x2}} lebih lambat di GPU dan {{X.ratio_M2_M1.cpu_ms_median|x2}} lebih lambat di CPU,
-sehingga H5 didukung. Biaya relatif terbesar muncul di CPU, yang penting untuk penerapan di perangkat tepi. Kontrol M3
+sehingga H5 didukung. Biaya relatif terbesar muncul di CPU, yang penting untuk penerapan di perangkat tepi: di sana M2
+memproses {{X.M2.fps_cpu|f1}} citra per detik, dibanding {{X.M1.fps_cpu|f1}} untuk M1 dan {{X.M3.fps_cpu|f1}} untuk M3. Kontrol M3
 adalah model tercepat di GPU ({{T4.M3.accel_ms_median|f1}} ms, sekitar {{X.M3.fps_accel|f0}} citra per detik) walaupun
 GFLOPs-nya hampir sama dengan M1 ({{T4.M3.gflops|f1}} berbanding {{T4.M1.gflops|f1}}). Profil eksploratif (bobot acak,
 batch 1, presisi campuran) menunjukkan bahwa kesamaan total itu kebetulan. Encoder berdilatasi pada M3 membutuhkan
@@ -444,7 +516,8 @@ diukur. Dalam penelitian ini, M3 memberikan keseimbangan akurasi dan
 kecepatan terbaik, sedangkan M2 paling akurat.
 
 @table efficiency: Biaya model (input {{C.base.preprocess.cache_width|f0}} × {{C.base.preprocess.cache_height|f0}},
-batch 1; latensi median; GPU dengan presisi campuran, CPU dengan presisi tunggal; waktu latih rerata ± sd atas tiga
+batch 1; latensi median komputasi maju, tidak termasuk pemuatan model dan pembacaan citra; GPU dengan presisi campuran,
+CPU dengan presisi tunggal; FPS = 1.000 / latensi; waktu latih rerata ± sd atas tiga
 seed). Model tercepat disorot.
 
 @fig latency G7 full: mIoU uji (rerata ± sd atas seed) terhadap latensi median GPU dan CPU.
@@ -480,12 +553,12 @@ sekitar {{E.aspp_zeroed_val.encoder_bias|pct1}} poin (diperkirakan pada data val
 ## 4.6 Hasil Kualitatif dan Kasus Gagal
 
 Gambar {fig:examples} memperlihatkan prediksi untuk citra uji yang dipilih otomatis secara merata menurut peringkat
-mIoU per citra. Semua model menangkap tata letak umum bangunan, jalan, pohon, dan air, dan perbedaannya terpusat pada
-batas air, jalan tergenang, dan objek kecil. Gambar {fig:failures} memperlihatkan lima citra uji dengan skor terendah
+mIoU per citra. Pada contoh ini, semua model menangkap tata letak umum bangunan, jalan, pohon, dan air, dan
+citra pada peringkat atas hampir seluruhnya berhasil disegmentasi. Perbedaannya terpusat pada batas air, jalan tergenang, dan objek kecil. Gambar {fig:failures} memperlihatkan lima citra uji dengan skor terendah
 untuk M2. Pemeriksaan semua kasus gagal pada citra utuh {{C.base.preprocess.cache_width|f0}} ×
-{{C.base.preprocess.cache_height|f0}} dengan tumpangan label menunjukkan penyebab yang berulang: semak rapat yang dilabel
+{{C.base.preprocess.cache_height|f0}} dengan tumpangan label menunjukkan penyebab yang berulang: semak rapat yang dilabeli
 Grass tetapi diprediksi Tree karena FloodNet tidak memiliki kelas semak; tanah gelap berlumpur yang diprediksi Water; air
-banjir yang dilabel Background; dan satu citra yang hampir seluruhnya dilabel Water padahal sebagian adalah halaman
+banjir yang dilabeli Background; dan satu citra yang hampir seluruhnya dilabeli Water padahal sebagian adalah halaman
 rumput, dengan pantulan matahari di permukaan air yang juga diprediksi Background. Beberapa galat ini merupakan masalah
 anotasi, bukan galat model, sejalan dengan laporan bahwa label piksel penginderaan jauh pasti mengandung derau di batas
 antarkelas [@noisyann2025].
@@ -527,6 +600,14 @@ Temuan ini sejalan dengan laporan bahwa DeepLabV3+ unggul pada segmentasi air de
 bahwa backbone ResNet-50 merupakan pilihan kuat untuk delineasi banjir dari citra UAS [@nhres2025], sedangkan efek
 encoder yang kecil sesuai dengan selisih antar-arsitektur yang tidak besar dalam pemetaan genangan [@kaushik].
 
+Hasil ini memiliki implikasi praktis untuk citra yang serupa dengan FloodNet. M2 memiliki akurasi teramati tertinggi dan
+cocok untuk analisis setelah kejadian, ketika kecepatan kurang penting. M3 cocok untuk pemrosesan yang lebih cepat di GPU
+karena hanya melepas {{T3.M2-M3.miou_diff|pct2}} poin mIoU dengan latensi {{T4.M3.accel_ms_median|f1}}, bukan
+{{T4.M2.accel_ms_median|f1}} ms per citra. Di CPU, semua model memerlukan lebih dari setengah detik per citra, sehingga
+tidak ada yang cocok untuk pemakaian real-time di sana. Karena Road Flooded dan Vehicle masih tersegmentasi kurang
+sempurna, peta hasil model sebaiknya mendukung, bukan menggantikan, keputusan manusia tentang jalan yang masih dapat
+dilewati. Semua ini belum diuji dalam operasi bencana yang sebenarnya.
+
 Penelitian ini memiliki keterbatasan. Hanya dua decoder dan dua encoder yang dibandingkan, tanpa model U-Net
 ResNet-50, sehingga interaksi decoder–encoder tidak diukur dan pembagian {{X.decoder_share|pct0}}/{{X.encoder_share|pct0}}
 hanya berlaku untuk jalur melalui kontrol ResNet-34. Semua model memakai satu loss dan satu set hiperparameter tanpa
@@ -542,32 +623,34 @@ tetangga di data latih, selisih gabungan M2 − M1 lebih kecil dan CI-nya memuat
 Terakhir, hasil ini hanya mencakup satu kejadian banjir, dan generalisasi lintas domain masih merupakan masalah terbuka
 [@aifloodsense2026].
 
-# 5. KESIMPULAN
+# 5. KESIMPULAN DAN SARAN
 
-Penelitian ini membandingkan U-Net dengan ResNet-34 dan DeepLabV3+ dengan ResNet-50 untuk segmentasi
-{{C.classes.num_classes|int}} kelas citra UAV pascabanjir dengan protokol terkendali pada pembagian resmi FloodNet,
-tiga seed per model, satu kali pemakaian data uji, dan statistik berpasangan per citra. DeepLabV3+ dengan ResNet-50
-mencapai mIoU uji {{T1.M2.miou_mean|pct2}}% dibanding {{T1.M1.miou_mean|pct2}}% untuk U-Net, keunggulan signifikan
-sebesar {{T3.M2-M1.miou_diff|pct2}} poin. Pada jalur melalui model kontrol DeepLabV3+ ResNet-34,
-sekitar {{X.decoder_share|pct0}}% keunggulan tersebut berasal dari head DeepLabV3+ dan sekitar
-{{X.encoder_share|pct0}}% dari encoder yang lebih dalam, efek encoder yang dalam analisis post hoc belum dapat
-dipisahkan dari variasi pelatihan dengan tiga seed; analisis post hoc juga menunjukkan bahwa lebih dari separuh
-keunggulan utama terkait dengan kelas Background yang labelnya bising.
+Penelitian ini membandingkan U-Net dengan ResNet-34 (M1) dan DeepLabV3+ dengan ResNet-50 (M2) pada pembagian resmi
+FloodNet dengan satu protokol terkendali, dan rumusan masalahnya dapat dijawab secara langsung. Untuk RQ1, M2 mencapai
+mIoU uji {{T1.M2.miou_mean|pct2}}% dan M1 {{T1.M1.miou_mean|pct2}}%. Untuk RQ2, selisih {{T3.M2-M1.miou_diff|pct2}} poin
+(CI 95% {{T3.M2-M1.ci_low|pct2}} hingga {{T3.M2-M1.ci_high|pct2}}) signifikan secara statistik atas citra uji. Untuk RQ3,
+pada jalur melalui kontrol DeepLabV3+ ResNet-34 (M3), sekitar {{X.decoder_share|pct0}}% selisih berasal dari head
+DeepLabV3+ dan sekitar {{X.encoder_share|pct0}}% dari encoder yang lebih dalam, efek yang dalam analisis post hoc belum
+dapat dipisahkan dari variasi pelatihan dengan tiga seed. Untuk RQ4, Background, Road Flooded, Vehicle, dan Pool adalah
+kelas tersulit, dan Background yang diprediksi sebagai Water merupakan kekeliruan terbesar pada semua model relatif
+terhadap ukuran kelasnya. Untuk RQ5, M2 paling akurat tetapi {{X.ratio_M2_M1.accel_ms_median|x2}} lebih lambat daripada M1
+di GPU, sedangkan M3 paling cepat ({{T4.M3.accel_ms_median|f1}} ms per citra) dengan mIoU {{T1.M3.miou_mean|pct2}}%.
 
-Bagi praktisi yang bekerja dengan citra serupa FloodNet, head DeepLabV3+ adalah pilihan yang lebih berharga dalam
-protokol ini, dan varian ResNet-34 memberikan akurasi hampir
-setara ResNet-50 dengan latensi GPU terendah di antara ketiga model. Kendaraan dan kolam tetap sulit bagi semua model,
-yang menunjukkan bahwa penanganan objek kecil dan label yang lebih bersih adalah kunci perbaikan berikutnya. Penelitian
-lanjutan perlu melengkapi desain 2 × 2 dengan lebih banyak seed, menguji lebih banyak arsitektur dan loss dengan
-protokol yang sama, mengevaluasi pada kejadian banjir lain, serta mengukur latensi pada perangkat keras UAV tertanam,
-seperti yang telah dilakukan untuk model segmentasi tanaman–gulma ringan pada NVIDIA Jetson Orin Nano
-[@edgebench2026].
+Kesimpulan ini hanya berlaku pada dataset ini: {{T6.n_images.pixel_fraction_test|int}} citra uji dari satu kejadian banjir,
+dua decoder, dua encoder, dan tiga seed per model. Besar keunggulannya juga bergantung pada kelas Background yang labelnya
+bising, karena analisis post hoc tanpa kelas ini menurunkan selisih menjadi {{X.diff9.M2-M1|pct2}} poin. Dalam batas
+tersebut, head DeepLabV3+ merupakan sumber peningkatan yang lebih andal daripada encoder yang lebih dalam.
+
+Penelitian lanjutan disarankan untuk (i) melatih U-Net dengan ResNet-50 agar desain 2 × 2 lengkap, dengan lebih banyak seed
+per model; (ii) menyesuaikan laju ASPP dengan ukuran potongan latih; (iii) mengaudit label Background dan mengulang
+evaluasi dengan mask yang telah dikoreksi; (iv) menguji model yang telah dilatih pada dataset banjir lain untuk mengukur
+generalisasi; dan (v) mengukur latensi pada perangkat keras UAV tertanam.
 
 #! UCAPAN TERIMA KASIH
 
 Penulis berterima kasih kepada pembuat dataset FloodNet yang telah menyediakan citra dan anotasinya secara terbuka.
 Penelitian ini tidak menerima pendanaan eksternal. Penulis memakai Claude Code (Anthropic), asisten pemrograman berbasis
-AI generatif, untuk menulis dan men-debug kode pelatihan dan analisis, menyusun dan menyunting naskah, serta memeriksa
+AI generatif, untuk menulis dan memperbaiki kode pelatihan dan analisis, menyusun dan menyunting naskah, serta memeriksa
 metadata rujukan. Penulis telah meninjau dan memverifikasi seluruh kode, hasil, dan teks serta bertanggung jawab penuh
 atas isinya.
 
@@ -575,12 +658,18 @@ atas isinya.
 
 Penulis menyatakan tidak ada konflik kepentingan.
 
+#! PERNYATAAN ETIKA
+
+Penelitian ini hanya memakai dataset citra udara yang telah dirilis untuk publik. Penelitian tidak melibatkan partisipan
+manusia maupun hewan, dan tidak ada data pribadi baru yang dikumpulkan; karena itu persetujuan etik dan persetujuan subjek
+tidak diperlukan.
+
 #! PERNYATAAN KETERSEDIAAN DATA
 
 Dataset FloodNet-Supervised v1.0 [@rahnemoonfar] tersedia di https://github.com/BinaLab/FloodNet-Supervised_v1.0.
-Kode, berkas konfigurasi, hasil per run, dan skrip yang menghasilkan setiap tabel dan gambar dalam naskah ini tersedia
-dari penulis korespondensi atas permintaan selama penelaahan dan akan dibuka secara publik di GitHub saat naskah
-diterbitkan. Riwayat repositori, termasuk commit yang menetapkan hipotesis (585d596) dan aturan keputusannya
+Kode, berkas konfigurasi, hasil per run, dan skrip yang menghasilkan setiap tabel dan gambar dalam naskah ini berada di
+repositori https://github.com/Fmusaaa/FloodNet-Segmentation. Repositori bersifat privat selama penelaahan; akses diberikan
+penulis atas permintaan, dan repositori akan dibuka untuk publik saat naskah diterbitkan. Riwayat repositori, termasuk commit yang menetapkan hipotesis (585d596) dan aturan keputusannya
 (e3c0fd1), dapat dibagikan kepada penelaah atas permintaan.
 
 #! DAFTAR PUSTAKA

@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any
 from xml.sax.saxutils import escape
 
-from floodnet_seg.paper.manuscript import Run
+from floodnet_seg.paper.manuscript import Run, italicise
 
 EMU_PER_MM = 36000
 TWIPS_PER_MM = 56.6929
@@ -24,6 +24,8 @@ TEXT_WIDTH_MM = 170.0  # A4 210 mm - margin kiri/kanan 20 mm (template)
 JOURNAL_MARK = "logo-name.png"  # paragraf kop jurnal pada template (awal bagian yang dipertahankan)
 TITLE_STYLE = "Title-AICT"
 RUNNING_TITLE_MARK = "[Replace with Running Title of Your Paper]"  # teks contoh di header template
+# Baris kop yang baru terisi setelah naskah terbit (volume, ISSN, DOI): dibuang agar tidak ada placeholder tersisa.
+MASTHEAD_PLACEHOLDERS = ("Vol. [X]", "Published Online [Month Year]")
 SCRIPT = re.compile(r"([_^]\{[^{}]*\})")  # subskrip _{..} / superskrip ^{..}
 
 
@@ -32,7 +34,7 @@ class TableSpec:
     header: list[str]
     rows: list[list[str]]
     widths: list[float]                 # bobot relatif lebar kolom
-    left_cols: tuple[int, ...] = (0,)   # kolom rata kiri
+    left_cols: tuple[int, ...] = (0,)   # kolom rata kiri (default)
     best_rows: tuple[int, ...] = ()     # indeks baris terbaik (disorot)
     note: str = ""
 
@@ -46,6 +48,8 @@ class DocxBuilder:
     bw: dict[str, Any] | None = None   # varian hitam-putih (booktabs): color, outer_rule_size, header_rule_size
     parts: list[str] = field(default_factory=list)
     images: list[tuple[str, bytes]] = field(default_factory=list)
+    keep_rows: int = 0                 # tabel dengan baris <= nilai ini dijaga utuh dalam satu halaman
+    italic: re.Pattern[str] | None = None   # istilah asing yang dimiringkan di isi tabel (naskah Indonesia)
 
     # --- paragraf ------------------------------------------------------------------------------------------
     @staticmethod
@@ -92,7 +96,8 @@ class DocxBuilder:
                 self._run(t, b, i, ('<w:b w:val="0"/>' if not b else "") + color) for t, b, i in text)
         else:
             body = self._run(label, True) + "".join(self._run(t, b, i) for t, b, i in text)
-        self.parts.append(f'<w:p><w:pPr><w:pStyle w:val="{style}"/></w:pPr>{body}</w:p>')
+        keep = "<w:keepNext/>" if style == "TableCaption-AICT" else ""   # judul tabel tidak terpisah dari tabelnya
+        self.parts.append(f'<w:p><w:pPr><w:pStyle w:val="{style}"/>{keep}</w:pPr>{body}</w:p>')
 
     def reference(self, number: int, text: str) -> None:
         """Entri IEEE; bagian ``_miring_`` (nama jurnal/buku) dicetak miring."""
@@ -135,9 +140,19 @@ class DocxBuilder:
 
     # --- tabel ---------------------------------------------------------------------------------------------
     def table(self, spec: TableSpec) -> None:
+        start = len(self.parts)
         if self.bw:
             self._table_bw(spec)
-            return
+        else:
+            self._table_color(spec)
+        if len(spec.rows) <= self.keep_rows:      # "keep with next" di semua baris kecuali yang terakhir
+            head, sep, last = self.parts[start].rpartition("<w:tr>")
+            self.parts[start] = re.sub(r'(<w:pStyle w:val="Table[^"]*"/>)', r"\1<w:keepNext/>", head) + sep + last
+        # jarak kecil sesudah tabel agar teks berikutnya tidak menempel
+        self.parts.append('<w:p><w:pPr><w:pStyle w:val="Normal-AICT"/><w:spacing w:before="0" w:after="0" w:line="120" '
+                          'w:lineRule="exact"/></w:pPr></w:p>')
+
+    def _table_color(self, spec: TableSpec) -> None:
         total = TEXT_WIDTH_MM * TWIPS_PER_MM
         widths = [int(total * w / sum(spec.widths)) for w in spec.widths]
         border = "".join(f'<w:{s} w:val="single" w:sz="4" w:space="0" w:color="{self.header_fill}"/>'
@@ -146,7 +161,7 @@ class DocxBuilder:
         def cell(text: str, width: int, style: str, fill: str | None, bold_color: str | None) -> str:
             shd = f'<w:shd w:val="clear" w:color="auto" w:fill="{fill}"/>' if fill else ""
             extra = f'<w:b/><w:color w:val="{bold_color}"/>' if bold_color else ""
-            runs = "".join(self._run(t, b, i, extra) for t, b, i in _cell_runs(text))
+            runs = "".join(self._run(t, b, i, extra) for t, b, i in italicise(_cell_runs(text), self.italic))
             return (f'<w:tc><w:tcPr><w:tcW w:w="{width}" w:type="dxa"/><w:tcBorders>{border}</w:tcBorders>{shd}'
                     f'</w:tcPr><w:p><w:pPr><w:pStyle w:val="{style}"/></w:pPr>{runs}</w:p></w:tc>')
 
@@ -183,7 +198,7 @@ class DocxBuilder:
         def cell(text: str, width: int, style: str, top: int | None, bottom: int | None, bold: bool) -> str:
             borders = rule("top", top) + rule("left", None) + rule("bottom", bottom) + rule("right", None)
             extra = (f'<w:b/><w:color w:val="{color}"/>' if bold else "")
-            runs = "".join(self._run(t, b, i, extra) for t, b, i in _cell_runs(text))
+            runs = "".join(self._run(t, b, i, extra) for t, b, i in italicise(_cell_runs(text), self.italic))
             return (f'<w:tc><w:tcPr><w:tcW w:w="{width}" w:type="dxa"/><w:tcBorders>{borders}</w:tcBorders>'
                     f'</w:tcPr><w:p><w:pPr><w:pStyle w:val="{style}"/></w:pPr>{runs}</w:p></w:tc>')
 
@@ -214,7 +229,8 @@ class DocxBuilder:
         keep_to = next(i for i, c in enumerate(children) if f'w:val="{TITLE_STYLE}"' in c)
         sect = next(c for c in children if c.startswith("<w:sectPr"))
         kept = [re.sub(r'<w:br w:type="page"/>|<w:lastRenderedPageBreak/>|<w:pageBreakBefore/>', "", c)
-                for c in children[keep_from:keep_to]]
+                for c in children[keep_from:keep_to]
+                if not any(mark in "".join(re.findall(r"<w:t[^>]*>([^<]*)</w:t>", c)) for mark in MASTHEAD_PLACEHOLDERS)]
         new_body = "".join(kept) + "".join(self.parts) + sect
         doc = doc[:body_start] + new_body + doc[body_end:]
         files["word/document.xml"] = doc.encode("utf-8")

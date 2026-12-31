@@ -196,3 +196,44 @@ def test_docx_builder_black_white_tables(tmp_path: Path) -> None:
     assert body.count('w:sz="12"') == 2 * 2  # garis atas (judul kolom) + garis bawah (baris terakhir), 2 kolom
     assert body.count('w:sz="6"') == 2 and '<w:left w:val="nil"/>' in body
     assert '<w:color w:val="000000"/>' in body
+
+
+def test_italicise_foreign_terms() -> None:
+    from floodnet_seg.paper.manuscript import italicise, term_pattern
+    pat = term_pattern(["encoder", "seed", "mask", "transformer", "run"], ["Swin Transformer", "Mask R-CNN"])
+    runs = italicise([("Encoder-nya antar-seed pada nnU-Net, Swin Transformer, Mask R-CNN, dan mask transformer", False, False),
+                      ("seed", True, False)], pat)
+    assert [t for t, _, i in runs if i] == ["Encoder", "seed", "mask", "transformer", "seed"]
+    assert "".join(t for t, _, _ in runs).startswith("Encoder-nya antar-seed pada nnU-Net, Swin Transformer, Mask R-CNN")
+    assert runs[-1] == ("seed", True, True)
+    assert italicise([("encoder", False, False)], None) == [("encoder", False, False)]
+
+
+@pytest.mark.skipif(not TEMPLATE.is_file(), reason="template AICT tidak ada")
+def test_masthead_placeholders_removed_and_small_tables_kept(tmp_path: Path) -> None:
+    d = DocxBuilder(TEMPLATE, "1A3A6B", "E8F0FB", "1A3A6B", keep_rows=5)
+    d.caption("TableCaption-AICT", "Table 1. ", [("Caption", False, False)])
+    assert "<w:keepNext/>" in d.parts.pop()             # judul selalu sehalaman dengan tabel
+    d.table(TableSpec(["A"], [["1"], ["2"]], [1]))
+    assert d.parts[0].count("<w:keepNext/>") == 2       # judul kolom + baris pertama, bukan baris terakhir
+    text = docx_text(d.save(tmp_path / "m.docx", "T"))
+    assert "Academic Insight" in text and "Vol. [X]" not in text and "10.xxxxx" not in text
+
+
+def test_precision_recall_facts() -> None:
+    """Presisi/recall/F1 makro dirata-rata per run dulu, baru atas seed; F1 = Dice."""
+    from types import SimpleNamespace as NS
+
+    import numpy as np
+
+    from floodnet_seg.paper.facts import _add_precision_recall
+    cms = {1: np.array([[8, 2], [0, 10]]), 2: np.array([[10, 0], [5, 5]])}
+    facts = Facts({}, NS(classes=NS(names=["a", "b"])))
+    results = NS(models=["m"], seeds=[1, 2], run=lambda m, s: NS(test=NS(confusion=cms[s])))
+    _add_precision_recall(facts, NS(models={"m": NS(model_id="M1")}), results)
+    assert facts.values["P.M1.a.recall"] == pytest.approx((0.8 + 1.0) / 2)
+    assert facts.values["P.M1.a.precision"] == pytest.approx((1.0 + 10 / 15) / 2)
+    assert facts.values["P.M1.recall_mean"] == pytest.approx(((0.8 + 1.0) / 2 + (1.0 + 0.5) / 2) / 2)
+    p, r = 1.0, 0.8
+    f1_seed1, f1_seed2 = 2 * p * r / (p + r), 2 * (10 / 15) / (1 + 10 / 15)
+    assert facts.values["P.M1.a.f1"] == pytest.approx((f1_seed1 + f1_seed2) / 2)
