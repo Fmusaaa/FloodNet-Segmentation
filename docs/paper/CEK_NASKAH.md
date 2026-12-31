@@ -24,7 +24,7 @@
 | Isian nama/afiliasi/e-mail penulis | terisi | lulus |
 | Penulis korespondensi ditandai (*) dan punya e-mail | ya | lulus |
 | Kontribusi penulis | belum diisi | peringatan (isian penulis) |
-| Abstrak bahasa kedua 150–250 kata | 232 | lulus |
+| Abstrak bahasa kedua 150–250 kata | 237 | lulus |
 | Tidak ada sisa teks contoh template | - | lulus |
 
 Salinan tabel hitam-putih (isi sama): `results\paper\paper_en_bw.docx`
@@ -34,7 +34,7 @@ Salinan tabel hitam-putih (isi sama): `results\paper\paper_en_bw.docx`
 | Aturan | Nilai | Status |
 |---|---|---|
 | Judul ≤ 20 kata | 12 | lulus |
-| Abstrak 150–250 kata, satu paragraf | 232 | lulus |
+| Abstrak 150–250 kata, satu paragraf | 237 | lulus |
 | Kata kunci 5–5 | 5 | lulus |
 | Kata kunci urut abjad | DeepLabV3+, FloodNet, segmentasi semantik, U-Net, wahana udara nirawak | lulus |
 | ≥ 2 kata kunci muncul di judul/abstrak | 5 | lulus |

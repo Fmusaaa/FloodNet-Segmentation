@@ -61,7 +61,7 @@ manuscript:
     crop, dataset, decoder, downsampling, drone, early stopping, embedded, encoder, ensemble, epoch, fine-tuned, flip,
     forward pass, frame, ground truth, head, k-fold, hue, loss, mask, multi-loss, multiply–accumulate, one-hot, optimizer, output stride, overfitting, padding,
     patience, pooling, post hoc, prompt, rank-biserial, real-time, recall, residual, run, seed, semi-supervised, separable,
-    skip connection, skip, soft, softmax, stride, tap, thread, tile, transformer, upsampling, version control, warmup,
+    skip connection, skip, soft, softmax, stride, tap, thread, tile, transformer, unmanned aerial vehicle, upsampling, version control, warmup,
     weight decay, atrous]
   proper_names_id: [Swin Transformer, Mask R-CNN, Earth Surface Water Dataset, Attention U-Net]   # nama diri: tidak dimiringkan
   table_keep_together_max_rows: 12  # tabel sampai sekian baris tidak boleh terpotong antarhalaman
