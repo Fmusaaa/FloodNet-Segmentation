@@ -56,7 +56,8 @@ manuscript:
 
   # Panduan penulisan: "istilah asing dicetak miring". Hanya naskah Indonesia; nama diri (U-Net, Dice, nama kelas) tidak.
   # Istilah lebih panjang didahulukan; huruf besar/kecil diabaikan; "encoder-nya" -> hanya "encoder" yang miring.
-  italic_terms_id: [atrous spatial pyramid pooling, mean intersection over union, attention, augmentation, backbone,
+  italic_terms_id: [atrous spatial pyramid pooling, digital elevation model, exchangeable image file format,
+    automatic mixed precision, giga floating-point operations, intersection over union, pseudo-label, synthetic aperture radar, unmanned aerial system, mean intersection over union, attention, augmentation, backbone,
     baseline, batch, blur, bootstrap, cache, checkpoint, cloud, commit, confusion matrix, cosine annealing, cross-entropy,
     crop, dataset, decoder, downsampling, drone, early stopping, embedded, encoder, ensemble, epoch, fine-tuned, flip,
     forward pass, frame, ground truth, head, k-fold, hue, loss, mask, multi-loss, multiply–accumulate, one-hot, optimizer, output stride, overfitting, padding,
@@ -64,7 +65,7 @@ manuscript:
     skip connection, skip, soft, softmax, stride, tap, thread, tile, transformer, unmanned aerial vehicle, upsampling, version control, warmup,
     weight decay, atrous]
   proper_names_id: [Swin Transformer, Mask R-CNN, Earth Surface Water Dataset, Attention U-Net]   # nama diri: tidak dimiringkan
-  table_keep_together_max_rows: 12  # tabel sampai sekian baris tidak boleh terpotong antarhalaman
+  table_keep_together_max_rows: 11  # tabel sampai sekian baris dijaga utuh; Tabel 1 (12 baris panjang) boleh bersambung
 
 explainer:                         # docs/PENJELASAN.md (F9, PRD §15): angka diisi dari laporan seperti naskah
   source: docs/penjelasan_sumber.md

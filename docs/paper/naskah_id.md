@@ -39,7 +39,8 @@ alternatif pembelajaran mesin bagi model hidrodinamika yang mahal komputasinya m
 genangan [@silwal].
 
 Drone (unmanned aerial vehicle, UAV) menutup celah ini karena dapat mengambil citra
-beresolusi sentimeter tidak lama setelah bencana [@munawar]. Jaringan saraf konvolusional (CNN) untuk segmentasi semantik merupakan cara paling praktis untuk
+beresolusi sentimeter tidak lama setelah bencana [@munawar]. Segmentasi semantik memberi label pada setiap piksel, sehingga
+wilayah tergenang dapat diukur dan ditentukan letaknya, bukan hanya dideteksi. Jaringan saraf konvolusional (CNN) untuk segmentasi semantik merupakan cara paling praktis untuk
 mengubah citra tersebut menjadi peta air, bangunan rusak, dan jalan terputus [@adikari], dan kondisi lapangan mendukung
 model yang dapat berjalan dekat sensor karena infrastruktur cloud mungkin tidak tersedia [@hernandez]. FloodNet, dataset
 UAV pasca-Badai Harvey dengan label tingkat piksel untuk bangunan dan jalan tergenang maupun tidak, air, kendaraan,
@@ -49,15 +50,18 @@ seperti RescueNet [@rescuenet].
 U-Net [@ronneberger] dan DeepLabV3+ [@chen2018] adalah dua baseline yang paling sering dipakai pada FloodNet dan pada
 citra banjir secara umum, tetapi hasil perbandingan yang dipublikasikan sangat berbeda. Pada FloodNet saja, selisih
 keduanya yang dilaporkan berkisar dari sekitar delapan [@khan] hingga sekitar tiga puluh [@ic2sda2025] poin
-mean intersection over union (mIoU), dengan ukuran input, pembagian data, jumlah kelas, dan himpunan evaluasi yang berbeda-beda. Sebagian besar
-perbandingan juga mengubah dua hal sekaligus, yaitu decoder dan encoder, sehingga tidak jelas komponen mana yang
-menyebabkan selisih. Selain itu, hampir semuanya hanya melaporkan satu kali pelatihan per model, padahal efek acak
+mean intersection over union (mIoU), dengan ukuran input, pembagian data, jumlah kelas, dan himpunan evaluasi yang berbeda-beda. Sebagian
+perbandingan tidak menyebut encoder-nya [@rahnemoonfar], dan perbandingan yang memakai encoder yang sama tidak menguji
+seberapa besar kontribusi tiap komponen, sehingga tidak jelas komponen mana yang menyebabkan selisih. Selain itu, hampir semuanya hanya melaporkan satu kali pelatihan per model, padahal efek acak
 selama pelatihan saja dapat mengubah urutan model segmentasi [@akesson].
 
 Penelitian yang paling dekat memperlihatkan kedua masalah tersebut. Sebuah studi konferensi membandingkan U-Net dan
 DeepLabV3+ pada FloodNet dengan encoder ResNet-50 yang sama, tetapi hanya melaporkan satu kali pelatihan dan skor
-validasi [@ic2sda2025]. Perbandingan terkendali terbaru dengan encoder yang sama, tiga seed, dan uji Wilcoxon tidak
-menemukan perbedaan signifikan antara U-Net dan DeepLabV3+ pada tile UAV pertanian [@controlled2026]. Karena itu, celah
+validasi [@ic2sda2025]. Studi lain melatih ketiga konfigurasi yang dikaji di sini, yaitu U-Net dengan ResNet-34 serta
+DeepLabV3+ dengan ResNet-34 dan ResNet-50, tetapi pada pembagian data acak dan tanpa pelatihan berulang atau uji statistik
+[@aydin2026]. Perbandingan terkendali terbaru dengan encoder yang sama, tiga seed, dan uji Wilcoxon tidak
+menemukan perbedaan signifikan antara U-Net dan DeepLabV3+ pada tile UAV pertanian [@controlled2026]. Pada FloodNet, tiga
+seed [@wutao2026] dan uji berpasangan [@preetha] baru dilaporkan secara terpisah dan untuk model lain. Karena itu, celah
 penelitiannya spesifik: kami tidak menemukan perbandingan pada FloodNet yang menggabungkan pelatihan berulang, uji
 statistik berpasangan pada data uji resmi, dan model kontrol yang memisahkan head segmentasi dari encoder. Tujuan
 penelitian ini adalah menutup celah tersebut dengan mengukur apakah, dan melalui komponen mana, DeepLabV3+ mengungguli
@@ -86,7 +90,7 @@ Jawaban atas rumusan masalah tersebut menghasilkan kontribusi berikut.
 - Penguraian selisih keseluruhan menjadi efek head dan efek encoder melalui model kontrol DeepLabV3+ ResNet-34 yang
   berangkat dari bobot encoder ImageNet yang sama dengan U-Net dan memakai head yang sama dengan DeepLabV3+ ResNet-50.
 - Analisis per kelas dan analisis galat yang menelaah seberapa besar perbedaan model bergantung pada kelas yang labelnya
-  bising, disertai perbandingan akurasi dan efisiensi (parameter, GFLOPs, serta latensi GPU dan CPU).
+  bising, disertai perbandingan akurasi dan efisiensi (parameter, giga floating-point operations (GFLOPs), serta latensi GPU dan CPU).
 
 Ruang lingkup penelitian ini sengaja dibatasi. Penelitian mencakup satu dataset dari satu kejadian banjir, dua decoder,
 dua encoder, dan citra RGB berukuran {{C.base.preprocess.cache_width|f0}} × {{C.base.preprocess.cache_height|f0}} piksel;
@@ -102,24 +106,28 @@ FloodNet menyediakan citra UAV beresolusi tinggi yang diambil setelah Badai Harv
 baseline aslinya melaporkan mIoU uji 42,61%, 61,53%, dan 79,69% untuk ENet, DeepLabV3+, dan PSPNet pada sembilan kelas
 [@rahnemoonfar]. Sejak itu muncul dataset UAV pascabencana lain, antara lain RescueNet [@rescuenet]; AIFloodSense, yang
 mencakup kejadian banjir di banyak negara untuk mengatasi keragaman geografis dataset sebelumnya yang terbatas
-[@aifloodsense2026]; DeepFlood, yang menggabungkan data udara dan SAR serta menyoroti vegetasi tergenang sebagai salah
+[@aifloodsense2026]; DeepFlood, yang menggabungkan data udara dan synthetic aperture radar (SAR) serta menyoroti vegetasi tergenang sebagai salah
 satu kategori tersulit [@fawakherji]; BlessemFlood21 untuk air banjir sungai [@polushko]; dan citra udara pasca-Badai
 Helene untuk estimasi puing [@debris2025]. FloodNet juga dipakai untuk klasifikasi citra banjir di tingkat citra
 [@floodclass2023] dan untuk prediksi kerusakan bangunan multikelas dengan transformer semi-supervised
 [@semisupdamage2023].
 
-Untuk segmentasi semantik pada FloodNet, model berbentuk U multi-skala dibandingkan dengan U-Net, DeepLabV3+, dan
-PSPNet pada sembilan kelas dengan pembagian latih/validasi 70/30 [@khan], dan SegFormer mengungguli UNet, SegNet, PSPNet, serta
+Untuk segmentasi semantik pada FloodNet, Khan dan Basalamah membandingkan model berbentuk U multi-skala dengan U-Net,
+DeepLabV3+, dan PSPNet pada sembilan kelas dengan pembagian latih/validasi 70/30 [@khan], dan SegFormer mengungguli UNet, SegNet, PSPNet, serta
 DeepLabV3+ pada FloodNet dan RescueNet [@icrai2023]. Model berbasis transformer melaporkan mIoU validasi 75,1%
 (SwinSegFormer) [@shaheen] dan 84,1% (Swin Transformer dengan DenseCRF dan augmentasi saat uji pada 224 × 224 piksel)
 [@preetha], sedangkan UNet++ semi-supervised mencapai sekitar 77% mIoU validasi pada tugas sepuluh kelas
 [@floodlens2026]. Optimasi hiperparameter U-Net hibrida secara metaheuristik telah diusulkan untuk mengurangi objek kecil
 yang terlewat dan kekeliruan antara kelas tergenang dan tidak tergenang [@ingarss2025], dan perbandingan U-Net dengan DeepLabV3+ yang
 sama-sama memakai encoder ResNet-50 melaporkan mIoU validasi 37,7% dan 67,8% dari satu kali pelatihan [@ic2sda2025].
+Hernández dkk. membandingkan PSPNet, DeepLabV3, dan U-Net dengan tiga encoder yang sama dan mengukur inferensi di perangkat
+tepi [@hernandez]. Aydin dkk. memperoleh mIoU 54,99% untuk U-Net dengan ResNet-34, 68,87% untuk DeepLabV3+ dengan ResNet-34,
+dan 64,46% untuk DeepLabV3+ dengan ResNet-50 pada pembagian acak 70/15/15 [@aydin2026]. Wu dan Tao mengevaluasi transformer
+yang tahan rotasi pada data uji resmi dengan tiga seed dan tidak melaporkan uji signifikansi [@wutao2026].
 Studi banjir UAV lain membahas segmentasi tanpa supervisi berbasis warna [@simantiris], segmentasi interaktif berbasis
 prompt saat anotasi langka [@shi], segmentasi objek terdampak seperti jalan dan bangunan tergenang [@sui], atensi
 transformer multi-skala untuk latar yang ramai [@charandabi], dan segmentasi banjir biner dengan attention U-Net
-[@aini]. Jaringan fusi SAR–DEM yang juga bernama FloodNet [@lgrsfloodnet2025] tidak berkaitan dengan dataset yang
+[@aini]. Jaringan fusi data SAR dan digital elevation model (DEM) yang juga bernama FloodNet [@lgrsfloodnet2025] tidak berkaitan dengan dataset yang
 dipakai di sini.
 
 ## 2.2 Keluarga U-Net dan DeepLab pada Data Banjir dan Air
@@ -141,14 +149,14 @@ pembelajaran dari sedikit sampel berlabel [@yua], serta transformer versus CNN u
 
 Perbandingan langsung pada data banjir dan air tidak sepakat soal pemenang. UNet dengan encoder EfficientNet
 mengungguli SegNet dan DeepLabV3+ untuk segmentasi banjir [@karci], dan ResNet-50 menjadi backbone DeepLabV3+ terbaik untuk delineasi banjir
-dari citra UAS [@nhres2025]. Dengan encoder ResNet-34 yang sama dan protokol identik, DeepLabV3+ menjadi yang terbaik
+dari citra unmanned aerial system (UAS) [@nhres2025]. Dengan encoder ResNet-34 yang sama dan protokol identik, DeepLabV3+ menjadi yang terbaik
 dari empat arsitektur untuk segmentasi badan air [@mahmoudnia]. Segmentasi air sungai dipersulit oleh pantulan langit
-dan warna air yang beragam [@moghimi]; SAM yang disetel ulang (fine-tuned) mengungguli U-Net pada pemetaan banjir dari citra udara
+dan warna air yang beragam [@moghimi]; Segment Anything Model (SAM) yang disetel ulang (fine-tuned) mengungguli U-Net pada pemetaan banjir dari citra udara
 [@shokati]; dan dalam pemetaan genangan, model fondasi geospasial terbaik hanya sekitar 4% lebih baik daripada U-Net
 pada validasi silang [@kaushik]. Pada pemetaan padi dari Sentinel-2, DeepLabV3 lebih akurat daripada U-Net dan Swin Transformer paling baik
 [@ricecomp2023], sedangkan pada data banjir SAR NovaSAR-1 dan Sentinel-1 U-Net sedikit mengungguli PSPNet dan DeepLabV3 [@andrew]
 serta mengungguli DeepLabV3 dan Mask R-CNN [@toma], walaupun hamburan balik SAR berbeda dari citra RGB drone.
-Rancangan yang paling dekat dengan penelitian ini adalah perbandingan terkendali U-Net, DeepLabV3, dan DeepLabV3+
+Protokol yang paling dekat dengan penelitian ini adalah perbandingan terkendali U-Net, DeepLabV3, dan DeepLabV3+
 dengan encoder ResNet-34 yang sama, pembagian data tetap, tiga seed, dan uji Wilcoxon pada tile UAV pertanian; studi
 itu tidak menemukan perbedaan signifikan antar-arsitektur dengan loss cross-entropy, dan U-Net paling tidak stabil
 antar-seed ketika penyeimbangan kelas diterapkan [@controlled2026].
@@ -160,7 +168,7 @@ kelas berbeda-beda [@yeung2022]. Loss Dice diperkenalkan untuk mengatasi ketimpa
 [@milletari], dan survei terbaru memasangkan loss dengan metrik serta rancangan multi-loss untuk data timpang
 [@terven2025]. Dalam penginderaan jauh, ketimpangan kelas dan anotasi yang tidak lengkap, ketika objek tak berlabel
 menjadi contoh negatif, merusak pelatihan [@imbalancers2026], dan anotasi tingkat piksel pasti mengandung derau,
-terutama di batas antarkelas [@noisyann2025]. Untuk evaluasi, rekomendasi konsensus mengutamakan IoU dan Dice untuk
+terutama di batas antarkelas [@noisyann2025]. Untuk evaluasi, rekomendasi konsensus mengutamakan intersection over union (IoU) dan Dice untuk
 segmentasi semantik dan menganjurkan selang kepercayaan pada metrik [@maierhein2024] (rumus metrik yang dipakai diberikan di Bagian 3.2), studi Delphi mengatalogkan jebakan
 dalam pemilihan metrik [@reinke2024], dan panduan lain menjelaskan cara memilih uji statistik saat membandingkan model
 [@rainio]. Keacakan pelatihan saja, yang dikaji pada 50 seed nnU-Net, membuat perbandingan dengan satu kali pelatihan
@@ -169,7 +177,7 @@ tidak andal [@akesson], dan tolok ukur model segmentasi ringan mulai melaporkan 
 
 ## 2.4 Celah Penelitian
 
-Tabel {tab:prior} merangkum studi yang paling dekat dengan penelitian ini: tujuh studi yang melaporkan hasil segmentasi
+Tabel {tab:prior} merangkum studi yang paling dekat dengan penelitian ini: sepuluh studi yang melaporkan hasil segmentasi
 pada FloodNet dan dua perbandingan terkendali dengan encoder yang sama pada jenis citra lain.
 
 @table prior: Penelitian terdahulu yang paling dekat: metode, data, hasil utama, dan keterbatasan. Untuk studi yang hanya
@@ -178,12 +186,15 @@ karena kelas, pembagian data, dan ukuran input berbeda.
 
 Ada tiga celah dari Tabel {tab:prior} dan ulasan di atas. Pertama, perbandingan U-Net dan DeepLabV3+ pada FloodNet memakai pembagian data,
 himpunan kelas, ukuran input, dan himpunan evaluasi yang berbeda, dan tidak ada yang melaporkan banyak seed atau uji
-statistik berpasangan pada data uji resmi. Kedua, sebagian besar perbandingan tersebut mengubah decoder dan encoder sekaligus,
-dan satu-satunya yang memakai encoder yang sama [@ic2sda2025] hanya melaporkan satu kali pelatihan pada data validasi,
-sehingga sumber selisih belum pernah diuji. Ketiga, akurasi jarang dilaporkan bersama biaya model, padahal penerapan dekat sensor
-merupakan tujuan yang dinyatakan. Penelitian ini mengisi celah tersebut dengan membawa ke
-FloodNet hal yang sudah dilakukan dua studi terkendali pada citra lain, yaitu encoder yang sama dan protokol identik,
-ditambah pelatihan berulang, uji berpasangan pada data uji resmi, dan biaya model. Sejauh penelusuran kami, ini adalah
+statistik berpasangan pada data uji resmi. Kedua unsur itu sudah ada pada FloodNet, tetapi terpisah dan untuk model lain: tiga
+seed untuk transformer yang tahan rotasi [@wutao2026], dan uji berpasangan per citra untuk Swin Transformer pada data validasi,
+dengan skor pembanding yang diambil dari artikel lain [@preetha]. Kedua, beberapa perbandingan memakai encoder yang sama
+[@hernandez; @ic2sda2025; @aydin2026], dan salah satunya memuat ketiga konfigurasi yang dikaji di sini [@aydin2026], tetapi
+tidak ada yang mengukur seberapa besar selisihnya berasal dari head dan seberapa besar dari encoder, atau apakah tiap bagian
+itu melampaui variasi antar-run pelatihan. Ketiga, beberapa studi melaporkan biaya model [@hernandez; @wutao2026], tetapi tidak
+bersama perbandingan U-Net dan DeepLabV3+ yang diuji secara statistik pada pembagian resmi. Penelitian ini mengisi celah tersebut dengan menggabungkan
+encoder yang sama dan protokol identik dengan pelatihan berulang, uji berpasangan pada data uji resmi, dan biaya model.
+Kebaruannya terletak pada gabungan ini, bukan pada salah satu unsurnya. Sejauh penelusuran kami, ini adalah
 studi FloodNet pertama yang menggabungkan
 perbandingan berpasangan banyak seed pada data uji resmi, penguraian efek head dan encoder, dan analisis efisiensi.
 
@@ -229,7 +240,7 @@ Pada ukuran evaluasi (masukan ASPP {{E.aspp_taps.feature_eval_w|int}} × {{E.asp
 
 ## 3.2 Formulasi Loss dan Metrik
 
-Semua model meminimalkan jumlah suku cross-entropy per piksel dan suku soft Dice, seperti pada {eq:loss}, dengan
+Semua model meminimalkan jumlah suku cross-entropy (CE) per piksel dan suku soft Dice, seperti pada {eq:loss}, dengan
 λ_{CE} = {{C.base.train.loss.ce_weight|f0}} dan λ_{Dice} = {{C.base.train.loss.dice_weight|f0}} serta tanpa bobot kelas.
 
 @eq loss: L = λ_{CE} L_{CE} + λ_{Dice} L_{Dice}
@@ -300,7 +311,7 @@ mengidentifikasi orang, kendaraan, atau properti di dalam citra.
 Ada tiga sifat data yang penting untuk penafsiran. Pertama, pemeriksaan visual saat pengecekan data menemukan
 wilayah berlabel Background yang tampak seperti air banjir. Label tidak diaudit secara sistematis dan tidak dikoreksi
 agar hasil tetap sebanding dengan literatur, dan IoU Background ditafsirkan dengan hati-hati; Background hanya muncul
-pada {{E.no_bg.n_test_images_with_class|int}} dari {{T6.n_images.pixel_fraction_test|int}} citra uji. Kedua, sebagian citra memiliki tag orientasi EXIF dan mask-nya baru sejajar dengan citra setelah rotasi
+pada {{E.no_bg.n_test_images_with_class|int}} dari {{T6.n_images.pixel_fraction_test|int}} citra uji. Kedua, sebagian citra memiliki tag orientasi exchangeable image file format (EXIF) dan mask-nya baru sejajar dengan citra setelah rotasi
 diterapkan, sehingga setiap citra dibaca dengan rotasi EXIF. Ketiga, pembagian resmi membagi frame
 satu per satu, bukan per penerbangan, sehingga frame bertetangga dari satu penerbangan jatuh ke pembagian berbeda:
 {{E.leakage.n_adjacent|int}} dari {{T6.n_images.pixel_fraction_test|int}} citra uji memiliki citra latih dengan nomor
@@ -575,7 +586,7 @@ atas seed.
 Tabel {tab:literature} menempatkan hasil penelitian ini di samping angka FloodNet yang telah dipublikasikan.
 Perbandingan langsung tidak dimungkinkan: studi-studi tersebut memakai sembilan atau sepuluh kelas, pembagian data
 sendiri atau resmi, citra validasi atau uji, dan ukuran input dari 224 × 224 hingga 713 × 713 piksel, dan tidak satu pun
-dari studi yang teks lengkapnya kami baca melaporkan lebih dari satu kali pelatihan. Skor sepuluh kelas kami pada data uji resmi dengan
+dari studi di tabel tersebut yang teks lengkapnya kami baca melaporkan lebih dari satu kali pelatihan. Skor sepuluh kelas kami pada data uji resmi dengan
 {{C.base.preprocess.cache_width|f0}} × {{C.base.preprocess.cache_height|f0}} piksel lebih rendah daripada beberapa
 skor validasi yang dilaporkan, tetapi diukur pada himpunan terpisah yang lebih sulit dengan kelas Background yang
 bising tetap disertakan. Pada himpunan kelas yang sepadan,
@@ -588,6 +599,16 @@ dan protokol pelatihan lebih mungkin menjadi penyebabnya, tetapi tidak diuji di 
 @table literature: Hasil segmentasi FloodNet yang telah dipublikasikan dan hasil penelitian ini. Angka tidak dapat
 dibandingkan langsung karena kelas, pembagian data, himpunan evaluasi, dan ukuran input berbeda; baris sembilan kelas
 penelitian ini tanpa Background (eksploratif, Bagian 4.3); t/d = tidak dilaporkan.
+
+Studi yang konfigurasinya paling dekat [@aydin2026] sejalan dengan hasil kami soal head dan berlawanan soal encoder. Dengan
+ResNet-34, DeepLabV3+ mengungguli U-Net sebesar 13,88 poin di sana dan {{T3.M3-M1.miou_diff|pct2}} poin di sini. Sebagian besar
+selisih yang lebih lebar itu berasal dari Vehicle dan Pool, karena U-Net pada studi tersebut mendapat IoU nol di kedua kelas
+ini; bila dirata-rata atas delapan kelas lainnya, selisihnya 3,4 poin (perhitungan kami dari nilai per kelas yang
+dipublikasikan). Sebaliknya, DeepLabV3+ dengan ResNet-50 lebih rendah 4,41 poin daripada dengan ResNet-34 di sana, tetapi lebih
+tinggi {{T3.M2-M3.miou_diff|pct2}} poin di sini. Kedua studi berbeda dalam pembagian data, loss, pengaturan optimizer, ukuran
+batch, dan ukuran input, sehingga nilainya tidak dapat dibandingkan langsung. Meski demikian, kesamaan arah pada head dan arah
+yang berlawanan pada encoder konsisten dengan temuan kami bahwa efek head kokoh, sedangkan efek encoder belum dapat dipisahkan
+dari variasi pelatihan.
 
 Perbedaan dengan studi pertanian terkendali, yang tidak menemukan perbedaan signifikan antara U-Net dan DeepLabV3+
 dengan encoder ResNet-34 yang sama [@controlled2026], cukup informatif. Kedua studi memakai encoder yang sama, tiga

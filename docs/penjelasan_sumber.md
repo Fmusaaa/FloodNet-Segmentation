@@ -724,7 +724,12 @@ dari hasil mentah. Kode akan dibuka publik saat paper dikirim (F10).
 
 **16. Apa yang berbeda dari penelitian sebelumnya?**
 Sejauh penelusuran kami, ini studi FloodNet pertama yang menggabungkan: banyak seed + uji berpasangan per foto di test
-resmi, penguraian efek decoder vs encoder lewat model kontrol, dan analisis efisiensi. Studi terkendali yang paling
+resmi, penguraian efek head vs encoder lewat model kontrol, dan analisis efisiensi. **Kebaruannya ada di gabungannya**, karena
+tiap unsurnya sudah pernah ada di FloodNet secara terpisah: Wu & Tao (2026) memakai tiga seed, Preetha dkk. (2026) memakai uji
+Wilcoxon (di validasi, dengan angka pembanding dari paper lain), dan Aydin dkk. (2026) melatih tiga konfigurasi yang sama dengan
+M1, M2, dan M3 (split acak, tanpa seed ganda atau uji statistik). Hasil Aydin searah dengan kita soal head (68,87% vs 54,99%)
+tetapi berlawanan soal encoder (ResNet-50 lebih rendah 4,41 poin), dan ini mendukung kesimpulan bahwa efek encoder tidak kokoh.
+Studi terkendali yang paling
 mirip (Applied Geomatics 2026) memakai data pertanian dan tidak menemukan perbedaan; kami menemukan perbedaan pada citra
 banjir, dan bagian 4.7 paper membahas kenapa.
 

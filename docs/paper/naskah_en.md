@@ -38,7 +38,8 @@ spatial resolution is too coarse to tell a flooded road from an intact one [@tao
 alternatives to expensive hydrodynamic models have therefore attracted attention for inundation mapping [@silwal].
 
 Unmanned aerial vehicles (UAVs) close this gap by acquiring centimetre-level imagery shortly after a disaster
-[@munawar]. Convolutional neural networks (CNNs) for semantic segmentation are the most practical way to turn such
+[@munawar]. Semantic segmentation labels every pixel, so the flooded area can be measured and located rather than only
+detected. Convolutional neural networks (CNNs) for semantic segmentation are the most practical way to turn such
 imagery into maps of water, damaged buildings, and blocked roads [@adikari], and the operational setting favours
 models that can run close to the sensor, where cloud infrastructure may be unavailable [@hernandez]. FloodNet, a
 post-Hurricane Harvey UAV dataset with pixel-level labels for flooded and non-flooded buildings and roads, water,
@@ -48,15 +49,19 @@ datasets such as RescueNet [@rescuenet].
 U-Net [@ronneberger] and DeepLabV3+ [@chen2018] are the two most common baselines on FloodNet and on flood imagery in
 general, but published comparisons disagree sharply. On FloodNet alone, reported gaps between the two range from about
 eight [@khan] to about thirty [@ic2sda2025] points of mean intersection over union (mIoU), with different input sizes, splits,
-numbers of classes, and evaluation sets. Most comparisons also change two things at once, the decoder and the
-encoder, so it is unclear which component is responsible for any difference. In addition, nearly all of them report
+numbers of classes, and evaluation sets. Some comparisons do not state the encoder [@rahnemoonfar], and those that
+hold it constant do not test how much each component contributes, so it is unclear which one is responsible for any
+difference. In addition, nearly all of them report
 one training run per model, although random effects during training alone can reorder segmentation models
 [@akesson].
 
 The most closely related work illustrates both problems. A conference study compared U-Net and DeepLabV3+ on FloodNet
-with the same ResNet-50 encoder but reported a single run and validation scores only [@ic2sda2025]. A recent
+with the same ResNet-50 encoder but reported a single run and validation scores only [@ic2sda2025]. Another trained the
+three configurations studied here, U-Net with ResNet-34 and DeepLabV3+ with ResNet-34 and ResNet-50, but on a random
+split and without repeated runs or statistical tests [@aydin2026]. A recent
 controlled comparison with a shared encoder, three seeds, and Wilcoxon tests found no significant difference between
-U-Net and DeepLabV3+ on agricultural UAV tiles [@controlled2026]. The gap is therefore specific: we found no FloodNet
+U-Net and DeepLabV3+ on agricultural UAV tiles [@controlled2026]. On FloodNet, three seeds [@wutao2026] and paired tests
+[@preetha] have been reported only separately and for other models. The gap is therefore specific: we found no FloodNet
 comparison that combines repeated training, a paired statistical test on the official test set, and a control that separates
 the segmentation head from the encoder. The objective of this study is to close this gap by measuring whether, and
 through which component, DeepLabV3+ outperforms U-Net on post-flood UAV imagery when every model shares the same data
@@ -83,7 +88,7 @@ Answering these questions leads to the following contributions.
 - A decomposition of the overall gap into a head effect and an encoder effect, obtained with a DeepLabV3+ ResNet-34
   control that starts from the same ImageNet encoder weights as U-Net and uses the same head as DeepLabV3+ ResNet-50.
 - A per-class and error analysis that examines how much of the model differences depends on a noisily labelled class,
-  together with an accuracy–efficiency comparison (parameters, GFLOPs, and GPU and CPU latency).
+  together with an accuracy–efficiency comparison (parameters, giga floating-point operations (GFLOPs), and GPU and CPU latency).
 
 The scope is deliberately narrow. The study covers one dataset from one flood event, two decoders, two encoders, and RGB
 images at {{C.base.preprocess.cache_width|f0}} × {{C.base.preprocess.cache_height|f0}} pixels; it proposes no new
@@ -98,24 +103,28 @@ FloodNet provides high-resolution UAV images captured after Hurricane Harvey wit
 original baselines reported test mIoU values of 42.61%, 61.53%, and 79.69% for ENet, DeepLabV3+, and PSPNet on nine
 classes [@rahnemoonfar]. Other post-disaster UAV datasets have since appeared, including RescueNet [@rescuenet],
 AIFloodSense, which covers flood events in many countries to address the limited geographic diversity of earlier
-datasets [@aifloodsense2026], DeepFlood, which combines aerial and SAR data and highlights flooded vegetation as one of the
+datasets [@aifloodsense2026], DeepFlood, which combines aerial and synthetic aperture radar (SAR) data and highlights flooded vegetation as one of the
 hardest categories [@fawakherji], BlessemFlood21 for river flood water [@polushko], and aerial imagery collected after
 Hurricane Helene for debris estimation [@debris2025]. FloodNet has also been used for image-level classification of
 flooded scenes [@floodclass2023] and for multi-class building damage prediction with semi-supervised transformers
 [@semisupdamage2023].
 
-For semantic segmentation on FloodNet, a multi-scale U-shaped model was compared with U-Net, DeepLabV3+, and PSPNet on
-nine classes with a 70/30 train/validation split [@khan], and SegFormer outperformed UNet, SegNet, PSPNet, and DeepLabV3+ on FloodNet
+For semantic segmentation on FloodNet, Khan and Basalamah compared a multi-scale U-shaped model with U-Net, DeepLabV3+,
+and PSPNet on nine classes with a 70/30 train/validation split [@khan], and SegFormer outperformed UNet, SegNet, PSPNet, and DeepLabV3+ on FloodNet
 and RescueNet [@icrai2023]. Transformer-based models have reported validation mIoU of 75.1% (SwinSegFormer)
 [@shaheen] and 84.1% (a Swin Transformer with DenseCRF and test-time augmentation at 224 × 224 pixels) [@preetha],
 while a semi-supervised UNet++ reached about 77% validation mIoU on the ten-class task [@floodlens2026]. Metaheuristic
 hyperparameter optimisation of a hybrid U-Net has been proposed to reduce missed small objects and confusion between
 flooded and non-flooded classes [@ingarss2025], and the comparison of U-Net and DeepLabV3+ with a ResNet-50 encoder reported validation mIoU of 37.7%
-and 67.8% from a single run [@ic2sda2025]. Related UAV flood studies address unsupervised colour-based segmentation
+and 67.8% from a single run [@ic2sda2025]. Hernández et al. compared PSPNet, DeepLabV3, and U-Net with the same three
+encoders and measured inference on edge devices [@hernandez]. Aydin et al. obtained mIoU of 54.99% for U-Net with
+ResNet-34, 68.87% for DeepLabV3+ with ResNet-34, and 64.46% for DeepLabV3+ with ResNet-50 on a random 70/15/15 split
+[@aydin2026]. Wu and Tao evaluated a rotation-robust transformer on the official test set with three seeds and reported no
+significance tests [@wutao2026]. Related UAV flood studies address unsupervised colour-based segmentation
 [@simantiris], prompt-based interactive segmentation when annotations are scarce [@shi], segmentation of affected
 objects such as flooded roads and buildings [@sui], multi-scale transformer attention for cluttered scenes
-[@charandabi], and binary flood segmentation with attention U-Net [@aini]. A SAR–DEM fusion network that is also named
-FloodNet [@lgrsfloodnet2025] is unrelated to the dataset used here.
+[@charandabi], and binary flood segmentation with attention U-Net [@aini]. A fusion network for SAR and digital elevation model (DEM)
+data that is also named FloodNet [@lgrsfloodnet2025] is unrelated to the dataset used here.
 
 ## 2.2 U-Net and DeepLab Families on Flood and Water Data
 
@@ -135,14 +144,15 @@ comparisons cover remote-sensing segmentation [@huang], learning from few labell
 versus CNNs for land cover [@chenm].
 
 Direct comparisons on flood and water data do not agree on a winner. UNet with an EfficientNet encoder outperformed
-SegNet and DeepLabV3+ for flood segmentation [@karci], and ResNet-50 was the best DeepLabV3+ backbone for UAS flood delineation [@nhres2025]. With
+SegNet and DeepLabV3+ for flood segmentation [@karci], and ResNet-50 was the best DeepLabV3+ backbone for flood delineation from unmanned aerial
+system (UAS) imagery [@nhres2025]. With
 a shared ResNet-34 encoder and identical protocols, DeepLabV3+ was the best of four architectures for water-body
 segmentation [@mahmoudnia]. River-water segmentation is complicated by sky reflections and varied water colour
-[@moghimi]; fine-tuned SAM has outperformed U-Net on aerial flood mapping [@shokati]; and in inundation mapping the best
+[@moghimi]; a fine-tuned Segment Anything Model (SAM) has outperformed U-Net on aerial flood mapping [@shokati]; and in inundation mapping the best
 geospatial foundation model improved on U-Net by only about 4% in cross-validation [@kaushik]. On Sentinel-2 rice mapping,
 DeepLabV3 was more accurate than U-Net and a Swin Transformer was best [@ricecomp2023], whereas on NovaSAR-1 and Sentinel-1
 SAR flood data U-Net slightly outperformed PSPNet and DeepLabV3 [@andrew] and outperformed DeepLabV3 and Mask R-CNN [@toma],
-although SAR backscatter differs from RGB drone imagery. The closest design to ours is a
+although SAR backscatter differs from RGB drone imagery. The closest protocol to ours is a
 controlled comparison of U-Net, DeepLabV3, and DeepLabV3+ with the same ResNet-34 encoder, a fixed split, three seeds,
 and Wilcoxon tests on agricultural UAV tiles; it found no significant difference between architectures under
 cross-entropy, and U-Net was the least stable across seeds when class rebalancing was applied [@controlled2026].
@@ -154,7 +164,7 @@ class imbalance [@yeung2022]. The Dice loss was introduced to counter the imbala
 [@milletari], and recent surveys pair losses with metrics and multi-loss designs for imbalanced data [@terven2025].
 In remote sensing, class imbalance and incomplete annotation, where unlabelled objects become negatives, damage
 training [@imbalancers2026], and pixel-level annotations inevitably contain noise, especially at class boundaries
-[@noisyann2025]. On evaluation, consensus recommendations favour IoU and Dice for semantic segmentation and call for
+[@noisyann2025]. On evaluation, consensus recommendations favour intersection over union (IoU) and Dice for semantic segmentation and call for
 confidence intervals on metrics [@maierhein2024] (the formulas used here are given in Section 3.2), a Delphi study catalogues pitfalls in metric choice [@reinke2024],
 and guidelines describe how to choose statistical tests when comparing models [@rainio]. Training randomness alone,
 studied over 50 seeds of nnU-Net, makes single-run comparisons unreliable [@akesson], and benchmarking of lightweight
@@ -162,7 +172,7 @@ segmentation models has started to report several seeds together with latency [@
 
 ## 2.4 Research Gap
 
-Table {tab:prior} summarises the studies closest to this one: seven that report segmentation results on FloodNet and two
+Table {tab:prior} summarises the studies closest to this one: ten that report segmentation results on FloodNet and two
 controlled comparisons with a shared encoder on other imagery.
 
 @table prior: Closest previous studies: method, data, main result, and limitation. For studies of which only the abstract
@@ -171,13 +181,16 @@ classes, splits, and input sizes differ.
 
 Three gaps follow from Table {tab:prior} and the review above. First, U-Net versus DeepLabV3+ comparisons on FloodNet use different splits,
 class sets, input sizes, and evaluation sets, and none reports multiple seeds or a paired statistical test on the
-official test set. Second, most of these comparisons change the decoder and the encoder together, and the one with
-a shared encoder [@ic2sda2025] reports a single run on validation data, so the source of the difference has not been
-tested. Third, accuracy is rarely reported together with model cost, although deployment near the
-sensor is a stated goal. The present study addresses these gaps by adding to the
-FloodNet comparisons what the two controlled studies already do on other imagery, namely a shared encoder and an
-identical protocol, together with repeated seeds, paired tests on the official test set, and model cost. To the best of
-our knowledge, it is the first FloodNet study to combine a multi-seed
+official test set. Both elements exist on FloodNet, but separately and for other models: three seeds for a rotation-robust
+transformer [@wutao2026], and paired per-image tests for a Swin Transformer on the validation set, where the baseline scores
+were taken from other papers [@preetha]. Second, several comparisons hold the encoder constant
+[@hernandez; @ic2sda2025; @aydin2026], and one of them includes the three configurations studied here [@aydin2026], but
+none quantifies how much of the difference comes from the head and how much from the encoder, or whether either part exceeds
+the variability between training runs. Third, some studies report model cost [@hernandez; @wutao2026], but not together with
+a statistically tested comparison of U-Net and DeepLabV3+ on the official split. The present study addresses these gaps by combining a
+shared encoder and an identical protocol with repeated seeds, paired tests on the official test set, and model cost. Its
+novelty lies in this combination, not in any single element. To the best of our knowledge, it is the first FloodNet study
+to combine a multi-seed
 paired comparison on the official test set, a head-versus-encoder decomposition, and an efficiency analysis.
 
 # 3. METHODOLOGY
@@ -223,7 +236,7 @@ off-centre weights kept their initial values (correlation with the initialisatio
 
 ## 3.2 Loss Function and Metric Formulation
 
-All models minimise the sum of a pixel-wise cross-entropy term and a soft Dice term, as given in {eq:loss}, with
+All models minimise the sum of a pixel-wise cross-entropy (CE) term and a soft Dice term, as given in {eq:loss}, with
 λ_{CE} = {{C.base.train.loss.ce_weight|f0}} and λ_{Dice} = {{C.base.train.loss.dice_weight|f0}} and no class weights.
 
 @eq loss: L = λ_{CE} L_{CE} + λ_{Dice} L_{Dice}
@@ -294,7 +307,7 @@ vehicles, or properties in the images.
 Three properties of the data matter for interpretation. First, visual inspection during data checking found regions
 labelled Background that appear to be flood water. The labels were neither audited systematically nor corrected, so
 that the results remain comparable with the literature, and the Background IoU is interpreted with care; Background
-occurs in only {{E.no_bg.n_test_images_with_class|int}} of the {{T6.n_images.pixel_fraction_test|int}} test images. Second, some images carry an EXIF orientation tag, and their masks align with
+occurs in only {{E.no_bg.n_test_images_with_class|int}} of the {{T6.n_images.pixel_fraction_test|int}} test images. Second, some images carry an exchangeable image file format (EXIF) orientation tag, and their masks align with
 the images only after the rotation is applied, so every image is read with EXIF rotation. Third, the official split
 assigns individual frames rather than flights, so neighbouring frames of one flight fall into different splits:
 {{E.leakage.n_adjacent|int}} of the {{T6.n_images.pixel_fraction_test|int}} test images have a training image whose
@@ -565,7 +578,7 @@ mean over seeds.
 
 Table {tab:literature} places the results next to published FloodNet numbers. Direct comparison is not possible: the
 studies use nine or ten classes, their own or the official split, validation or test images, and input sizes from
-224 × 224 to 713 × 713 pixels, and none of those whose full text we read reports more than one run. Our ten-class scores on the official test set at
+224 × 224 to 713 × 713 pixels, and none of the tabulated studies whose full text we read reports more than one run. Our ten-class scores on the official test set at
 {{C.base.preprocess.cache_width|f0}} × {{C.base.preprocess.cache_height|f0}} pixels are lower than several reported
 validation scores, but they are measured on the harder, held-out set with the noisy Background class included. On
 matched class sets, our gaps ({{X.diff9.M2-M1|pct2}} points for the nine classes of [@khan] and
@@ -577,6 +590,15 @@ class set, and training protocol are more plausible explanations, but they were 
 @table literature: Published FloodNet segmentation results and this study. Numbers are not directly comparable because
 classes, splits, evaluation sets, and input sizes differ; the nine-class rows of this study exclude Background
 (exploratory, Section 4.3); n/r = not reported.
+
+The study closest in configuration [@aydin2026] agrees with our results on the head and disagrees on the encoder. With
+ResNet-34, DeepLabV3+ exceeded U-Net by 13.88 points there and by {{T3.M3-M1.miou_diff|pct2}} points here. Much of the larger
+gap comes from Vehicle and Pool, on which the U-Net of that study scored an IoU of zero; averaged over the other eight
+classes, its gap is 3.4 points (our calculation from the published per-class values). In contrast, DeepLabV3+ with ResNet-50
+was 4.41 points worse than with ResNet-34 there and {{T3.M2-M3.miou_diff|pct2}} points better here. The two studies differ in
+split, loss, optimiser settings, batch size, and input size, so the values are not directly comparable. The agreement on the
+head and the opposite sign for the encoder are nevertheless consistent with our finding that the head effect is robust,
+whereas the encoder effect cannot be separated from training variability.
 
 The contrast with the controlled agricultural study, which found no significant difference between U-Net and
 DeepLabV3+ with a shared ResNet-34 encoder [@controlled2026], is informative. Both studies use a shared encoder, three

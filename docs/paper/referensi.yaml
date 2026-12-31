@@ -10,8 +10,9 @@ hernandez:
   doi: 10.3390/rs14010223
   title: Flood Detection Using Real-Time Image Segmentation from Unmanned Aerial Vehicles on Edge-Computing Platform
   section: '1'
-  claim: UAV di skenario banjir butuh AI di tepi (edge) karena infrastruktur cloud sering tidak tersedia; segmentasi real-time
-  checked: abstrak
+  claim: UAV di skenario banjir butuh AI di tepi (edge) karena infrastruktur cloud sering tidak tersedia; PSPNet, DeepLabV3,
+    U-Net × ResNet-152/EfficientNet/MobileNet di FloodNet 10 kelas (398 citra berlabel + pseudo-label), inferensi di Jetson
+  checked: teks lengkap (MDPI, 31 Des 2026)
 misra:
   doi: 10.1038/s41467-025-60973-1
   title: Mapping global floods with 10 years of satellite radar data
@@ -194,8 +195,9 @@ preetha:
   doi: 10.1038/s41598-026-39188-x
   title: Optimized flood scene segmentation with swin transformer-based architecture
   section: '2.1'
-  claim: Swin Transformer + decoder ringan di FloodNet 10 kelas; mIoU validasi 84,1% pada 224×224 dengan DenseCRF dan TTA
-  checked: abstrak
+  claim: Swin Transformer + decoder ringan di FloodNet 10 kelas; mIoU validasi 84,1% pada 224×224 dengan DenseCRF dan TTA;
+    uji Wilcoxon + paired t-test per citra di validasi (N = 450); angka baseline diambil dari paper lain
+  checked: teks lengkap (Scientific Reports, 31 Des 2026)
 rahnemoonfar:
   doi: 10.1109/access.2021.3090981
   title: 'FloodNet: A High Resolution Aerial Imagery Dataset for Post Flood Scene Understanding'
@@ -485,3 +487,17 @@ controlled2026:
     0,23); galat utama kelas minoritas terserap ke Vegetation (kelas mayoritas 55%); pembobotan kelas & focal loss menaikkan
     recall tetapi tidak mIoU; U-Net paling tidak stabil antar-seed saat rebalancing
   checked: abstrak (disalin penulis; teks lengkap tertutup)
+aydin2026:
+  doi: 10.1016/j.aiig.2026.100192
+  title: Explainable flood damage assessment using multi-atrous self-attention and vision-language integration
+  section: '2.1'
+  claim: U-Net R34 54,99, DeepLabV3+ R34 68,87, DeepLabV3+ R50 64,46 mIoU di FloodNet 10 kelas, 512×512, split acak 70/15/15,
+    batch 2, Adam, CE; IoU Vehicle & Pool U-Net = 0; tanpa seed ganda atau uji statistik
+  checked: teks lengkap (PDF dari penulis naskah, Tabel 2-3 dicek 31 Des 2026)
+wutao2026:
+  doi: 10.3390/rs18172896
+  title: 'DC4Former: Orientation-Stable UAV Disaster Image Segmentation via Diagonal-Complemented C4 Consistency'
+  section: '2.1'
+  claim: Transformer tahan rotasi di FloodNet, 10 kelas, split resmi (448 uji), tiga seed untuk keluarga LRFormer, baseline luar
+    satu seed; sengaja tidak melaporkan p; U-Net tidak diuji; FLOPs & latensi dilaporkan
+  checked: teks lengkap (MDPI, 31 Des 2026)

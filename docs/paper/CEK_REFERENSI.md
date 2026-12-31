@@ -4,10 +4,10 @@
 
 | Aturan | Nilai | Lulus |
 |---|---|---|
-| Jumlah entri ≥ 50 | 73 | ya |
-| Artikel jurnal ≥ 70% | 61/73 = 84% | ya |
-| Jurnal 2023–2026 ≥ 70% (dari semua entri) | 53/73 = 73% | ya |
-| Sitasi diri ≤ 15% | 0/73 = 0% (daftar nama penulis kosong) | ya |
+| Jumlah entri ≥ 50 | 75 | ya |
+| Artikel jurnal ≥ 70% | 63/75 = 84% | ya |
+| Jurnal 2023–2026 ≥ 70% (dari semua entri) | 55/75 = 73% | ya |
+| Sitasi diri ≤ 15% | 0/75 = 0% (daftar nama penulis kosong) | ya |
 
 ## Masalah
 
@@ -18,7 +18,7 @@
 | # | Kunci | Jenis | Tahun | Bagian | Klaim yang dirujuk | Cara cek |
 |---|---|---|---|---|---|---|
 | 1 | adikari | journal-article | 2026 | 1 | Tinjauan computer vision untuk banjir bandang: segmentasi berbasis CNN paling praktis untuk ekstraksi genangan | abstrak |
-| 2 | hernandez | journal-article | 2022 | 1 | UAV di skenario banjir butuh AI di tepi (edge) karena infrastruktur cloud sering tidak tersedia; segmentasi real-time | abstrak |
+| 2 | hernandez | journal-article | 2022 | 1 | UAV di skenario banjir butuh AI di tepi (edge) karena infrastruktur cloud sering tidak tersedia; PSPNet, DeepLabV3, U-Net × ResNet-152/EfficientNet/MobileNet di FloodNet 10 kelas (398 citra berlabel + pseudo-label), inferensi di Jetson | teks lengkap (MDPI, 31 Des 2026) |
 | 3 | misra | journal-article | 2025 | 1 | Model deep learning Sentinel-1 memetakan banjir global 10 tahun; pemantauan banjir efektif itu penting | abstrak |
 | 4 | munawar | journal-article | 2021 | 1 | UAV dan citra udara + CNN untuk deteksi banjir dan penilaian kerusakan dalam manajemen bencana | abstrak |
 | 5 | nearing | journal-article | 2024 | 1 | AI memprediksi banjir ekstrem di DAS tanpa stasiun ukur; banjir bencana paling umum dan berdampak besar di negara berkembang | abstrak |
@@ -46,7 +46,7 @@
 | 27 | moghimi | journal-article | 2024 | 2.1 | SAM, U-Net, DeepLabV3+, LinkNet, PSPNet, PAN (ResNet50) untuk segmentasi air sungai; air sulit karena pantulan langit dan warna beragam | abstrak |
 | 28 | nhres2025 | journal-article | 2025 | 2.1 | DeepLabV3+ untuk delineasi banjir dari citra UAS; ResNet-50 backbone terbaik dibanding ResNet-18, MobileNetV2, Xception | abstrak |
 | 29 | polushko | journal-article | 2024 | 2.1 | BlessemFlood21: dataset RGB drone resolusi tinggi bergeoreferensi untuk segmentasi air banjir sungai | abstrak |
-| 30 | preetha | journal-article | 2026 | 2.1 | Swin Transformer + decoder ringan di FloodNet 10 kelas; mIoU validasi 84,1% pada 224×224 dengan DenseCRF dan TTA | abstrak |
+| 30 | preetha | journal-article | 2026 | 2.1 | Swin Transformer + decoder ringan di FloodNet 10 kelas; mIoU validasi 84,1% pada 224×224 dengan DenseCRF dan TTA; uji Wilcoxon + paired t-test per citra di validasi (N = 450); angka baseline diambil dari paper lain | teks lengkap (Scientific Reports, 31 Des 2026) |
 | 31 | rahnemoonfar | journal-article | 2021 | 2.1 | Dataset FloodNet (Harvey, UAV 4000×3000); baseline segmentasi ENet/DeepLabV3+/PSPNet di test: mIoU 42,61/61,53/79,69 (9 kelas, input 713×713); kendaraan & kolam paling sulit, lalu bangunan/jalan tergenang | teks lengkap (arXiv/ar5iv) |
 | 32 | rescuenet | journal-article | 2023 | 2.1 | RescueNet: dataset UAV pascabencana (Hurricane Michael) beranotasi piksel semua kelas; pelengkap FloodNet | abstrak |
 | 33 | semisupdamage2023 | journal-article | 2023 | 2.1 | Transformer semi-supervised pada citra udara ultra-resolusi untuk prediksi tingkat kerusakan bangunan multikelas | abstrak |
@@ -90,6 +90,8 @@
 | 71 | edgebench2026 | journal-article | 2026 | 4 | Benchmark segmentasi ringan di Jetson dengan 3 seed dan latensi FP32/FP16; contoh pelaporan akurasi-efisiensi | abstrak |
 | 72 | noisyann2025 | journal-article | 2025 | 4 | Anotasi piksel penginderaan jauh mahal dan pasti mengandung derau, terutama di batas antarkelas | abstrak |
 | 73 | controlled2026 | journal-article | 2026 | 2.2 | Perbandingan terkendali U-Net, DeepLabV3, DeepLabV3+ dengan encoder ResNet-34 yang sama, split tetap, 3 seed, uji Wilcoxon pada 372 tile UAV RGB pertanian Vietnam (6 kelas); di CE ketiganya setara (mIoU 0,706/0,708/0,712, semua p > 0,23); galat utama kelas minoritas terserap ke Vegetation (kelas mayoritas 55%); pembobotan kelas & focal loss menaikkan recall tetapi tidak mIoU; U-Net paling tidak stabil antar-seed saat rebalancing | abstrak (disalin penulis; teks lengkap tertutup) |
+| 74 | aydin2026 | journal-article | 2026 | 2.1 | U-Net R34 54,99, DeepLabV3+ R34 68,87, DeepLabV3+ R50 64,46 mIoU di FloodNet 10 kelas, 512×512, split acak 70/15/15, batch 2, Adam, CE; IoU Vehicle & Pool U-Net = 0; tanpa seed ganda atau uji statistik | teks lengkap (PDF dari penulis naskah, Tabel 2-3 dicek 31 Des 2026) |
+| 75 | wutao2026 | journal-article | 2026 | 2.1 | Transformer tahan rotasi di FloodNet, 10 kelas, split resmi (448 uji), tiga seed untuk keluarga LRFormer, baseline luar satu seed; sengaja tidak melaporkan p; U-Net tidak diuji; FLOPs & latensi dilaporkan | teks lengkap (MDPI, 31 Des 2026) |
 
 ## Format IEEE (urutan daftar, bukan urutan sitasi)
 
@@ -166,3 +168,5 @@
 [71] V. Spasev, I. Dimitrovski, I. Kitanovski, and P. Lameski, “Benchmarking Lightweight Semantic Segmentation for Crop and Weed Perception in Real Time on Embedded Edge Hardware,” _AgriEngineering_, vol. 8, no. 12, art. no. 538, Dec. 2026, doi: 10.3390/agriengineering8120538.  
 [72] Y. Sun, D. Liang, S.-Y. Li, S. Chen, and S.-J. Huang, “Handling Noisy Annotation for Remote Sensing Semantic Segmentation via Boundary-Aware Knowledge Distillation,” _IEEE Transactions on Geoscience and Remote Sensing_, vol. 63, pp. 1–20, 2025, doi: 10.1109/tgrs.2025.3562073.  
 [73] M. H. Tieu, S. Kumar, A. Kumar, and K. Kothari, “A controlled comparison of U-Net, DeepLabV3 and DeepLabV3 + for multi-class semantic segmentation of high-resolution UAV RGB imagery,” _Applied Geomatics_, vol. 18, no. 4, art. no. 175, Dec. 2026, doi: 10.1007/s12518-026-00828-6.  
+[74] I. Aydin, E. Güçlü, T. K. Şener, and E. Akin, “Explainable flood damage assessment using multi-atrous self-attention and vision-language integration,” _Artificial Intelligence in Geosciences_, vol. 7, no. 1, art. no. 100192, Mar. 2026, doi: 10.1016/j.aiig.2026.100192.  
+[75] W. Wu and J. Tao, “DC4Former: Orientation-Stable UAV Disaster Image Segmentation via Diagonal-Complemented C4 Consistency,” _Remote Sensing_, vol. 18, no. 17, art. no. 2896, Aug. 2026, doi: 10.3390/rs18172896.  

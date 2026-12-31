@@ -173,3 +173,10 @@ Yang terlihat dari literatur yang terbaca:
 
 Setelah dicek, perbarui `literatur_floodnet.yaml` (kolom `source`) dan `checked` di `referensi.yaml`, lalu
 jalankan ulang `python scripts/verify_references.py` dan `floodnet report`.
+
+## Pembaruan 31 Desember 2026 (PRD §20 v2.3)
+
+Pernyataan di atas bahwa Kerkatou 2025 adalah satu-satunya perbandingan dengan encoder yang sama **tidak berlaku lagi**. Studi FloodNet
+yang juga memakai encoder yang sama: Hernández dkk. 2022 (PSPNet/DeepLabV3/U-Net × 3 encoder) dan Aydin dkk. 2026 (U-Net R34,
+DeepLabV3+ R34 dan R50). Tiga seed sudah dipakai Wu & Tao 2026, dan uji berpasangan (di validasi) oleh Preetha dkk. 2026. Klaim kebaruan
+yang aman adalah **gabungan**: banyak seed + uji berpasangan pada test resmi + penguraian head/encoder + efisiensi.

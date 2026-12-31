@@ -91,7 +91,7 @@
   input: 224×224
   eval_split: val
   miou: 84.1
-  source: abstrak
+  source: teks lengkap (Scientific Reports, dicek 31 Des 2026)
   note: dengan DenseCRF dan TTA; praproses CLAHE + filter bilateral
 - ref: floodlens2026
   model: UNet++ (EfficientNet-B4), semi-supervised
@@ -120,3 +120,30 @@
   miou: 67.8
   source: Tabel III (PDF)
   note: satu run; tanpa angka test, seed ganda, atau uji statistik; recall Vehicle 37,6% (U-Net 3%)
+- ref: aydin2026
+  model: U-Net (ResNet-34)
+  classes: 10
+  split: acak 70/15/15 (bukan resmi)
+  input: resize 512×512
+  eval_split: tidak disebut
+  miou: 54.99
+  source: Tabel 2 (PDF), rerata IoU per kelas dihitung ulang dan cocok
+  note: batch 2, Adam lr 1e-4, CE; himpunan evaluasi tabel tidak disebut tegas; U-Net IoU 0 pada Vehicle dan Pool
+- ref: aydin2026
+  model: DeepLabV3+ (ResNet-34)
+  classes: 10
+  split: acak 70/15/15 (bukan resmi)
+  input: resize 512×512
+  eval_split: tidak disebut
+  miou: 68.87
+  source: Tabel 2 (PDF), rerata IoU per kelas dihitung ulang dan cocok
+  note: batch 2, Adam lr 1e-4, CE; himpunan evaluasi tabel tidak disebut tegas; U-Net IoU 0 pada Vehicle dan Pool
+- ref: aydin2026
+  model: DeepLabV3+ (ResNet-50)
+  classes: 10
+  split: acak 70/15/15 (bukan resmi)
+  input: resize 512×512
+  eval_split: tidak disebut
+  miou: 64.46
+  source: Tabel 2 (PDF), rerata IoU per kelas dihitung ulang dan cocok
+  note: batch 2, Adam lr 1e-4, CE; himpunan evaluasi tabel tidak disebut tegas; U-Net IoU 0 pada Vehicle dan Pool

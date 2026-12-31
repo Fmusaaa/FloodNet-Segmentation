@@ -2923,5 +2923,61 @@
   "month": 12,
   "doi": "10.1007/s12518-026-00828-6",
   "manual": null
+ },
+ {
+  "key": "aydin2026",
+  "type": "journal-article",
+  "title": "Explainable flood damage assessment using multi-atrous self-attention and vision-language integration",
+  "authors": [
+   [
+    "Ilhan",
+    "Aydin"
+   ],
+   [
+    "Emre",
+    "Güçlü"
+   ],
+   [
+    "Taha Kubilay",
+    "Şener"
+   ],
+   [
+    "Erhan",
+    "Akin"
+   ]
+  ],
+  "container": "Artificial Intelligence in Geosciences",
+  "volume": "7",
+  "issue": "1",
+  "page": "100192",
+  "article_number": "100192",
+  "year": 2026,
+  "month": 3,
+  "doi": "10.1016/j.aiig.2026.100192",
+  "manual": null
+ },
+ {
+  "key": "wutao2026",
+  "type": "journal-article",
+  "title": "DC4Former: Orientation-Stable UAV Disaster Image Segmentation via Diagonal-Complemented C4 Consistency",
+  "authors": [
+   [
+    "Wenhao",
+    "Wu"
+   ],
+   [
+    "Jiang",
+    "Tao"
+   ]
+  ],
+  "container": "Remote Sensing",
+  "volume": "18",
+  "issue": "17",
+  "page": "2896",
+  "article_number": null,
+  "year": 2026,
+  "month": 8,
+  "doi": "10.3390/rs18172896",
+  "manual": null
  }
 ]

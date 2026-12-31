@@ -106,14 +106,14 @@ def build_tables(cfg: ProjectConfig, facts: Facts, lang: str, cite: Callable[[st
         if lang == "en" else
         ["Augmentasi", f"skala {aug.scale_min:g}–{aug.scale_max:g}; flip H/V p = {aug.hflip_p:g}; rot90 p = {aug.rot90_p:g}; "
          f"kecerahan/kontras/saturasi ±{aug.brightness:g}; hue ±{aug.hue_degrees}°; blur p = {aug.gaussian_blur_p:g}"],
-        ["Loss", f"CE + Dice ({tr.loss.ce_weight:g} : {tr.loss.dice_weight:g}), " +
+        ["Loss", f"Cross-entropy (CE) + Dice ({tr.loss.ce_weight:g} : {tr.loss.dice_weight:g}), " +
          ("no class weights" if lang == "en" else "tanpa bobot kelas")],
         ["Optimiser" if lang == "en" else "Optimizer",
          f"AdamW, lr = {tr.optimizer.lr:g}, weight decay = {tr.optimizer.weight_decay:g}"],
         ["Schedule" if lang == "en" else "Jadwal",
          f"{tr.scheduler.warmup_epochs} " + ("warm-up epochs + cosine; max" if lang == "en" else "epoch warmup + cosine; maks.")
          + f" {tr.max_epochs} " + ("epochs" if lang == "en" else "epoch") + f"; early stopping (val mIoU, patience {tr.early_stopping.patience})"],
-        ["Batch / AMP", f"{tr.batch_size} / {'yes' if tr.amp else 'no'}" if lang == "en"
+        ["Batch / automatic mixed precision (AMP)", f"{tr.batch_size} / {'yes' if tr.amp else 'no'}" if lang == "en"
          else f"{tr.batch_size} / {'ya' if tr.amp else 'tidak'}"],
         ["Seeds" if lang == "en" else "Seed", ", ".join(map(str, b.experiment.seeds))],
         ["Statistics", f"Wilcoxon signed-rank + Holm (α = {b.stats.alpha:g}); paired percentile bootstrap, "
